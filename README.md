@@ -8,8 +8,8 @@
 A full SOC investigation of a lab intrusion (3 Dec 2026). A fake “WinRAR update” was delivered by e-mail. It disabled defences, encrypted files, persisted, gained SYSTEM and exfiltrated 273.85 MB over a Meterpreter C2 channel. The project covers the four DEPI weeks (baseline, protocol and IDS analysis, scan/C2/exfiltration detection with a MITRE ATT&CK mapping, AI triage) and a whole-system investigation. It ends with containment and new detections tested all the way to the SOAR.
 
 ## Start here
-- **`DELIVERABLES/00_START_HERE.html`**: reading order and folder guide.
-- `DELIVERABLES/01…09`: one folder per week, then the final investigation, containment, detection pipeline, presentation and evidence index (each report as PDF and DOCX).
+- **`DELIVERABLES/00_START_HERE.pdf`**: reading order and folder guide.
+- `DELIVERABLES/01…09`: one folder per week, then the final investigation, containment, detection pipeline, presentation and evidence index (each report as PDF and DOCX). Everything is PDF except the interactive presentation `08_Presentation_Infographic/NTA_presentation.html` (open it in a browser: arrows = next, O = overview, F = full screen).
 
 ## Lab
 | Host | Role | Tools |

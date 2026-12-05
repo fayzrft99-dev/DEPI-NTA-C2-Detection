@@ -25,3 +25,7 @@ grp_*
 exports/tshark_deep/E05_follow_stream6_ascii.txt
 exports/tshark_deep/E12_c2_first_payloads.tsv
 reports/presentation_backup_*.html
+# HTML is only the build source of the PDFs (kept locally); the published copies are PDF, except the interactive presentation
+reports/html/
+reports/start_here/*.html
+reports/infographic/*.html
