@@ -35,3 +35,5 @@ scripts/study_pack_to_pdf.ps1
 scripts/build_pres_notes.py
 reports/pres_notes.*
 reports/html/pres_notes.html
+scripts/build_info_notes.py
+reports/info_notes.*
