@@ -31,3 +31,6 @@ reports/start_here/*.html
 reports/infographic/*.html
 scripts/build_study_pack.py
 scripts/study_pack_to_pdf.ps1
+scripts/build_pres_notes.py
+reports/pres_notes.*
+reports/html/pres_notes.html
