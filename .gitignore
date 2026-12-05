@@ -29,3 +29,5 @@ reports/presentation_backup_*.html
 reports/html/
 reports/start_here/*.html
 reports/infographic/*.html
+scripts/build_study_pack.py
+scripts/study_pack_to_pdf.ps1
