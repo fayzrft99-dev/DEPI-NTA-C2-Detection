@@ -10,7 +10,7 @@ A full SOC investigation of a lab intrusion (3 Dec 2026). A fake “WinRAR updat
 ## Start here
 - **[GUIDE.md](GUIDE.md)**: how to find your way around the repository. It covers what every folder and file is, which report answers which question, what the screenshot IDs mean, and how to trace any number back to its evidence. A PDF copy is at `DELIVERABLES/00_REPO_GUIDE.pdf`.
 - **`DELIVERABLES/00_START_HERE.pdf`**: reading order and folder guide.
-- `DELIVERABLES/01…09`: one folder per week, then the final investigation, containment, detection pipeline, presentation and evidence index (each report as PDF and DOCX). Everything is PDF except the interactive presentation `08_Presentation_Infographic/NTA_presentation.html` (open it in a browser: arrows = next, O = overview, F = full screen).
+- `DELIVERABLES/01…09`: one folder per week, then the final investigation, containment, detection pipeline, presentation and evidence index (each report as PDF and DOCX). Everything is PDF except the interactive presentation `08_Presentation_Infographic/NTA_presentation.html` (open it in a browser: arrows = next, O = overview, F = full screen, P = play the slide's animation, ? = all keys).
 
 ## Lab
 | Host | Role | Tools |

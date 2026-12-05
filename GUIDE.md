@@ -56,7 +56,7 @@ Everything in this folder is a **copy** made by [`scripts/build_deliverables.ps1
 | Folder | What is inside | Main files |
 |---|---|---|
 | [`DELIVERABLES/`](DELIVERABLES) | The organised hand-in (section 3) | `00_START_HERE.pdf` |
-| [`reports/`](reports) | Master copies of every report (PDF + DOCX), charts, infographics, presentation | `final_report.pdf`, `assets/chart_*.png`, `presentation/`, `infographic/`, `convert_log.txt` |
+| [`reports/`](reports) | Master copies of every report (PDF + DOCX), charts, infographics, presentation | `final_report.pdf`, `assets/chart_*.png`, `presentation/`, `infographic/` |
 | [`screenshots/`](screenshots) | Evidence screenshots taken in the real tool GUIs (section 5) | `W-E…`, `S-…`, `D-…`, `weeks/`, `IR/`, `P/`, `zeek/` |
 | [`exports/`](exports) | Raw evidence exported from the tools; every number in the reports comes from here (section 6) | `tshark_deep/`, `splunk/`, `suricata/`, `zeek/`, `victim/` |
 | [`detections/`](detections) | All detection content written in the project | Suricata `.rules`, Splunk `.spl`, `sigma/*.yml` |
