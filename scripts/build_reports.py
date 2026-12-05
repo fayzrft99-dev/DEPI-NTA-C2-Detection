@@ -830,7 +830,7 @@ for top_ in ("pcap", "screenshots", "exports", "detections", "W4", "logs", "evid
     for root, _, files in os.walk(os.path.join(P, top_)):
         for f in sorted(files):
             fp = os.path.join(root, f); rel = os.path.relpath(fp, P).replace("\\", "/")
-            if rel.endswith(".sha256"): continue
+            if rel.endswith(".sha256") or ".bak_" in f: continue   # working backups are not evidence
             d = next((v for k, v in sorted(DESC.items(), key=lambda kv: -len(kv[0])) if rel.startswith(k)), "")
             if top_ == "screenshots": d = "Screenshot: " + _re.sub(r"^[A-Z]-\d+b?_", "", f[:-4]).replace("_", " ")
             sz = os.path.getsize(fp)

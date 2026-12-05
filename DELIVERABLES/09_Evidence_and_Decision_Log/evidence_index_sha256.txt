@@ -411,8 +411,5 @@ W4/ollama_outputs/P6_fp_review.txt	1,940
 W4/ollama_outputs/P7_exec_summary.txt	1,785
 W4/ollama_outputs/ollama_runs.json	14,796
 logs/baseline_before_attack_2026-12-03.md	2,589
-logs/baseline_before_attack_2026-12-03.md.bak_20261205	2,589
 logs/investigation_log_2026-12-03.md	24,640
-logs/investigation_log_2026-12-03.md.bak_20261205	24,436
-logs/investigation_log_2026-12-03.md.bak_20261205w	24,434
 evidence_payload/WinRAR_Update_v7.01.exe.MALWARE-EVIDENCE-DO-NOT-RUN	1,184
