@@ -22,5 +22,6 @@ foreach ($k in $map.Keys) {
   foreach ($src in $map[$k]) { Copy-Item $src "$D\$k\" -Recurse -Force }
 }
 Copy-Item "$R\start_here\00_START_HERE.pdf" "$D\" -Force
+Copy-Item "$R\00_REPO_GUIDE.pdf" "$D\" -Force   # PDF of GUIDE.md (scripts\build_repo_guide.py)
 Get-ChildItem $D -Recurse -File | ForEach-Object { '{0,-75} {1,10:N0}' -f $_.FullName.Substring($D.Length + 1), $_.Length }
 
