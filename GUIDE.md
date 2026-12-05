@@ -57,28 +57,31 @@ Everything in this folder is a **copy** made by [`scripts/build_deliverables.ps1
 |---|---|---|
 | [`DELIVERABLES/`](DELIVERABLES) | The organised hand-in (section 3) | `00_START_HERE.pdf` |
 | [`reports/`](reports) | Master copies of every report (PDF + DOCX), charts, infographics, presentation | `final_report.pdf`, `assets/chart_*.png`, `presentation/`, `infographic/` |
-| [`screenshots/`](screenshots) | Evidence screenshots taken in the real tool GUIs (section 5) | `W-E…`, `S-…`, `D-…`, `weeks/`, `IR/`, `P/`, `zeek/` |
+| [`screenshots/`](screenshots) | Evidence screenshots taken in the real tool GUIs, one folder per topic (section 5) | `01_W1_baseline/` … `11_containment/` |
 | [`exports/`](exports) | Raw evidence exported from the tools; every number in the reports comes from here (section 6) | `tshark_deep/`, `splunk/`, `suricata/`, `zeek/`, `victim/` |
 | [`detections/`](detections) | All detection content written in the project | Suricata `.rules`, Splunk `.spl`, `sigma/*.yml` |
-| [`scripts/`](scripts) | Every script used for analysis, screenshots, containment and report building (section 7) | `build_reports.py`, `bytes_per_stream.py`, `ir_contain.ps1` |
+| [`scripts/`](scripts) | PowerShell and shell scripts used for screenshots, the Suricata/Splunk server, containment and the hand-in (section 7) | `ir_contain.ps1`, `srv_apply.ps1`, `build_deliverables.ps1` |
 | [`W4/`](W4) | Week 4 AI material | `prompt_library.json`, `ollama_outputs/`, `human_validation.md` |
 | [`logs/`](logs) | Working notes written during the investigation | `investigation_log_2026-12-03.md`, `baseline_before_attack_2026-12-03.md` |
 | [`pcap/`](pcap) | Only the **hash** of the attack capture (the capture itself is not published, see section 9) | `PC1_V_attack_2026-12-03.pcapng.sha256` |
 
 ## 5. Screenshots: what the ID prefixes mean
 
-Every screenshot has an ID, and the reports quote that ID under each figure. To find a figure, search the repository for its ID.
+Every screenshot has an ID, and the reports quote that ID under each figure. The screenshots are sorted into one folder per topic, in the order of the project. To find a figure, search the repository for its ID.
 
-| Prefix | Folder | Tool | Used in |
+| Folder | IDs | Tool | Used in |
 |---|---|---|---|
-| `W1-…` to `W4-…` | [`screenshots/weeks/`](screenshots/weeks) | Wireshark, Suricata console, Ollama console | Weekly reports W1–W4 |
-| `A-…` | [`screenshots/`](screenshots) | Wireshark (annotated key frames, 4445 beacon) | W1 / W3 |
-| `W-E…` | [`screenshots/`](screenshots) | Wireshark / tshark (packet-level investigation) | `deep_wireshark_report` |
-| `S-…` | [`screenshots/`](screenshots) | Splunk (coverage, process tree, Defender) | `splunk_report` |
-| `D-…` | [`screenshots/`](screenshots) | Splunk + Shuffle (alerts, behaviours B1–B7, threat intel) | `deep_splunk_report`, `final_report` |
-| `Z-…` | [`screenshots/zeek/`](screenshots/zeek) | Zeek 9.0.2 on PC1_V | W2 |
-| `IR-…` | [`screenshots/IR/`](screenshots/IR) | PowerShell on PC1_V | `containment_report` |
-| `P-…` | [`screenshots/P/`](screenshots/P) | Suricata server, Splunk, Shuffle | `detection_pipeline_report` |
+| [`01_W1_baseline/`](screenshots/01_W1_baseline) | `W1-…` | Wireshark (baseline vs attack, filters) | W1 report |
+| [`02_W2_protocols_ids/`](screenshots/02_W2_protocols_ids) | `W2-…` | Suricata console, static PE check, Wireshark (TLS, DNS) | W2 report |
+| [`03_W3_scan_c2_exfil/`](screenshots/03_W3_scan_c2_exfil) | `W3-…` | Wireshark (IOC pivot, exfiltration, scan checks) | W3 report |
+| [`04_W4_ai_triage/`](screenshots/04_W4_ai_triage) | `W4-…` | Ollama console | W4 report |
+| [`05_wireshark_investigation/`](screenshots/05_wireshark_investigation) | `W-E…`, `A-…` | Wireshark / tshark (packet-level investigation, annotated key frames, 4445 beacon) | `deep_wireshark_report`, W1 / W3 |
+| [`06_zeek/`](screenshots/06_zeek) | `Z-…` | Zeek 9.0.2 on PC1_V | W2 report |
+| [`07_splunk_investigation/`](screenshots/07_splunk_investigation) | `S-…`, `D-20`, `D-21`, `D-30`–`D-36` | Splunk (coverage, process tree, Defender, behaviours B2–B7, threat intel) | `splunk_report`, `deep_splunk_report` |
+| [`08_splunk_alerts/`](screenshots/08_splunk_alerts) | `D-10`–`D-16`, `D-22`, `D-25`–`D-28` | Splunk alerts, scheduler and webhook | `deep_splunk_report`, `final_report` |
+| [`09_shuffle_soar/`](screenshots/09_shuffle_soar) | `D-17`–`D-19`, `D-23`, `D-24`, `D-29` | Shuffle workflow runs | `deep_splunk_report`, `final_report` |
+| [`10_detection_pipeline/`](screenshots/10_detection_pipeline) | `P-…` | Suricata server, Splunk, Shuffle | `detection_pipeline_report` |
+| [`11_containment/`](screenshots/11_containment) | `IR-…` | PowerShell on PC1_V | `containment_report` |
 
 ## 6. Raw evidence: `exports/`
 
@@ -97,24 +100,25 @@ Every screenshot has an ID, and the reports quote that ID under each figure. To 
 
 ## 7. Scripts: what each group does
 
+The Python scripts (analysis, Ollama triage and report building) are not published in this repository. The reports still name the script that produced each number, and the exact commands are in `logs/investigation_log_2026-12-03.md` and `command_decision_log`. The scripts that are published:
+
 | Group | Scripts |
 |---|---|
-| Network analysis | `bytes_per_stream.py`, `c2_decode.py`, `extract_http_response.py`, `w1_w3_analysis.py`, `ws_deep_extract.sh`, `build_charts.py`, `chart_exfil.ps1` |
-| Splunk analysis | `splunk_stage_analysis.py`, `splunk_behaviours.py`, `sec_tree.py`, `alert_webhook_summary.py`, `splunk_vm_search.ps1`, `splunk_shots_deep_b2_b7.ps1` |
+| Network analysis | `ws_deep_extract.sh`, `chart_exfil.ps1` |
+| Splunk | `splunk_vm_search.ps1`, `splunk_shots_deep_b2_b7.ps1` |
 | Suricata / Splunk server | `srv_inspect.ps1`, `srv_check.ps1`, `srv_apply*.ps1`, `srv_replay*.ps1`, `srv_restart.ps1`, `srv_pipeline_toggle.ps1` |
-| Host and malware | `ir_contain.ps1`, `ir_defcheck.ps1`, `static_pe_check.py`, `static_pe_deep.py`, `sigma_test.py` |
-| Week 4 AI | `ollama_triage.py` (talks only to Ollama on 127.0.0.1) |
-| Evidence screenshots | `ws_*.ps1` (Wireshark), `console_shot.ps1`, `text_to_png.ps1`, `zeek_pc1v_shot.ps1` |
-| Report building | `build_reports.py`, `build_deep_reports.py`, `html_to_docx_pdf.ps1`, `build_deliverables.ps1`, `pdf_contact_sheet.ps1`, `pdf_pages_to_png.ps1`, `render.sh` |
+| Host containment | `ir_contain.ps1`, `ir_defcheck.ps1` |
+| Evidence screenshots | `ws_*.ps1` (Wireshark), `console_shot.ps1`, `text_to_png.ps1`, `zeek_pc1v_shot.ps1` (they were run before the screenshots were sorted into topic folders) |
+| Report output | `html_to_docx_pdf.ps1`, `build_deliverables.ps1`, `pdf_contact_sheet.ps1`, `pdf_pages_to_png.ps1`, `render.sh` |
 
 ## 8. How to check any claim
 
 Every number in the reports can be traced through these steps:
 
 1. **Report:** the sentence gives a verdict and a screenshot ID. Example: the exfiltration section of `deep_wireshark_report` cites **W-E13, W-E14, W-E17** for the 273.85 MB sent to 192.168.1.87:4444.
-2. **Screenshot:** open `screenshots/W-E14_wireshark_capture_properties_exfil_filter.png` to see the traffic in the real Wireshark window.
+2. **Screenshot:** open `screenshots/05_wireshark_investigation/W-E14_wireshark_capture_properties_exfil_filter.png` to see the traffic in the real Wireshark window.
 3. **Raw export:** the exact byte count (273,851,134) is in `exports/tshark/bytes_per_peer_port.csv`. The timeline is in `exports/tshark_deep/E15_exfil_per_10s.csv`.
-4. **Script:** `scripts/bytes_per_stream.py` shows how it was computed. The exact command is in `logs/investigation_log_2026-12-03.md` and in `command_decision_log`.
+4. **Method:** the report names the script that computed it (`bytes_per_stream.py`); the exact command is in `logs/investigation_log_2026-12-03.md` and in `command_decision_log`.
 5. **Integrity:** the SHA256 of each file is in `DELIVERABLES/09_Evidence_and_Decision_Log/evidence_index_sha256.txt`.
 
 **Verdicts used everywhere**

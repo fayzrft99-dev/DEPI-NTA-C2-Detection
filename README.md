@@ -27,10 +27,10 @@ Analysis tools: Wireshark/tshark, Zeek 9.0.2, Suricata, Splunk SPL, Sigma, Pytho
 |---|---|
 | `DELIVERABLES/` | The organised hand-in (reports, rules, Zeek logs, presentation, infographics, evidence index) |
 | `reports/` | Report sources: HTML, PDF and DOCX, charts, presentation |
-| `screenshots/` | Evidence screenshots from the real tool GUIs (Wireshark, Splunk, Shuffle, consoles); IDs match the reports |
+| `screenshots/` | Evidence screenshots from the real tool GUIs (Wireshark, Splunk, Shuffle, consoles), one folder per topic (`01_W1_baseline/` … `11_containment/`); IDs match the reports |
 | `exports/` | Raw evidence exported from tshark, Splunk, Suricata and Zeek (the 110 MB Splunk export is gzipped) |
 | `detections/` | Suricata rules, Splunk SPL alerts, Sigma rules |
-| `scripts/` | Analysis, evidence-collection, containment and report-building scripts |
+| `scripts/` | PowerShell/shell scripts for evidence collection, the Suricata/Splunk server, containment and the hand-in (the Python scripts are not published) |
 | `W4/` | Ollama prompt library, raw model outputs and human validation |
 | `logs/` | Investigation log and pre-attack baseline |
 

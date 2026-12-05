@@ -37,3 +37,6 @@ reports/pres_notes.*
 reports/html/pres_notes.html
 scripts/build_info_notes.py
 reports/info_notes.*
+
+# Python scripts are kept offline (not published)
+scripts/*.py

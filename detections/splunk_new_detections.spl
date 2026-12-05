@@ -1,5 +1,5 @@
 ﻿# New Splunk detections (tested 3 Dec 2026 in Server_SPL Splunk, index=depi)
-# Test: 04:00-10:30 PST (clean) vs 10:30-11:00 PST (attack). Screenshot: screenshots/D-13_splunk_new_detections_attack_vs_clean.png
+# Test: 04:00-10:30 PST (clean) vs 10:30-11:00 PST (attack). Screenshot: screenshots/08_splunk_alerts/D-13_splunk_new_detections_attack_vs_clean.png
 # Result: 38 matching events of 1,137,500 scanned; all in attack window, 0 in clean window.
 index=depi (EventCode IN (1,11) source="*Sysmon*") OR (EventCode=10 source="*Sysmon*" "lsass.exe") OR (EventCode=5013 sourcetype="*Defender*") OR EventCode=7045
 | eval r=lower(_raw)
