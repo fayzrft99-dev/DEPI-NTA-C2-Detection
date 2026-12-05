@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEPI Project 1 – Interactive Infographic</title>
+<style>
+:root{--bg:#060a18;--panel:rgba(22,34,78,.55);--line:rgba(120,150,255,.18);--tx:#e8eeff;--mu:#8fa1cc;--cy:#22d3ee;--bl:#3b82f6;--vi:#8b5cf6;--or:#ff8a4c;--gr:#22c55e;--rd:#ef4444;--am:#f5b041;--mono:'Cascadia Code',Consolas,'Courier New',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,Arial,sans-serif;line-height:1.45;overflow-x:hidden}
+#bgc{position:fixed;inset:0;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;max-width:1380px;margin:0 auto;padding:0 40px 40px}
+/* top bar */
+#top{position:fixed;top:0;left:0;right:0;z-index:10;height:56px;display:flex;align-items:center;gap:22px;padding:0 28px;background:rgba(6,10,24,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+#top .lg{font-weight:900;letter-spacing:3px;font-size:15px;white-space:nowrap}#top .lg i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rd);margin-right:9px;box-shadow:0 0 10px var(--rd);animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.25}}
+#top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+#top nav a{color:var(--mu);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;white-space:nowrap;transition:.2s}
+#top nav a:hover,#top nav a.on{color:var(--tx);background:rgba(34,211,238,.12)}
+#bar{position:fixed;top:56px;left:0;height:3px;z-index:11;background:linear-gradient(90deg,var(--cy),var(--vi),var(--or));width:0}
+/* type */
+section{padding:90px 0 20px}
+.kick{font-size:13px;letter-spacing:5px;text-transform:uppercase;color:var(--cy);font-weight:700;margin-bottom:8px}
+.kick b{color:var(--mu);margin-right:10px}
+h2{font-size:42px;line-height:1.1;font-weight:900;letter-spacing:-.4px;margin-bottom:10px}
+.lead{color:var(--mu);font-size:17px;max-width:900px;margin-bottom:26px}
+.g{background:linear-gradient(90deg,var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05)}
+.btn{font:inherit;font-size:14px;color:var(--tx);background:rgba(40,60,130,.55);border:1px solid var(--line);padding:8px 16px;border-radius:11px;cursor:pointer;transition:.2s}
+.btn:hover{border-color:var(--cy);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+.btn.on{background:linear-gradient(90deg,rgba(34,211,238,.3),rgba(139,92,246,.35));border-color:var(--cy)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mono{font-family:var(--mono)}
+.v{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;border:1px solid;white-space:nowrap}
+.v.c{color:var(--gr);border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.1)}
+.v.i{color:var(--am);border-color:rgba(245,176,65,.5);background:rgba(245,176,65,.1)}
+.v.n{color:var(--rd);border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.1)}
+.hint{font-size:13px;color:var(--mu);margin-top:12px}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+body.static .rv{opacity:1;transform:none}
+body.static *,body.static *::before,body.static *::after{transition:none!important;animation:none!important}
+/* hero */
+#hero{min-height:min(100vh,980px);display:flex;flex-direction:column;justify-content:center;padding-top:90px}
+#hero .org{font-size:13px;letter-spacing:4px;color:var(--cy);font-weight:700;text-transform:uppercase}
+#hero h1{font-size:68px;line-height:1.03;font-weight:900;letter-spacing:-1px;margin:16px 0 18px}
+#hero p.s{font-size:20px;color:#c9d6ff;max-width:900px}
+#hero p.s b{color:var(--or)}
+.term{font-family:var(--mono);font-size:14px;color:#9ef0b0;margin:22px 0 30px;min-height:64px;white-space:pre}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.kp{padding:18px 18px 16px;position:relative;overflow:hidden;cursor:default;transition:transform .25s}
+.kp:hover{transform:translateY(-4px)}
+.kp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--c)}
+.kp b{display:block;font-size:30px;white-space:nowrap;font-weight:900;color:var(--c);line-height:1.1;font-variant-numeric:tabular-nums}
+.kp span{font-size:13px;color:var(--mu)}
+.who{margin-top:30px;font-size:14px;color:var(--mu)}.who b{color:var(--tx)}
+.scrollcue{margin-top:34px;color:var(--mu);font-size:13px;letter-spacing:3px;text-transform:uppercase}
+.scrollcue i{display:inline-block;animation:dn 1.4s infinite;margin-left:8px}@keyframes dn{50%{transform:translateY(6px)}}
+/* roadmap */
+.road{position:relative;display:grid;grid-template-columns:repeat(9,1fr);gap:10px;padding-top:6px}
+.road::before{content:"";position:absolute;left:4%;right:4%;top:32px;height:3px;background:var(--line)}
+.road .fill{position:absolute;left:4%;top:32px;height:3px;width:0;background:linear-gradient(90deg,var(--cy),var(--vi));transition:width .6s}
+.st{position:relative;text-align:center;cursor:pointer;padding:0 4px}
+.st .n{width:52px;height:52px;margin:6px auto 10px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:19px;background:#0d1838;border:2px solid var(--c);color:var(--c);transition:.3s;position:relative;z-index:1}
+.st:hover .n{transform:scale(1.1)}
+.st.on .n{background:var(--c);color:#06101f;box-shadow:0 0 22px var(--c)}
+.st h4{font-size:14px;line-height:1.2}
+.st small{display:block;font-size:12px;color:var(--mu);margin-top:3px}
+#rd{margin-top:22px;padding:22px 26px;display:grid;grid-template-columns:70px 1fr;gap:18px;align-items:center;min-height:118px}
+#rd .big{font-size:52px;font-weight:900;color:var(--c,var(--cy));line-height:1}
+#rd h3{font-size:22px;margin-bottom:4px}
+#rd p{color:#c9d6ff;font-size:16px}
+#rd .kw{margin-top:8px}#rd .kw span{display:inline-block;font-size:13px;padding:3px 10px;border-radius:8px;background:rgba(34,211,238,.1);margin:0 6px 4px 0}
+/* architecture */
+.arch{display:grid;grid-template-columns:1.7fr 1fr;gap:18px}
+#net{width:100%;height:auto;display:block}
+#net .nd rect{fill:#0d1838;stroke-width:2.5;transition:.3s}
+#net .nd{cursor:pointer}
+#net .nd:hover rect,#net .nd.on rect{fill:#16245a}
+#net text{fill:var(--tx);font-family:'Segoe UI',Arial;text-anchor:middle}
+#net .lk{fill:none;stroke-width:2.5;stroke-dasharray:7 6;opacity:.25;transition:opacity .3s}
+#net .lk.on{opacity:1}
+#net .pk{opacity:0;transition:opacity .3s}#net .pk.on{opacity:1}
+#net .lt{font-size:13px;fill:var(--mu);opacity:.35;transition:.3s}#net .lt.on{opacity:1;fill:var(--tx)}
+#ninfo{padding:22px 24px;align-self:start}
+#ninfo h3{font-size:22px;margin-bottom:4px}
+#ninfo .ip{font-family:var(--mono);color:var(--cy);font-size:15px;margin-bottom:10px}
+#ninfo li{margin:0 0 6px 18px;color:#c9d6ff;font-size:15px}
+/* stack */
+.stack{display:flex;flex-wrap:wrap;gap:10px}
+.tb{padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(30,45,100,.5);font-size:15px;transition:.3s;display:flex;align-items:center;gap:8px}
+.tb i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.tb.dim{opacity:.18;transform:scale(.96)}
+/* timeline */
+.tlw{padding:24px 26px 20px}
+#tlsvg{width:100%;height:auto;display:block;margin-top:14px}
+#tlsvg text{font-family:'Segoe UI',Arial}
+.tev{opacity:.15;transition:opacity .35s}.tev.on{opacity:1}
+.tev circle{cursor:pointer}
+#tclock{font-family:var(--mono);font-size:30px;color:var(--cy);min-width:150px}
+/* findings */
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fc{padding:18px 20px;transition:.35s;border-left:4px solid var(--c)}
+.fc.dim{opacity:.15;transform:scale(.97)}
+.fc p{font-size:15px;color:#d4defc;margin:10px 0 0}
+.fc .t{font-size:12px;color:var(--mu);font-family:var(--mono)}
+/* containment */
+.ph{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+.phc{padding:16px 16px;opacity:.3;transition:.45s;position:relative}
+.phc.on{opacity:1;border-color:rgba(34,197,94,.55);box-shadow:0 0 0 1px rgba(34,197,94,.25),0 10px 40px rgba(0,0,0,.35)}
+.phc h4{font-size:16px;color:var(--gr);margin-bottom:6px}
+.phc p{font-size:14px;color:#c9d6ff}
+.phc .ck{position:absolute;right:14px;top:12px;color:var(--gr);opacity:0;transition:.3s}.phc.on .ck{opacity:1}
+#cbar{height:6px;border-radius:3px;background:rgba(120,150,255,.15);margin-top:14px;overflow:hidden}#cbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gr),var(--cy));transition:width .5s}
+#cclk{font-family:var(--mono);font-size:30px;color:var(--gr)}
+.k3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.k3 .kp b{font-size:30px}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:1fr 1.5fr;gap:18px}
+.flow{display:flex;flex-direction:column;justify-content:center;gap:0;padding:22px}
+.fn{padding:14px 18px;border-radius:14px;border:2px solid var(--c);background:#0d1838;text-align:center}
+.fn b{display:block;font-size:19px;color:var(--c)}.fn span{font-size:13px;color:var(--mu)}
+.fa{height:38px;position:relative;margin:0 auto;width:2px;background:var(--line)}
+.fa i{position:absolute;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy);animation:fall 1.6s linear infinite}
+@keyframes fall{from{top:-4px}to{top:34px}}
+.dt{padding:20px 22px}
+.dt table{width:100%;border-collapse:collapse;font-size:14.5px}
+.dt th{text-align:left;color:var(--mu);font-weight:600;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--line)}
+.dt td{padding:8px;border-bottom:1px solid rgba(120,150,255,.08)}
+.dt td.h{text-align:right;font-family:var(--mono);font-weight:700;width:90px;transition:color .3s}
+.dt td.h.z{color:var(--gr)}.dt td.h.a{color:var(--or)}
+.dt code{font-family:var(--mono);color:var(--cy);font-size:13px}
+#tune{margin-top:14px;padding:14px 18px;display:flex;align-items:center;gap:20px}
+#tune .num{font-family:var(--mono);font-size:32px;font-weight:900;color:var(--or);min-width:130px;text-align:right}
+/* AI */
+.ai{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.stbar{display:flex;height:64px;border-radius:12px;overflow:hidden;gap:2px;margin:14px 0 10px}
+.stbar div{position:relative;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#06101f;cursor:pointer;transition:filter .2s;width:0}
+.stbar div:hover{filter:brightness(1.15)}
+.lgd{display:flex;gap:18px;font-size:14px;color:var(--mu)}.lgd i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#aitip{min-height:46px;font-size:15px;color:#c9d6ff;margin-top:8px}
+.ail li{margin:0 0 10px 18px;color:#c9d6ff}.ail b{color:var(--tx)}
+/* outcomes */
+.outs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.outs .kp b{font-size:38px}
+footer{margin-top:60px;padding:26px 0 10px;border-top:1px solid var(--line);font-size:13px;color:var(--mu);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:var(--tx)}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.road{grid-template-columns:repeat(3,1fr)}.road::before,.road .fill{display:none}.arch,.pipe,.ai{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.ph{grid-template-columns:1fr 1fr}.outs{grid-template-columns:1fr 1fr}#hero h1{font-size:46px}}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas>
+<div id="top"><div class="lg"><i></i>DEPI · NTA PROJECT 1</div>
+ <nav id="nav"><a href="#hero">Start</a><a href="#roadmap">Roadmap</a><a href="#lab">Lab</a><a href="#stack">Stack</a><a href="#timeline">Timeline</a><a href="#findings">Findings</a><a href="#contain">Containment</a><a href="#pipeline">Detections</a><a href="#ai">AI</a><a href="#outcomes">Outcomes</a></nav>
+</div>
+<div id="bar"></div>
+<main>
+
+<!-- HERO -->
+<section id="hero">
+ <div class="org rv">DEPI · Digital Egypt Pioneers Initiative · Cybersecurity – Incident Response</div>
+ <h1 class="rv">Network Traffic Analysis &amp;<br><span class="g">C2 / Exfiltration Detection</span> for SOC</h1>
+ <p class="s rv">One fake <b>“WinRAR update”</b> in an isolated lab, followed from the first packet to the last alert – then contained, and turned into new detections. 3–4 Dec 2026 · all times PST.</p>
+ <div class="term rv" id="term"></div>
+ <div class="kpis">
+  <div class="panel kp rv" style="--c:var(--gr)"><b data-count="7" data-suf=" / 7">0</b><span>attack stages proven with evidence</span></div>
+  <div class="panel kp rv" style="--c:var(--cy)"><b data-count="58" data-suf=" s">0</b><span>first malicious process → first Splunk alert</span></div>
+  <div class="panel kp rv" style="--c:var(--or)"><b data-count="273.85" data-dec="2" data-suf=" MB">0</b><span>sent to the attacker on the C2 channel</span></div>
+  <div class="panel kp rv" style="--c:var(--vi)"><b data-count="32.2" data-dec="1" data-suf=" s">0</b><span>beacon rhythm · 15 bursts · jitter 0.6 %</span></div>
+  <div class="panel kp rv" style="--c:var(--bl)"><b data-count="24">0</b><span>new detections: 7 Suricata · 9 Splunk · 8 Sigma</span></div>
+  <div class="panel kp rv" style="--c:var(--am)"><b data-count="10" data-suf=" min">0</b><span>containment, 20:24 → 20:34 on 3 Dec</span></div>
+ </div>
+ <div class="who rv"><b>Supervisor:</b> Eng. Amr Adel &nbsp;·&nbsp; <b>Team:</b> Ibrahim Ahmed Ibrahim Abd al qader · Mahmoud Elkhateeb Gomaa Ismail · Mohamed Gamal Ismail Abd Elfattah · Youssef Ayed Youssef Ashyry · Mohamed Karem Ali Salama · Fayez Refaat Fayez Hamed</div>
+ <div class="scrollcue rv">Scroll or use the menu<i>↓</i></div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+ <div class="kick rv"><b>01</b>Project roadmap</div>
+ <h2 class="rv">Nine steps, <span class="g">one story</span></h2>
+ <p class="lead rv">Click a step, or let it walk you through.</p>
+ <div class="row rv" style="margin-bottom:22px"><button class="btn" id="rplay">▶ Walk the roadmap</button></div>
+ <div class="road rv" id="road"><div class="fill" id="rfill"></div></div>
+ <div class="panel rv" id="rd"></div>
+</section>
+
+<!-- LAB -->
+<section id="lab">
+ <div class="kick rv"><b>02</b>Architecture</div>
+ <h2 class="rv">The <span class="g">lab</span> and its data flows</h2>
+ <p class="lead rv">Pick a flow to light it up. Click any machine for its role.</p>
+ <div class="row rv" style="margin-bottom:16px" id="flows"><button class="btn on" data-fl="all">All flows</button><button class="btn" data-fl="atk">Attack path</button><button class="btn" data-fl="tel">Telemetry → SOAR</button><button class="btn" data-fl="ana">Analysis</button></div>
+ <div class="arch rv">
+  <div class="panel" style="padding:14px">
+   <svg id="net" viewBox="0 0 860 470">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fa1cc"/></marker></defs>
+    <path class="lk" data-f="atk" id="l1" d="M215 95 L325 95" stroke="#ff8a4c" marker-end="url(#ah)"/>
+    <path class="lk" data-f="atk" id="l2" d="M325 125 L215 125" stroke="#ef4444" marker-end="url(#ah)"/>
+    <path class="lk" data-f="tel" id="l3" d="M535 110 L645 110" stroke="#22c55e" marker-end="url(#ah)"/>
+    <path class="lk" data-f="tel" id="l4" d="M745 160 L745 310" stroke="#8b5cf6" marker-end="url(#ah)"/>
+    <path class="lk" data-f="ana" id="l5" d="M430 160 L430 310" stroke="#22d3ee" marker-end="url(#ah)"/>
+    <text class="lt" data-f="atk" x="270" y="82">lure + EXE</text>
+    <text class="lt" data-f="atk" x="270" y="178">C2 · 273.85 MB out</text>
+    <text class="lt" data-f="tel" x="590" y="97">logs :9997</text>
+    <text class="lt" data-f="tel" x="790" y="240">webhook</text>
+    <text class="lt" data-f="ana" x="470" y="240">PCAP</text>
+    <circle class="pk" data-f="atk" r="6" fill="#ff8a4c"><animateMotion dur="1.8s" repeatCount="indefinite" path="M215 95 L325 95"/></circle>
+    <circle class="pk" data-f="atk" r="6" fill="#ef4444"><animateMotion dur="1.2s" repeatCount="indefinite" path="M325 125 L215 125"/></circle>
+    <circle class="pk" data-f="atk" r="6" fill="#ef4444"><animateMotion dur="1.2s" begin=".6s" repeatCount="indefinite" path="M325 125 L215 125"/></circle>
+    <circle class="pk" data-f="tel" r="6" fill="#22c55e"><animateMotion dur="1.6s" repeatCount="indefinite" path="M535 110 L645 110"/></circle>
+    <circle class="pk" data-f="tel" r="6" fill="#8b5cf6"><animateMotion dur="2s" repeatCount="indefinite" path="M745 160 L745 310"/></circle>
+    <circle class="pk" data-f="ana" r="6" fill="#22d3ee"><animateMotion dur="2s" repeatCount="indefinite" path="M430 160 L430 310"/></circle>
+    <g class="nd" data-n="kali"><rect x="15" y="50" width="200" height="110" rx="14" stroke="#ff8a4c"/><text x="115" y="88" font-size="20" font-weight="800">Kali attacker</text><text x="115" y="114" font-size="15" fill="#22d3ee">192.168.1.87</text><text x="115" y="138" font-size="13" fill="#8fa1cc">MailHog · C2 :4444 / :4445</text></g>
+    <g class="nd" data-n="pc1"><rect x="325" y="50" width="210" height="110" rx="14" stroke="#3b82f6"/><text x="430" y="88" font-size="20" font-weight="800">PC1_V victim</text><text x="430" y="114" font-size="15" fill="#22d3ee">192.168.1.152</text><text x="430" y="138" font-size="13" fill="#8fa1cc">Sysmon · Defender · dumpcap</text></g>
+    <g class="nd" data-n="srv"><rect x="645" y="50" width="200" height="110" rx="14" stroke="#22c55e"/><text x="745" y="88" font-size="20" font-weight="800">Server_SPL</text><text x="745" y="114" font-size="15" fill="#22d3ee">192.168.1.187</text><text x="745" y="138" font-size="13" fill="#8fa1cc">Splunk 10.2 · Suricata 8</text></g>
+    <g class="nd" data-n="ana"><rect x="325" y="310" width="210" height="110" rx="14" stroke="#22d3ee"/><text x="430" y="348" font-size="20" font-weight="800">Analyst host</text><text x="430" y="374" font-size="13" fill="#8fa1cc">Wireshark · tshark · Python</text><text x="430" y="396" font-size="13" fill="#8fa1cc">Ollama on 127.0.0.1</text></g>
+    <g class="nd" data-n="shf"><rect x="645" y="310" width="200" height="110" rx="14" stroke="#8b5cf6"/><text x="745" y="355" font-size="20" font-weight="800">Shuffle SOAR</text><text x="745" y="382" font-size="13" fill="#8fa1cc">cloud · incident record</text></g>
+    <g class="nd" data-n="blind"><rect x="15" y="310" width="200" height="110" rx="14" stroke="#f5b041" stroke-dasharray="6 5"/><text x="115" y="352" font-size="19" font-weight="800" fill="#f5b041">⚠ Blind spot</text><text x="115" y="378" font-size="13" fill="#8fa1cc">live sensor saw only</text><text x="115" y="396" font-size="13" fill="#8fa1cc">the server's own traffic</text></g>
+   </svg>
+  </div>
+  <div class="panel" id="ninfo"></div>
+ </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+ <div class="kick rv"><b>03</b>Technology stack</div>
+ <h2 class="rv">Fourteen tools, <span class="g">five jobs</span></h2>
+ <div class="row rv" style="margin:6px 0 18px" id="sf"><button class="btn on" data-sf="all">All</button><button class="btn" data-sf="net">Network</button><button class="btn" data-sf="siem">SIEM &amp; host</button><button class="btn" data-sf="soar">SOAR</button><button class="btn" data-sf="ai">AI</button><button class="btn" data-sf="lab">Lab &amp; attack</button></div>
+ <div class="stack rv" id="stk"></div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+ <div class="kick rv"><b>04</b>Timeline · PST</div>
+ <h2 class="rv">From <span class="g">attack</span> to detection</h2>
+ <p class="lead rv">Three moments over two days. Choose one and press play, or click a dot.</p>
+ <div class="panel tlw rv">
+  <div class="row" style="justify-content:space-between">
+   <div class="row" id="tabs"><button class="btn on" data-t="0">3 Dec · the attack</button><button class="btn" data-t="1">3 Dec · containment</button><button class="btn" data-t="2">4 Dec · new detections</button></div>
+   <div class="row"><div id="tclock">--:--:--</div><button class="btn" id="tplay">▶ Play</button></div>
+  </div>
+  <svg id="tlsvg" viewBox="0 0 1300 290"></svg>
+  <div class="hint" id="thint"></div>
+ </div>
+</section>
+
+<!-- FINDINGS -->
+<section id="findings">
+ <div class="kick rv"><b>05</b>Deep investigation · Wireshark + Splunk</div>
+ <h2 class="rv">What we found – and <span class="g">how sure</span> we are</h2>
+ <p class="lead rv">Every finding carries a verdict. Filter by it.</p>
+ <div class="row rv" style="margin-bottom:18px" id="vf"><button class="btn on" data-v="all">All</button><button class="btn" data-v="c">Confirmed</button><button class="btn" data-v="i">Inferred</button><button class="btn" data-v="n">Not proven</button></div>
+ <div class="fgrid" id="fg"></div>
+</section>
+
+<!-- CONTAINMENT -->
+<section id="contain">
+ <div class="kick rv"><b>06</b>Incident response · 3 Dec</div>
+ <div class="row rv" style="justify-content:space-between;align-items:flex-end"><h2 style="margin:0">Contained in <span class="g">10 minutes</span></h2><div class="row"><div id="cclk">20:24:42</div><button class="btn" id="crun">▶ Replay</button></div></div>
+ <div id="cbar" class="rv"><i></i></div>
+ <div class="ph" id="ph"></div>
+ <div class="k3">
+  <div class="panel kp rv" style="--c:var(--gr)"><b data-count="0">0</b><span>malicious processes left after phase 2</span></div>
+  <div class="panel kp rv" style="--c:var(--cy)"><b data-count="6" data-suf=" / 6">0</b><span>encrypted files recovered (XOR 0x5A)</span></div>
+  <div class="panel kp rv" style="--c:var(--or)"><b data-count="82">0</b><span>malicious firewall rules removed (runs since 21 Nov)</span></div>
+ </div>
+ <p class="hint rv">The replay shows the phases in order, not to scale: start 20:24:42, payload quarantined 20:25, verified clean 20:34:30. Still open: re-image PC1_V and reset credentials, because SYSTEM was gained. Malware kept defanged and never re-run.</p>
+</section>
+
+<!-- PIPELINE -->
+<section id="pipeline">
+ <div class="kick rv"><b>07</b>Detection pipeline · 4 Dec · tested on recorded data</div>
+ <h2 class="rv">New detections, <span class="g">wired</span> to Shuffle</h2>
+ <p class="lead rv">Switch between the attack capture and the clean data: the new detections fire on one and stay silent on the other.</p>
+ <div class="row rv" style="margin-bottom:16px" id="ds"><button class="btn on" data-ds="a">Attack capture</button><button class="btn" data-ds="c">Clean captures + clean window</button></div>
+ <div class="pipe rv">
+  <div class="panel flow">
+   <div class="fn" style="--c:var(--or)"><b>Suricata</b><span>+4 rules live 08:12</span></div><div class="fa"><i></i></div>
+   <div class="fn" style="--c:var(--gr)"><b>Splunk</b><span>+4 alerts</span></div><div class="fa"><i style="animation-delay:.5s"></i></div>
+   <div class="fn" style="--c:var(--vi)"><b>Shuffle</b><span>incident record · 8 / 8 webhooks HTTP 200</span></div>
+  </div>
+  <div>
+   <div class="panel dt"><table id="dtab"><tr><th>Detection</th><th style="text-align:right" id="dth">Attack</th></tr></table></div>
+   <div class="panel" id="tune"><div style="flex:1"><b>Tuning SID 9100104 (large upload)</b><div class="hint" style="margin:4px 0 10px">Alerts on the attack capture</div><div class="row"><button class="btn on" data-tu="b">Before tuning</button><button class="btn" data-tu="a">After tuning</button></div></div><div class="num" id="tnum">5,552</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- AI -->
+<section id="ai">
+ <div class="kick rv"><b>08</b>Week 4 · Ollama llama3.2:3b on 127.0.0.1</div>
+ <h2 class="rv">Would you <span class="g">trust</span> the AI?</h2>
+ <div class="ai">
+  <div class="panel rv" style="padding:22px 24px">
+   <div style="font-size:15px;color:var(--mu)">21 claims from 7 prompts, each checked by hand against the evidence</div>
+   <div class="stbar" id="sb"></div>
+   <div class="lgd"><span><i style="background:var(--gr)"></i>Correct</span><span><i style="background:var(--am)"></i>Partly correct</span><span><i style="background:var(--rd)"></i>Wrong</span></div>
+   <div id="aitip">Hover or click a part of the bar.</div>
+  </div>
+  <div class="panel rv" style="padding:22px 24px"><ul class="ail">
+   <li><b>Local only</b> – the model runs on 127.0.0.1; no lab data leaves the host.</li>
+   <li><b>Prompt library</b> – alert triage, beacon check, command explain, kill chain, IOC extraction, FP review, executive summary.</li>
+   <li><b>Rule we kept</b> – AI output is a draft. Every MITRE ID, time and number in our reports comes from evidence.</li>
+  </ul></div>
+ </div>
+</section>
+
+<!-- OUTCOMES -->
+<section id="outcomes">
+ <div class="kick rv"><b>09</b>Outcomes</div>
+ <h2 class="rv">What <span class="g">changed</span></h2>
+ <div class="outs">
+  <div class="panel kp rv" style="--c:var(--gr)"><b data-count="7" data-suf=" / 7">0</b><span>attack stages proven with evidence</span></div>
+  <div class="panel kp rv" style="--c:var(--cy)"><b data-count="58" data-suf=" s">0</b><span>to the first alert</span></div>
+  <div class="panel kp rv" style="--c:var(--or)"><b data-count="273.85" data-dec="2" data-suf=" MB">0</b><span>exfiltration measured on the C2 channel</span></div>
+  <div class="panel kp rv" style="--c:var(--vi)"><b data-count="22">0</b><span>MITRE techniques across 10 tactics</span></div>
+  <div class="panel kp rv" style="--c:var(--bl)"><b data-count="24">0</b><span>new detections, 0 alerts on clean data</span></div>
+  <div class="panel kp rv" style="--c:var(--am)"><b data-count="26">0</b><span>Shuffle runs FINISHED: 18 live (3 Dec) + 8 tests (4 Dec)</span></div>
+  <div class="panel kp rv" style="--c:var(--gr)"><b>Contained</b><span>active at 11:31 → clean at 20:34</span></div>
+  <div class="panel kp rv" style="--c:var(--rd)"><b data-count="1">0</b><span>claim downgraded: the lsass dump is Not proven</span></div>
+ </div>
+</section>
+
+<footer><span><b>DEPI Project 1</b> · Network Traffic Analysis &amp; C2/Exfiltration Detection for SOC · Supervisor: Eng. Amr Adel</span><span>Verdicts: <span class="v c">Confirmed</span> <span class="v i">Inferred</span> <span class="v n">Not proven</span> · 1 MB = 1,000,000 bytes</span></footer>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const STATIC=/static/.test(location.search);if(STATIC)document.body.classList.add('static');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* background network */
+const cv=$('#bgc'),cx=cv.getContext('2d');let PTS=[];
+function bgInit(){cv.width=innerWidth;cv.height=innerHeight;PTS=Array.from({length:60},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}))}
+function bg(){cx.clearRect(0,0,cv.width,cv.height);const g=cx.createRadialGradient(cv.width*.8,cv.height*.05,40,cv.width*.8,cv.height*.05,cv.width*.8);g.addColorStop(0,'rgba(60,70,190,.2)');g.addColorStop(1,'rgba(6,10,24,0)');cx.fillStyle=g;cx.fillRect(0,0,cv.width,cv.height);
+ for(const p of PTS){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1}
+ for(let i=0;i<PTS.length;i++)for(let j=i+1;j<PTS.length;j++){const a=PTS[i],b=PTS[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<150){cx.strokeStyle=`rgba(90,140,255,${.14*(1-d/150)})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+ cx.fillStyle='rgba(120,180,255,.5)';for(const p of PTS){cx.beginPath();cx.arc(p.x,p.y,1.6,0,7);cx.fill()}
+ if(!STATIC)requestAnimationFrame(bg)}
+bgInit();bg();addEventListener('resize',()=>{bgInit();if(STATIC)bg()});
+
+/* counters */
+function fmt(v,dec){return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})}
+function count(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.count,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';
+ if(STATIC){el.textContent=fmt(to,dec)+suf;return}const t0=performance.now(),dur=1400;
+ (function f(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(to*e,dec)+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';if(STATIC){el.classList.add('in');el.querySelectorAll('[data-count]').forEach(count)}else io.observe(el)});
+
+/* top bar: progress + active section */
+const secs=$$('main section');
+function onScroll(){const h=document.documentElement;$('#bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+ let cur=secs[0].id;for(const s of secs)if(s.getBoundingClientRect().top<140)cur=s.id;$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* hero terminal */
+const TERM=['$ capinfos PC1_V_attack_2026-12-03.pcapng','369,333 packets · 555.087 s · 10:41:46 → 10:51:01 PST','$ verdicts --allowed','Confirmed · Inferred · Not proven ✓'];
+(async()=>{const el=$('#term');if(STATIC){el.textContent=TERM.join('\n');return}let out='';for(const l of TERM){for(const ch of l){out+=ch;el.textContent=out+'▌';await wait(l.startsWith('$')?28:8)}out+='\n';await wait(220)}el.textContent=out.trim()})();
+
+/* 01 roadmap */
+const RD=[
+ ['Isolated lab','Lab','var(--bl)','Three VirtualBox machines on an isolated lab network, plus an analyst host.',['Victim PC1_V','Kali attacker','Server_SPL']],
+ ['W1 Baseline','Week 1','var(--cy)','Normal traffic mapped before the attack, so the attack stands out against it.',['Protocol map','28 Wireshark filters','Annotated PCAP']],
+ ['Attack captured','3 Dec','var(--or)','A fake WinRAR update delivered through a MailHog mail: a 4,255,744-byte EXE that ran 7 attack stages.',['MailHog lure','4.26 MB EXE','7 stages']],
+ ['W2 Protocol & IDS','Week 2','var(--bl)','How the file arrived over HTTP, why the live IDS missed it, and the IOCs.',['HTTP delivery','Suricata replay','IOCs']],
+ ['W3 C2 & Exfil','Week 3','var(--vi)','A beacon every 32.2 s to :4445 and 273.85 MB sent out on :4444, mapped to MITRE ATT&CK.',['Beacon 32.2 s','273.85 MB out','22 techniques']],
+ ['SIEM + SOAR','Splunk · Shuffle','var(--gr)','Splunk alerts with threat intel, forwarded to Shuffle: first alert 58 s after the first malicious process.',['Splunk alerts','18 Shuffle runs','Threat intel']],
+ ['W4 AI triage','Week 4','var(--vi)','A local LLM drafted triage notes; 21 of its claims were checked by hand.',['Ollama local','7 prompts','Human check']],
+ ['Detection pack','4 Dec','var(--or)','24 new detections, tested on the attack and on clean data before going live.',['7 Suricata','9 Splunk','8 Sigma']],
+ ['Reports','Hand-in','var(--bl)','Final report, deep Wireshark and Splunk reports, containment and pipeline reports, evidence index, slides.',['Final report','Evidence index','Slides']]];
+$('#road').insertAdjacentHTML('beforeend',RD.map((r,i)=>`<div class="st" data-i="${i}" style="--c:${r[2]}"><div class="n">${i+1}</div><h4>${r[0]}</h4><small>${r[1]}</small></div>`).join(''));
+function rsel(i){$$('.st').forEach((s,k)=>s.classList.toggle('on',k<=i));$('#rfill').style.width=(i/(RD.length-1)*92)+'%';const r=RD[i];
+ $('#rd').style.setProperty('--c',r[2]);$('#rd').innerHTML=`<div class="big">${String(i+1).padStart(2,'0')}</div><div><h3>${r[0]}</h3><p>${r[3]}</p><div class="kw">${r[4].map(k=>`<span>${k}</span>`).join('')}</div></div>`}
+$$('.st').forEach(s=>s.onclick=()=>{rtour=false;rsel(+s.dataset.i)});rsel(STATIC?8:0);
+let rtour=false;$('#rplay').onclick=async()=>{rtour=true;for(let i=0;i<RD.length&&rtour;i++){rsel(i);await wait(1500)}rtour=false};
+
+/* 02 lab */
+const NI={kali:['Kali attacker','192.168.1.87',['Sent the lure mail with the EXE through MailHog (:8025)','Ran the Meterpreter listener on :4444','Backup shell port :4445 was closed – 150 SYNs refused']],
+ pc1:['PC1_V victim','192.168.1.152',['Opened the mail and ran the fake WinRAR update','Sysmon, Defender and dumpcap recorded everything','Sent 273.85 MB to the attacker on :4444']],
+ srv:['Server_SPL','192.168.1.187',['Splunk 10.2 with the nta_lab alerts','Suricata 8 as the live IDS sensor','Forwarded every alert to Shuffle by webhook']],
+ ana:['Analyst host','offline analysis',['Wireshark and tshark on the attack PCAP','Python scripts for every number in the reports','Ollama bound to 127.0.0.1 only']],
+ shf:['Shuffle SOAR','shuffler.io (cloud)',['Turned each Splunk alert into an incident record','18 runs FINISHED on 3 Dec, 0 aborted','6 POSTs lost to timeouts – Splunk\'s webhook has no retry']],
+ blind:['⚠ Blind spot','sensor placement',['The live Suricata sensor sits on the server','It only saw .187\'s own traffic – 0 victim ↔ attacker packets','Fix: a SPAN / mirror port for the workstation segment']]};
+function nsel(k){$$('#net .nd').forEach(n=>n.classList.toggle('on',n.dataset.n===k));const n=NI[k];$('#ninfo').innerHTML=`<h3>${n[0]}</h3><div class="ip">${n[1]}</div><ul>${n[2].map(x=>`<li>${x}</li>`).join('')}</ul>`}
+$$('#net .nd').forEach(n=>n.onclick=()=>nsel(n.dataset.n));nsel('pc1');
+function flow(f){$$('#flows .btn').forEach(b=>b.classList.toggle('on',b.dataset.fl===f));$$('#net [data-f]').forEach(e=>e.classList.toggle('on',f==='all'||e.dataset.f===f))}
+$$('#flows .btn').forEach(b=>b.onclick=()=>flow(b.dataset.fl));flow('all');
+
+/* 03 stack */
+const ST=[['Wireshark / tshark','net','var(--bl)'],['Suricata 8','net','var(--or)'],['Zeek','net','var(--cy)'],['Splunk 10.2','siem','var(--gr)'],['Sysmon','siem','var(--bl)'],['Sigma','siem','var(--vi)'],['MITRE ATT&CK','siem','var(--rd)'],['Shuffle SOAR','soar','var(--vi)'],['Ollama · llama3.2:3b','ai','var(--cy)'],['Python','ai','var(--am)'],['PowerShell','lab','var(--bl)'],['Kali · Metasploit','lab','var(--rd)'],['MailHog','lab','var(--or)'],['VirtualBox','lab','var(--gr)']];
+$('#stk').innerHTML=ST.map(s=>`<div class="tb" data-c="${s[1]}" style="--c:${s[2]}"><i></i>${s[0]}</div>`).join('');
+$$('#sf .btn').forEach(b=>b.onclick=()=>{$$('#sf .btn').forEach(x=>x.classList.toggle('on',x===b));$$('.tb').forEach(t=>t.classList.toggle('dim',b.dataset.sf!=='all'&&t.dataset.c!==b.dataset.sf))});
+
+/* 04 timeline */
+const CC={o:'#ff8a4c',b:'#3b82f6',p:'#8b5cf6',g:'#22c55e',c:'#22d3ee'};
+const TL=[
+ {name:'3 Dec · the attack',from:'10:41:46',to:'10:47:00',hint:'58 s between the first malicious process (10:42:36) and the first Splunk alert (10:43:34).',ev:[
+  ['10:41:57','gophish mail read','o'],['10:42:14','EXE downloaded','o'],['10:42:40','Defender · firewall · persistence · encryption','o'],['10:43:04','C2 to :4444','o'],['10:43:11','MZARUH stage on :4444','o'],['10:43:34','First Splunk alert','b'],['10:44:29','getsystem → SYSTEM','o'],['10:44:30','Shuffle run #1','p'],['10:45:08','C2 alert','b'],['10:46:16','118 processes opened, lsass among them','o']]},
+ {name:'3 Dec · containment',from:'20:24:00',to:'20:35:00',hint:'Evidence first, then contain, eradicate, recover and verify – every phase logged and screenshotted.',ev:[
+  ['20:24:42','Containment starts','g'],['20:25:00','Payload quarantined by Defender','g'],['20:34:30','Verified clean','g']]},
+ {name:'4 Dec · new detections',from:'08:12:00',to:'08:27:00',hint:'Tested on recorded data – the malware was not run again.',ev:[
+  ['08:12:53','4 Suricata rules live','c'],['08:25:02','First test alert to Shuffle','c'],['08:26:06','8th Shuffle run FINISHED','p']]}];
+const sec=t=>{const[a,b,c]=t.split(':').map(Number);return a*3600+b*60+c};const hms=s=>[s/3600|0,(s%3600)/60|0,s%60|0].map(x=>String(x).padStart(2,'0')).join(':');
+let tcur=0,tplaying=false;
+function tdraw(k){tcur=k;tplaying=false;$('#tplay').textContent='▶ Play';$$('#tabs .btn').forEach(b=>b.classList.toggle('on',+b.dataset.t===k));const T=TL[k],a=sec(T.from),z=sec(T.to),X=s=>60+(s-a)/(z-a)*1180;
+ let h=`<line x1="60" y1="150" x2="1240" y2="150" stroke="rgba(120,150,255,.3)" stroke-width="3"/>`;
+ for(let s=Math.ceil(a/60)*60;s<=z;s+=60*(z-a>800?2:1))h+=`<line x1="${X(s)}" y1="144" x2="${X(s)}" y2="156" stroke="rgba(120,150,255,.4)"/><text x="${X(s)}" y="174" font-size="11" fill="#6f80aa" text-anchor="middle">${hms(s).slice(0,5)}</text>`;
+ h+=`<line id="tcur" x1="60" y1="40" x2="60" y2="260" stroke="#22d3ee" stroke-width="2" opacity=".0"/>`;
+ T.ev.forEach((e,i)=>{const x=X(sec(e[0])),up=i%2===0,lvl=(i>>1)%2,y=up?112-lvl*46:216+lvl*46;const anchor=x>1000?'end':x<200?'start':'middle';
+  h+=`<g class="tev" data-s="${sec(e[0])}"><line x1="${x}" y1="150" x2="${x}" y2="${up?y+6:y-20}" stroke="${CC[e[2]]}" stroke-opacity=".5"/><circle cx="${x}" cy="150" r="9" fill="${CC[e[2]]}"><title>${e[0]} ${e[1]}</title></circle>
+  <text x="${x}" y="${y-14}" font-size="13" font-weight="700" fill="${CC[e[2]]}" text-anchor="${anchor}" font-family="Consolas,monospace">${e[0]}</text><text x="${x}" y="${y+2}" font-size="14" fill="#e8eeff" text-anchor="${anchor}">${e[1]}</text></g>`});
+ $('#tlsvg').innerHTML=h;$('#thint').textContent=T.hint;$('#tclock').textContent=T.from;
+ $$('.tev').forEach(g=>g.onclick=()=>{tplaying=false;tset(+g.dataset.s)});tset(STATIC?z:a)}
+function tset(s){const T=TL[tcur],a=sec(T.from),z=sec(T.to);$('#tclock').textContent=hms(s);$$('.tev').forEach(g=>g.classList.toggle('on',+g.dataset.s<=s));const c=$('#tcur');c.setAttribute('x1',60+(s-a)/(z-a)*1180);c.setAttribute('x2',60+(s-a)/(z-a)*1180);c.setAttribute('opacity',s>a&&s<z?.8:0)}
+$$('#tabs .btn').forEach(b=>b.onclick=()=>tdraw(+b.dataset.t));
+$('#tplay').onclick=async()=>{if(tplaying){tplaying=false;$('#tplay').textContent='▶ Play';return}tplaying=true;$('#tplay').textContent='❚❚ Pause';const T=TL[tcur],a=sec(T.from),z=sec(T.to),k=tcur;
+ for(let i=0;i<=200&&tplaying&&k===tcur;i++){tset(a+(z-a)*i/200);await wait(30)}tplaying=false;$('#tplay').textContent='▶ Play'};
+tdraw(0);
+
+/* 05 findings */
+const FD=[['Mail sent by a gophish kit (X-Mailer header); a second mailbox was also targeted','c','var(--bl)','Wireshark · MailHog'],
+ ['Meterpreter DLL stage MZARUH sent in clear on both :4444 sessions at 10:43:11','c','var(--or)','Wireshark · :4444'],
+ ['Backup shell loop to :4445 – 150 SYN, 150 RST, never connected','c','var(--vi)','Wireshark · :4445'],
+ ['All 7 designed behaviours checked; Defender disable tried 4 times, blocked; the decoy is a genuine signed WinRAR inside .data','c','var(--gr)','Splunk · Sysmon · Defender'],
+ ['Payload opened 118 processes in 1 s from unbacked memory – a process listing (T1057, T1055)','i','var(--am)','Splunk · Sysmon 10'],
+ ['lsass was among them – a credential dump (T1003.001)','n','var(--rd)','Splunk · Sysmon 10'],
+ ['273.85 MB left the victim to :4444; what it contains is encrypted','c','var(--or)','Wireshark · volume'],
+ ['Content of the 273.85 MB is sensitive data','n','var(--rd)','C2 is encrypted'],
+ ['Beacon every 32.2 s, standard deviation 0.20 s (jitter 0.6 %) – a machine, not a person','c','var(--cy)','Wireshark · 15 bursts']];
+$('#fg').innerHTML=FD.map(f=>`<div class="panel fc rv" data-v="${f[1]}" style="--c:${f[2]}"><div class="row" style="justify-content:space-between"><span class="t">${f[3]}</span><span class="v ${f[1]}">${{c:'Confirmed',i:'Inferred',n:'Not proven'}[f[1]]}</span></div><p>${f[0]}</p></div>`).join('');
+$$('#fg .rv').forEach(el=>STATIC?el.classList.add('in'):io.observe(el));
+$$('#vf .btn').forEach(b=>b.onclick=()=>{$$('#vf .btn').forEach(x=>x.classList.toggle('on',x===b));$$('.fc').forEach(c=>c.classList.toggle('dim',b.dataset.v!=='all'&&c.dataset.v!==b.dataset.v))});
+
+/* 06 containment */
+const PH=[['1 Evidence','Connections, processes and persistence backed up before any change.'],['2 Contain','Attacker blocked in/out, ports 4444/4445 blocked, 2 live sessions cut, 4 malicious processes stopped.'],['3 Eradicate','Run key, task and 82 malicious firewall rules removed; Defender quarantined the payload at 20:25.'],['4 Recover','6 .locked files restored with XOR 0x5A; the PDF hash equals the original.'],['5 Verify','All checks clean, :4444 unreachable, Splunk forwarding kept.']];
+$('#ph').innerHTML=PH.map(p=>`<div class="panel phc rv"><span class="ck">✓</span><h4>${p[0]}</h4><p>${p[1]}</p></div>`).join('');
+$$('#ph .rv').forEach(el=>STATIC?el.classList.add('in'):io.observe(el));
+function cset(n,s){$$('.phc').forEach((p,i)=>p.classList.toggle('on',i<n));$('#cbar i').style.width=(n/5*100)+'%';$('#cclk').textContent=s}
+let crun=false;$('#crun').onclick=async()=>{if(crun)return;crun=true;const a=sec('20:24:42'),z=sec('20:34:30');cset(0,'20:24:42');
+ for(let i=0;i<=100;i++){const s=a+(z-a)*i/100;const n=i===100?5:Math.min(4,Math.floor(i/20)+ (i>0?1:0));cset(n,hms(s));await wait(45)}crun=false};
+cset(STATIC?5:0,STATIC?'20:34:30':'20:24:42');
+const cobs=new IntersectionObserver(es=>{if(es[0].isIntersecting){$('#crun').click();cobs.disconnect()}},{threshold:.5});if(!STATIC)cobs.observe($('#ph'));
+
+/* 07 pipeline */
+const DT=[['<code>9100101</code> Meterpreter stage MZARUH','4'],['<code>9100102</code> gophish mail over HTTP','4'],['<code>9100103</code> SYN loop to :4445','7–8'],['<code>9100104</code> large upload (tuned)','1'],['<b>B2</b> self-delete (timeout + del)','1 row'],['<b>B4</b> exe in Temp from user folder','1 row'],['<b>B7</b> PowerShell TCPClient shell','1 row'],['<b>B7b</b> unbacked-memory access burst','1 row']];
+function dset(m){$$('#ds .btn').forEach(b=>b.classList.toggle('on',b.dataset.ds===m));
+ $('#dtab').innerHTML=`<tr><th>Detection</th><th style="text-align:right">${m==='a'?'Attack':'Clean'}</th></tr>`+DT.map(d=>`<tr><td>${d[0]}</td><td class="h ${m==='a'?'a':'z'}">${m==='a'?d[1]:'0'}</td></tr>`).join('')}
+$$('#ds .btn').forEach(b=>b.onclick=()=>dset(b.dataset.ds));dset('a');
+function tu(m){$$('[data-tu]').forEach(b=>b.classList.toggle('on',b.dataset.tu===m));$('#tnum').textContent=m==='a'?'1':'5,552';$('#tnum').style.color=m==='a'?'var(--gr)':'var(--or)'}
+$$('[data-tu]').forEach(b=>b.onclick=()=>tu(b.dataset.tu));tu(STATIC?'a':'b');
+
+/* 08 AI */
+const AI=[['Correct',6,'var(--gr)','e.g. P1 "true positive" and the P5 IOC list – copied correctly from the evidence.'],['Partly correct',5,'var(--am)','Right direction, wrong or missing details.'],['Wrong',10,'var(--rd)','e.g. P2 "not beaconing" (cv 0.6 % over 15 bursts is a textbook beacon) and P7 "sensitive data exfiltrated" (Not proven).']];
+$('#sb').innerHTML=AI.map(a=>`<div style="background:${a[2]};flex:0 0 0" data-w="${a[1]}">${a[1]}</div>`).join('');
+const sbobs=new IntersectionObserver(es=>{if(es[0].isIntersecting){$$('#sb div').forEach(d=>d.style.flex=d.dataset.w+' 1 0');sbobs.disconnect()}},{threshold:.4});
+$$('#sb div').forEach(d=>d.style.transition='flex 1s cubic-bezier(.2,.8,.2,1)');if(STATIC)$$('#sb div').forEach(d=>d.style.flex=d.dataset.w+' 1 0');else sbobs.observe($('#sb'));
+$$('#sb div').forEach((d,i)=>{const f=()=>$('#aitip').innerHTML=`<b>${AI[i][0]}: ${AI[i][1]} of 21.</b> ${AI[i][3]}`;d.onmouseenter=f;d.onclick=f});
+</script>
+</body>
+</html>

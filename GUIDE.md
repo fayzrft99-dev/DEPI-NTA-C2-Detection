@@ -15,7 +15,7 @@ On 3 Dec 2026, between 10:41 and 10:51 PST, the lab victim **PC1_V (192.168.1.15
 | Step | Open | Why |
 |---|---|---|
 | 1 | [`DELIVERABLES/00_START_HERE.pdf`](DELIVERABLES/00_START_HERE.pdf) | One page: reading order, folder list, team |
-| 2 | [`DELIVERABLES/08_Presentation_Infographic/DEPI_NTA_infographics.pdf`](DELIVERABLES/08_Presentation_Infographic/DEPI_NTA_infographics.pdf) | The whole story in two pages |
+| 2 | [`DELIVERABLES/08_Presentation_Infographic/DEPI_NTA_infographics.pdf`](DELIVERABLES/08_Presentation_Infographic/DEPI_NTA_infographics.pdf) | The whole story in two pages (or open `NTA_infographic_interactive.html` in a browser for the clickable version) |
 | 3 | [`DELIVERABLES/05_Final_Investigation/final_report.pdf`](DELIVERABLES/05_Final_Investigation/final_report.pdf) | The main report: every attack stage, verdicts, detections, recommendations |
 | 4 | Weekly reports, folders `01` → `04` | How each syllabus week was done, with its own evidence |
 | 5 | `06_Containment`, `07_Detection_Pipeline` | What was done after the attack |
@@ -25,7 +25,7 @@ On 3 Dec 2026, between 10:41 and 10:51 PST, the lab victim **PC1_V (192.168.1.15
 
 ## 3. `DELIVERABLES/`: the hand-in (start here)
 
-Everything in this folder is a **copy** made by [`scripts/build_deliverables.ps1`](scripts/build_deliverables.ps1) from `reports/`, `detections/` and `exports/`. Each report comes as **PDF** (to read) and **DOCX** (to edit). The presentation is the only HTML file.
+Everything in this folder is a **copy** made by [`scripts/build_deliverables.ps1`](scripts/build_deliverables.ps1) from `reports/`, `detections/` and `exports/`. Each report comes as **PDF** (to read) and **DOCX** (to edit). The presentation and the interactive infographic are the only HTML files.
 
 | Folder | Files | Answers the question |
 |---|---|---|
@@ -36,7 +36,7 @@ Everything in this folder is a **copy** made by [`scripts/build_deliverables.ps1
 | [`05_Final_Investigation`](DELIVERABLES/05_Final_Investigation) | `final_report`, `deep_splunk_report`, `splunk_report`, `splunk_new_detections.spl` | What happened on the host itself (Sysmon, Defender, Security log)? Which alerts fired? |
 | [`06_Containment`](DELIVERABLES/06_Containment) | `containment_report` | How the attack was stopped, cleaned and verified (3 Dec, 20:24–20:34) |
 | [`07_Detection_Pipeline`](DELIVERABLES/07_Detection_Pipeline) | `detection_pipeline_report`, `suricata_deep_rules_rev2.rules`, `splunk_deep_alerts.spl` | New rules tested by PCAP replay, through Splunk to Shuffle |
-| [`08_Presentation_Infographic`](DELIVERABLES/08_Presentation_Infographic) | `NTA_presentation.html`, `DEPI_NTA_infographics.pdf` | The 23-slide talk and the 2-page summary |
+| [`08_Presentation_Infographic`](DELIVERABLES/08_Presentation_Infographic) | `NTA_presentation.html`, `NTA_infographic_interactive.html`, `DEPI_NTA_infographics.pdf` | The 23-slide talk, the interactive one-page infographic and the 2-page printable summary |
 | [`09_Evidence_and_Decision_Log`](DELIVERABLES/09_Evidence_and_Decision_Log) | `evidence_index`, `evidence_index_sha256.txt`, `command_decision_log` | Every screenshot and export with its SHA256, and the reason behind each command |
 
 **Presentation:** GitHub shows the source code of `.html` files, not the page. Download `NTA_presentation.html` and open it in a browser. Keys: → / Space = next slide, ← = previous, O = overview, F = full screen, P = play the slide's animation (kill chain, timeline, alert race, containment replay), ? = all shortcuts. Most slides can be clicked: the lab machines, the attack stages, the Wireshark filters and packets, the MITRE grid, the AI "trust or reject" game and the list of gaps.

@@ -11,7 +11,7 @@ $map = [ordered]@{
   '05_Final_Investigation'          = @("$R\final_report.pdf", "$R\final_report.docx", "$R\deep_splunk_report.pdf", "$R\deep_splunk_report.docx", "$R\splunk_report.pdf", "$R\splunk_report.docx", "$Project\detections\splunk_new_detections.spl")
   '06_Containment'                  = @("$R\containment_report.pdf", "$R\containment_report.docx")
   '07_Detection_Pipeline'           = @("$R\detection_pipeline_report.pdf", "$R\detection_pipeline_report.docx", "$Project\detections\suricata_deep_rules_rev2.rules", "$Project\detections\splunk_deep_alerts.spl")
-  '08_Presentation_Infographic'     = @("$R\presentation\NTA_presentation.html", "$R\infographic\DEPI_NTA_infographics.pdf")
+  '08_Presentation_Infographic'     = @("$R\presentation\NTA_presentation.html", "$R\infographic\DEPI_NTA_infographics.pdf", "$R\infographic\NTA_infographic_interactive.html")
   '09_Evidence_and_Decision_Log'    = @("$R\evidence_index.pdf", "$R\evidence_index.docx", "$R\evidence_index_sha256.txt", "$R\command_decision_log.pdf", "$R\command_decision_log.docx")
 }
 foreach ($k in $map.Keys) { foreach ($src in $map[$k]) { if (-not (Test-Path $src)) { throw "missing source: $src" } } }

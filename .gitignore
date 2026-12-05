@@ -29,6 +29,7 @@ reports/presentation_backup_*.html
 reports/html/
 reports/start_here/*.html
 reports/infographic/*.html
+!reports/infographic/NTA_infographic_interactive.html
 scripts/build_study_pack.py
 scripts/study_pack_to_pdf.ps1
 scripts/build_pres_notes.py
