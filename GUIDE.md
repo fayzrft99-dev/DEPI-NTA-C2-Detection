@@ -39,7 +39,7 @@ Everything in this folder is a **copy** made by [`scripts/build_deliverables.ps1
 | [`08_Presentation_Infographic`](DELIVERABLES/08_Presentation_Infographic) | `NTA_presentation.html`, `DEPI_NTA_infographics.pdf` | The 23-slide talk and the 2-page summary |
 | [`09_Evidence_and_Decision_Log`](DELIVERABLES/09_Evidence_and_Decision_Log) | `evidence_index`, `evidence_index_sha256.txt`, `command_decision_log` | Every screenshot and export with its SHA256, and the reason behind each command |
 
-**Presentation:** GitHub shows the source code of `.html` files, not the page. Download `NTA_presentation.html` and open it in a browser. Keys: → / Space = next slide, ← = previous, O = overview, F = full screen, P = play the timeline (on the *Live timeline* slide).
+**Presentation:** GitHub shows the source code of `.html` files, not the page. Download `NTA_presentation.html` and open it in a browser. Keys: → / Space = next slide, ← = previous, O = overview, F = full screen, P = play the slide's animation (kill chain, timeline, alert race, containment replay), ? = all shortcuts. Most slides can be clicked: the lab machines, the attack stages, the Wireshark filters and packets, the MITRE grid, the AI "trust or reject" game and the list of gaps.
 
 ### Which report for which question
 
