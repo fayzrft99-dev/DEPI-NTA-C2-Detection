@@ -1,0 +1,10 @@
+3949	W2 DELIVERY: MailHog API JSON carries base64 PE header (TVqQ...) of attachment WinRAR_Update_v7.01.exe
+6237	EVIDENCE QUALITY: first lost segment on 8025 stream - capture gaps, response not dissected
+50967	W2 DELIVERY: victim browser GET /api/v1/messages/.../download from MailHog 192.168.1.87:8025 (EXE download)
+71175	W3 C2: first SYN victim->attacker:4444 (Meterpreter stager), T1571
+71374	W3 C2: attacker-side SYN on 4444 session 2
+72410	W3 EXFIL/C2: first >1000 B segment victim->attacker on 4444 (payload upload)
+73053	W3 BEACON: first SYN to 4445 (PowerShell reverse shell retry loop, every ~32.2 s)
+73054	W3 BEACON: RST from 4445 - port closed on attacker, shell not listening
+333231	W3 EXFIL/C2: last >1000 B segment victim->attacker on 4444
+365090	W3 BEACON: last SYN to 4445 in capture

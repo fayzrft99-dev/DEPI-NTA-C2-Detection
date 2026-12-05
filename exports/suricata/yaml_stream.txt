@@ -1,0 +1,28 @@
+﻿#                               # defaults to 8, if no configuration was provided. 0 means no limit.
+
+stream:
+  memcap: 64 MiB
+  #memcap-policy: ignore
+  checksum-validation: yes      # reject incorrect csums
+  #midstream: false
+  #midstream-policy: ignore
+  inline: auto                  # auto will use inline mode in IPS mode, yes or no set it statically
+  reassembly:
+    urgent:
+      policy: oob              # drop, inline, oob (1 byte, see RFC 6093, 3.1), gap
+      oob-limit-policy: drop
+    memcap: 256 MiB
+    #memcap-policy: ignore
+    depth: 16 MiB                # reassemble 1 MiB into a stream
+    toserver-chunk-size: 2560
+    toclient-chunk-size: 2560
+    randomize-chunk-size: yes
+    #randomize-chunk-range: 10
+    #raw: yes
+    #segment-prealloc: 2048
+    #check-overlap-different-data: true
+
+1669: #   midstream: false            # don't allow midstream session pickups
+1670: #   midstream-policy: ignore    # The exception policy value can be "drop-flow",
+1729:   #midstream: false
+1730:   #midstream-policy: ignore

@@ -1,0 +1,67 @@
+t,Image,ProcessId,TargetFilename
+10:42:40.405,C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,9132,C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe:SmartScreen
+10:42:40.405,C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,9132,C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe
+10:42:42.029,C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,9624,C:\Users\Soso\Downloads\README_Black_Eagle.txt
+10:42:53.088,C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,9624,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe
+10:42:53.357,C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,4680,C:\Users\Soso\Downloads\README_Black_Eagle.txt
+10:43:02.283,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\__tmp_rar_sfx_access_check_34520937
+10:43:02.284,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\Descript.ion
+10:43:02.352,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\ReadMe.txt
+10:43:02.363,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\License.txt
+10:43:02.403,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\Rar.txt
+10:43:02.415,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\WhatsNew.txt
+10:43:02.443,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\Order.htm
+10:43:02.448,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\RarFiles.lst
+10:43:02.492,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\Rar.exe
+10:43:02.492,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\Uninstall.lst
+10:43:03.209,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\Uninstall.exe
+10:43:03.209,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\RarExtInstaller.exe
+10:43:03.210,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\WinRAR.exe
+10:43:03.210,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\UnRAR.exe
+10:43:03.211,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\RarExt32.dll
+10:43:03.211,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\RarExt.dll
+10:43:03.211,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\7zxa.dll
+10:43:03.212,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\Zip.SFX
+10:43:03.212,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\WinCon32.SFX
+10:43:03.212,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\WinCon.SFX
+10:43:03.212,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\Default32.SFX
+10:43:03.212,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\Default.SFX
+10:43:03.212,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\Resources.pri
+10:43:03.212,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\RarExtPackage.msix
+10:43:03.213,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\WinRAR.chm
+10:43:03.213,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\RarExtLogo.altform-unplated_targetsize-64.png
+10:43:03.213,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\RarExtLogo.altform-unplated_targetsize-48.png
+10:43:03.213,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\RarExtLogo.altform-unplated_targetsize-32.png
+10:43:03.213,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,10132,C:\Program Files\WinRAR\Zip32.SFX
+10:43:20.286,C:\Windows\system32\svchost.exe,704,C:\Windows\Prefetch\WINRARUPDATE.EXE-D5475670.pf
+10:43:20.428,C:\Windows\system32\svchost.exe,704,C:\Windows\Prefetch\WINRAR_UPDATE_V7.01.EXE-10697920.pf
+10:43:20.510,C:\Windows\system32\svchost.exe,704,C:\Windows\Prefetch\WINRAR-X64-701.EXE-6A165DF8.pf
+10:43:20.525,C:\Windows\system32\svchost.exe,704,C:\Windows\Prefetch\WINRARUPDATE.EXE-D5475670.pf
+10:47:00.607,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\__tmp_rar_sfx_access_check_34759390
+10:47:00.680,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\Descript.ion
+10:47:00.701,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\ReadMe.txt
+10:47:00.728,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\License.txt
+10:47:00.746,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\Rar.txt
+10:47:01.246,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\Rar.exe
+10:47:01.246,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\Uninstall.lst
+10:47:01.246,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\RarFiles.lst
+10:47:01.246,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\Order.htm
+10:47:01.246,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\WhatsNew.txt
+10:47:01.284,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\RarExtInstaller.exe
+10:47:01.360,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\UnRAR.exe
+10:47:01.386,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\WinRAR.exe
+10:47:01.490,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\7zxa.dll
+10:47:01.516,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\RarExt.dll
+10:47:01.542,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\RarExt32.dll
+10:47:01.571,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\RarExtPackage.msix
+10:47:01.611,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\Default.SFX
+10:47:01.611,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\Resources.pri
+10:47:01.632,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\Default32.SFX
+10:47:01.649,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\WinCon.SFX
+10:47:01.674,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\WinCon32.SFX
+10:47:01.707,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\Zip.SFX
+10:47:01.800,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\RarExtLogo.altform-unplated_targetsize-32.png
+10:47:01.800,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\Zip32.SFX
+10:47:01.801,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\WinRAR.chm
+10:47:01.801,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\RarExtLogo.altform-unplated_targetsize-64.png
+10:47:01.801,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,4556,C:\Program Files\WinRAR\RarExtLogo.altform-unplated_targetsize-48.png

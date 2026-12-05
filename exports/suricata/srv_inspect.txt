@@ -1,0 +1,344 @@
+﻿== 2026-12-03 12:08:02 Pacific Standard Time
+-- Suricata dir
+
+Name                  Length    LastWriteTime         
+----                  ------    -------------         
+log                             12/2/2026 12:54:06 PM 
+rules                           12/2/2026 12:54:05 PM 
+batch.bat             36        1/21/2012 5:39:48 PM  
+classification.config 3245      12/1/2026 1:17:28 PM  
+HOW_TO_Windows.pdf    169631    8/28/2018 4:01:22 AM  
+libGeoIP-1.dll        258325    2/1/2022 1:10:18 AM   
+libjansson-4.dll      152562    5/31/2025 7:58:38 AM  
+liblz4.dll            158649    7/22/2024 6:08:26 PM  
+liblzma-5.dll         188764    4/11/2025 6:15:20 AM  
+libmaxminddb-0.dll    57332     1/18/2018 4:13:14 AM  
+libnspr4.dll          323716    4/13/2023 2:20:56 AM  
+libpcre-1.dll         281695    7/27/2021 5:23:48 AM  
+libpcre2-8-0.dll      706178    2/18/2025 12:56:26 PM 
+libplc4.dll           25295     4/13/2023 2:20:56 AM  
+libplds4.dll          21550     4/13/2023 2:20:56 AM  
+libssp-0.dll          43429     10/31/2020 1:18:58 PM 
+libwinpthread-1.dll   64409     6/8/2025 2:25:26 AM   
+libyaml-0-2.dll       153518    12/17/2023 10:26:44 AM
+LICENSE               17987     1/20/2012 5:17:30 PM  
+magic.mgc             5305856   7/25/2018 11:28:10 PM 
+msvcrt.dll            634824    7/16/2016 7:18:44 AM  
+nss3.dll              1395347   5/28/2025 12:11:28 AM 
+nssutil3.dll          169084    5/28/2025 12:11:28 AM 
+reference.config      1701      10/28/2026 3:51:12 PM 
+suricata.exe          119510802 10/30/2026 1:56:38 AM 
+suricata.yaml         93629     12/2/2026 12:58:07 PM 
+suricata.yaml.orig    97383     11/1/2026 1:51:54 AM  
+WinDivert.dll         23552     8/3/2018 3:51:56 AM   
+WinDivert64.sys       50592     8/3/2018 3:51:56 AM   
+zlib1.dll             93720     5/22/2019 6:06:36 AM  
+
+
+
+-- Suricata service
+
+Name      Status StartType
+----      ------ ---------
+Suricata Running Automatic
+
+
+
+
+PathName                                                                                                                                         
+--------                                                                                                                                         
+"C:\Program Files\Suricata\suricata.exe" "-c" "C:\Program Files\Suricata\suricata.yaml" "-i" "192.168.1.187" "-l" "C:\Program Files\Suricata\log"
+
+
+
+-- rules dir
+
+Name                     Length LastWriteTime        
+----                     ------ -------------        
+app-layer-events.rules     1858 10/28/2026 3:51:12 PM
+decoder-events.rules      21455 10/28/2026 6:34:46 PM
+dhcp-events.rules           468 10/28/2026 3:51:12 PM
+dnp3-events.rules          1996 10/28/2026 3:51:12 PM
+dns-events.rules           2202 10/28/2026 3:51:12 PM
+enip-events.rules           524 10/28/2026 3:51:12 PM
+et-open.rules          48326921 12/2/2026 12:58:06 PM
+files.rules                4005 10/28/2026 3:51:12 PM
+ftp-events.rules           1146 10/29/2026 6:52:16 AM
+http-events.rules         15332 10/28/2026 3:51:12 PM
+http2-events.rules         4981 10/28/2026 6:34:46 PM
+ipsec-events.rules         2834 10/28/2026 3:51:12 PM
+kerberos-events.rules       585 10/28/2026 3:51:12 PM
+local.rules                1943 12/3/2026 1:46:01 AM 
+modbus-events.rules        1856 10/28/2026 3:51:12 PM
+mqtt-events.rules          2523 10/28/2026 3:51:12 PM
+nfs-events.rules            729 10/28/2026 3:51:12 PM
+ntp-events.rules            558 10/28/2026 3:51:12 PM
+quick-events.rules          721 10/28/2026 3:51:12 PM
+rfb-events.rules           1085 10/28/2026 3:51:12 PM
+smb-events.rules           4607 10/28/2026 3:51:12 PM
+smtp-events.rules          5658 10/28/2026 3:51:12 PM
+ssh-events.rules            719 10/28/2026 3:51:12 PM
+stream-events.rules       17569 10/28/2026 3:51:12 PM
+tls-events.rules           7344 10/28/2026 3:51:12 PM
+websocket-events.rules      614 10/28/2026 3:51:12 PM
+
+
+
+-- local rules
+## C:\Program Files\Suricata\rules\local.rules
+alert tcp $HOME_NET any -> $HOME_NET 4444 (msg:"LOCAL Internal connection to TCP/4444 (Metasploit default handler)"; flow:to_server,established; threshold:type limit, track by_src, seconds 300, count 1; classtype:trojan-activity; sid:1000001; rev:2;)
+alert tcp $HOME_NET 4445 -> $HOME_NET any (msg:"LOCAL Repeated refused connections to TCP/4445 (RST,ACK from internal host)"; flags:RA; threshold:type both, track by_dst, count 20, seconds 300; classtype:attempted-recon; sid:1000002; rev:2;)
+alert http $HOME_NET any -> $HOME_NET any (msg:"LOCAL EXE download over HTTP from an internal host"; flow:to_server,established; http.uri; content:".exe"; endswith; classtype:policy-violation; sid:1000003; rev:2;)
+alert http $HOME_NET any -> $HOME_NET any (msg:"LOCAL GoPhish recipient-ID request (rid=) to an internal host"; flow:to_server,established; http.uri; content:"rid="; classtype:policy-violation; sid:1000004; rev:2;)
+alert tcp $HOME_NET any -> ![192.168.1.187] any (msg:"LOCAL Large outbound transfer (client sent > 500 KB in one session, SIEM excluded)"; flow:established,to_server; stream_size:client,>,500000; threshold:type limit, track by_src, seconds 600, count 1; classtype:policy-violation; sid:1000005; rev:2;)
+alert tcp $HOME_NET any -> $HOME_NET ![53,139,445,3389,8000,8089,9997] (msg:"LOCAL Repeated SYNs to an uncommon internal port (beacon or retry loop)"; flags:S; threshold:type both, track by_src, count 20, seconds 300; classtype:attempted-recon; sid:1000006; rev:1;)
+alert http $HOME_NET any -> $HOME_NET any (msg:"LOCAL PE file served over HTTP by an internal host"; flow:established,to_client; file.data; content:"MZ"; depth:2; classtype:trojan-activity; sid:1000007; rev:1;)
+alert tcp any any -> $HOME_NET any (msg:"LOCAL Possible TCP port scan (>= 100 SYNs from one source in 10 s)"; flags:S,12; threshold:type threshold, track by_src, count 100, seconds 10; classtype:attempted-recon; sid:1000008; rev:1;)
+-- yaml: rule-files / outputs / HOME_NET / interfaces
+18:     HOME_NET: "[192.168.1.0/24]"
+19:     #HOME_NET: "[192.168.1.0/24]"
+20:     #HOME_NET: "[192.168.1.0/24]"
+21:     #HOME_NET: "[192.168.1.0/24]"
+22:     #HOME_NET: "any"
+98:   - eve-log:
+101:       filename: eve.json
+157:       community-id: false
+159:       community-id-seed: 0
+182:             # payload-buffer-size: 4 KiB  # max size of payload buffer to output in eve-log
+216:             # payload-buffer-size: 4 KiB # max size of frame payload buffer to output in eve-log
+253:             # custom allows additional HTTP fields to be included in eve-log.
+290:             # custom controls which TLS fields that are included in eve-log
+490:   # eve-log. If write-fileinfo is set to yes, then each file will have
+507:       # as a fileinfo record to the main eve-log.
+662:   - interface: eth0
+742:   - interface: default
+750:   - interface: default
+805:     - interface: 0000:3b:00.0 # PCIe address of the NIC port
+836:     - interface: default
+855: pcap:
+856:   - interface: eth0
+883:   - interface: default
+1948:         - interface: "enp4s0f0" # 0000:3b:00.0 # net_bonding0 # ens1f0
+2129:  - interface: eth2
+2166:  - interface: default
+2171:   - interface: eth0
+2216:   - interface: default
+2341: default-rule-path: C:\\Program Files\\Suricata\\rules\\
+2344: rule-files:
+2345:   - et-open.rules
+2346:   - local.rules
+-- Splunk inputs (monitor stanzas)
+## C:\Program Files\Splunk\etc\apps\launcher\local\inputs.conf
+
+[splunktcp://9997]
+connection_host = ip
+## C:\Program Files\Splunk\etc\apps\nta_lab\local\inputs.conf
+[monitor://C:\Program Files\Suricata\log\eve.json]
+index = network
+sourcetype = suricata
+disabled = 0
+
+[monitor://C:\NTA\suricata-offline\*\eve.json]
+index = network
+sourcetype = suricata
+crcSalt = <SOURCE>
+disabled = 0
+-- props for suricata
+## C:\Program Files\Splunk\etc\apps\learned\local\props.conf
+
+[splunk_secure_gateway-too_small]
+PREFIX_SOURCETYPE = True
+SHOULD_LINEMERGE = False
+is_valid = True
+maxDist = 9999
+
+[cloudgateway_untracked-too_small]
+PREFIX_SOURCETYPE = True
+SHOULD_LINEMERGE = False
+is_valid = True
+maxDist = 9999
+
+[audit_v-too_small]
+PREFIX_SOURCETYPE = True
+SHOULD_LINEMERGE = False
+is_valid = True
+maxDist = 9999
+
+[export_metrics-too_small]
+PREFIX_SOURCETYPE = True
+SHOULD_LINEMERGE = False
+is_valid = True
+maxDist = 9999
+
+[splunk_secure_gateway_kvstore_service-too_small]
+PREFIX_SOURCETYPE = True
+SHOULD_LINEMERGE = False
+is_valid = True
+maxDist = 9999
+
+[splunk_secure_gateway_metrics-too_small]
+PREFIX_SOURCETYPE = True
+SHOULD_LINEMERGE = False
+is_valid = True
+maxDist = 9999
+
+[splunk_instrumentation-too_small]
+PREFIX_SOURCETYPE = True
+SHOULD_LINEMERGE = False
+is_valid = True
+maxDist = 9999
+## C:\Program Files\Splunk\etc\apps\nta_lab\local\props.conf
+[suricata]
+INDEXED_EXTRACTIONS = json
+KV_MODE = none
+TIMESTAMP_FIELDS = timestamp
+TIME_FORMAT = %Y-%m-%dT%H:%M:%S.%6N%z
+SHOULD_LINEMERGE = false
+-- nta_lab savedsearches (names, cron, disabled, action)
+[NTA - C2 connection to 4444-4445 (Sysmon EID 3)]
+action.webhook = 1
+alert.suppress = 1
+alert.suppress.fields = signature
+alert.suppress.period = 30m
+counttype = number of events
+cron_schedule = */5 * * * *
+dispatch.earliest_time = -15m
+dispatch.latest_time = now
+enableSched = 1
+quantity = 0
+relation = greater than
+[NTA - Defender detection or tampering]
+action.webhook = 1
+alert.suppress = 1
+alert.suppress.fields = signature
+alert.suppress.period = 30m
+counttype = number of events
+cron_schedule = 1-59/5 * * * *
+dispatch.earliest_time = -15m
+dispatch.latest_time = now
+enableSched = 1
+quantity = 0
+relation = greater than
+[NTA - Hidden or encoded PowerShell]
+action.webhook = 1
+alert.suppress = 1
+alert.suppress.fields = signature
+alert.suppress.period = 30m
+counttype = number of events
+cron_schedule = 2-59/5 * * * *
+dispatch.earliest_time = -15m
+dispatch.latest_time = now
+enableSched = 1
+quantity = 0
+relation = greater than
+[NTA - Large outbound transfer (Suricata flow)]
+action.webhook = 1
+alert.suppress = 1
+alert.suppress.fields = signature
+alert.suppress.period = 30m
+counttype = number of events
+cron_schedule = 3-59/5 * * * *
+dispatch.earliest_time = -15m
+dispatch.latest_time = now
+enableSched = 1
+quantity = 0
+relation = greater than
+[NTA - Persistence (Run key or scheduled task)]
+action.webhook = 1
+alert.suppress = 1
+alert.suppress.fields = signature
+alert.suppress.period = 30m
+counttype = number of events
+cron_schedule = 4-59/5 * * * *
+dispatch.earliest_time = -15m
+dispatch.latest_time = now
+enableSched = 1
+quantity = 0
+relation = greater than
+[NTA - Pipeline test (Splunk to Shuffle)]
+action.webhook = 1
+counttype = number of events
+cron_schedule = * * * * *
+disabled = 1
+dispatch.earliest_time = -1m
+dispatch.latest_time = now
+quantity = 0
+relation = greater than
+[NTA - Port scan (IDS sid 1000008 or port fan-out)]
+action.webhook = 1
+alert.suppress = 1
+alert.suppress.fields = signature
+alert.suppress.period = 30m
+counttype = number of events
+cron_schedule = */5 * * * *
+dispatch.earliest_time = -15m
+dispatch.latest_time = now
+enableSched = 1
+quantity = 0
+relation = greater than
+[NTA - Suricata alert]
+action.webhook = 1
+alert.suppress = 1
+alert.suppress.fields = signature
+alert.suppress.period = 30m
+counttype = number of events
+cron_schedule = 1-59/5 * * * *
+dispatch.earliest_time = -15m
+dispatch.latest_time = now
+enableSched = 1
+quantity = 0
+relation = greater than
+[NTA - Suspicious process from user-writable path (Sysmon EID 1)]
+action.webhook = 1
+alert.suppress = 1
+alert.suppress.fields = signature
+alert.suppress.period = 30m
+counttype = number of events
+cron_schedule = 2-59/5 * * * *
+dispatch.earliest_time = -15m
+dispatch.latest_time = now
+enableSched = 1
+quantity = 0
+relation = greater than
+[NTA - Threat intel match (IOC lookup)]
+action.webhook = 1
+alert.suppress = 1
+alert.suppress.fields = signature
+alert.suppress.period = 30m
+counttype = number of events
+cron_schedule = 3-59/5 * * * *
+dispatch.earliest_time = -15m
+dispatch.latest_time = now
+enableSched = 1
+quantity = 0
+relation = greater than
+-- lookups
+
+Name                 Length LastWriteTime       
+----                 ------ -------------       
+nta_threat_intel.csv  61068 12/3/2026 1:54:31 AM
+
+
+
+-- eve.json
+
+Name         Length    LastWriteTime        
+----         ------    -------------        
+files                  12/2/2026 12:52:42 PM
+eve.json     114445573 12/3/2026 12:08:05 PM
+fast.log     58233     12/3/2026 1:36:10 AM 
+stats.log    35643450  12/3/2026 3:47:23 AM 
+suricata.log 42685     12/3/2026 1:46:35 AM 
+
+
+
+-- free
+
+Name FreeMB
+---- ------
+C      2690
+D      8846
+
+
+
+DONE

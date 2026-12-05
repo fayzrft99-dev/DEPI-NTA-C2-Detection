@@ -1,0 +1,14 @@
+### PROMPT
+Facts (all confirmed):
+- 3 Dec 2026 10:42 PST, lab workstation PC1_V ran a fake WinRAR update delivered as an email attachment (MailHog).
+- It tried to disable Microsoft Defender (12 attempts blocked by Tamper Protection), added firewall rules, installed persistence (Run key + scheduled task), XOR-encrypted 6 files (*.locked) and left a ransom note.
+- It opened 2 Meterpreter sessions to 192.168.1.87:4444 and sent 273.85 MB to the attacker; it obtained SYSTEM via getsystem.
+- Splunk alerts fired within 1-5 minutes for C2, persistence, suspicious process, hidden PowerShell, threat intel. Defender tampering alert missed (fixed later). Live Suricata could not see the traffic (sensor placement).
+- At 11:31 the sessions were still active: not contained. Containment is pending the owner's decision.
+
+Write a 120-word executive summary for non-technical managers: what happened, impact, whether it is contained, top 3 actions. Do not invent numbers.
+
+### RESPONSE (9.8 s, 153 tokens)
+Executive Summary:
+
+A sophisticated cyber attack occurred on our lab workstation PC1_V on December 3, 2026. The attacker delivered a fake WinRAR update via email attachment, which attempted to disable Microsoft Defender and install persistence. The attack resulted in the creation of two Meterpreter sessions, which were used to exfiltrate sensitive data. The attack was detected by Splunk alerts, but the tampering alert was initially missed. The sessions remain active, and containment is pending owner's decision. The impact is significant, and immediate action is required to mitigate further damage. Top 3 actions: (1) Contain the attack, (2) Conduct a thorough forensic analysis, and (3) Implement enhanced security measures to prevent similar attacks in the future.

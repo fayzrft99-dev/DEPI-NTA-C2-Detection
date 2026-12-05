@@ -1,0 +1,2 @@
+host,targets,count,"first_seen","last_seen","dest_ip","dest_port",mitre,severity,signature,"src_ip"
+"DESKTOP-S2FPJLL",118,436,"12/03/2026 10:46:16.709","12/03/2026 10:46:17.132","many processes","n/a","T1055;T1057",high,"Code in unbacked memory opened 118 processes: C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe (pid 9624)","DESKTOP-S2FPJLL"

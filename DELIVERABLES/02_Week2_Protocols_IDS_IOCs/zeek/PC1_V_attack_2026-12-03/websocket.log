@@ -1,0 +1,10 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	websocket
+#open	2026-12-04-14-12-55
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	host	uri	user_agent	subprotocol	client_protocols	server_extensions	client_extensions
+#types	time	string	addr	port	addr	port	string	string	string	string	vector[string]	vector[string]	vector[string]
+1796323317.179092	C1Nj8t4sJ8uFQDe5Rf	192.168.1.152	51148	192.168.1.87	8025	192.168.1.87:8025	/api/v2/websocket	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0	-	-	-	permessage-deflate; client_max_window_bits
+#close	2026-12-04-14-13-19

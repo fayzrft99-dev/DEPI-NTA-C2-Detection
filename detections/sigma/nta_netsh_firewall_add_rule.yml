@@ -1,0 +1,15 @@
+title: Firewall rule added with netsh by a non-admin-tool parent
+id: 6d1f6a1e-6a4b-4c1e-9a51-0c4a1d0b1a02
+status: experimental
+description: netsh advfirewall firewall add rule (T1562.004). Lab malware opened 4444/4445 this way.
+author: NTA team (DEPI)
+date: 2026/12/03
+tags: [attack.defense_evasion, attack.t1562.004]
+logsource: {product: windows, category: process_creation}
+detection:
+  selection:
+    Image|endswith: '\netsh.exe'
+    CommandLine|contains|all: ['advfirewall', 'firewall', 'add', 'rule']
+  condition: selection
+falsepositives: [Software installers, admin scripts - baseline the parents]
+level: high

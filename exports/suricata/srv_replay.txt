@@ -1,0 +1,44 @@
+﻿== 2026-12-03 12:11:08
+-- attack_20261203 start 12:11:08
+Info: win32-service: Running as service: no
+i: suricata: This is Suricata version 8.0.8 RELEASE running in USER mode
+i: runmodes: thread stack size of 0 too small: setting to 512k
+W: threshold-config: Error opening file: "C:\Program Files\Suricata\\\threshold.config": No such file or directory
+W: detect: rule 1000006: SYN-only to port(s) 0:52 w/o direction specified, disabling for toclient direction
+W: suricata: setrlimit unavailable.
+i: threads: Threads created -> RX: 1 W: 2 FM: 1 FR: 1   Engine started.
+i: suricata: Signal Received.  Stopping engine.
+i: pcap: read 1 file, 369333 packets, 609750164 bytes
+-- attack_20261203 end 12:11:35
+
+Name         Length
+----         ------
+eve.json     140454
+fast.log       1643
+stats.log     15412
+suricata.log   2600
+
+
+
+-- baseline_W1 start 12:11:35
+Info: win32-service: Running as service: no
+i: suricata: This is Suricata version 8.0.8 RELEASE running in USER mode
+i: runmodes: thread stack size of 0 too small: setting to 512k
+W: threshold-config: Error opening file: "C:\Program Files\Suricata\\\threshold.config": No such file or directory
+W: detect: rule 1000006: SYN-only to port(s) 0:52 w/o direction specified, disabling for toclient direction
+W: suricata: setrlimit unavailable.
+i: threads: Threads created -> RX: 1 W: 2 FM: 1 FR: 1   Engine started.
+i: suricata: Signal Received.  Stopping engine.
+i: pcap: read 1 file, 153423 packets, 126014800 bytes
+-- baseline_W1 end 12:11:51
+
+Name          Length
+----          ------
+eve.json     1968288
+fast.log        7850
+stats.log       7501
+suricata.log    2562
+
+
+
+DONE

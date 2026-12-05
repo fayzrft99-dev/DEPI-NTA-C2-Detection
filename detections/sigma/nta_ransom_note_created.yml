@@ -1,0 +1,17 @@
+title: Ransom note README_Black_Eagle created
+id: 6d1f6a1e-6a4b-4c1e-9a51-0c4a1d0b1a01
+status: experimental
+description: Sysmon 11 file creation of the Black Eagle ransom note or *.locked files written by a process from a user-writable path (NTA lab, 3 Dec 2026).
+author: NTA team (DEPI)
+date: 2026/12/03
+tags: [attack.impact, attack.t1486]
+logsource: {product: windows, category: file_event}
+detection:
+  sel_note:
+    TargetFilename|contains: 'README_Black_Eagle'
+  sel_locked:
+    TargetFilename|endswith: '.locked'
+    Image|contains: '\Users\'
+  condition: sel_note or sel_locked
+falsepositives: [Legitimate tools that use the .locked extension]
+level: critical

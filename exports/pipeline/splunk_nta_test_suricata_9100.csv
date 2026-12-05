@@ -1,0 +1,7 @@
+signature,sid,"src_ip","dest_ip","dest_port",count,"first_seen","last_seen",host,mitre,severity
+"NTA Meterpreter reflective DLL stage (MZARUH)",9100101,"192.168.1.87","192.168.1.152",51158,2,"12/03/2026 11:43:11.140989","12/03/2026 11:43:11.141463","Suricata@Server_SPL","T1105;T1620",critical
+"NTA Meterpreter reflective DLL stage (MZARUH)",9100101,"192.168.1.87","192.168.1.152",51159,2,"12/03/2026 11:43:11.633569","12/03/2026 11:43:11.633823","Suricata@Server_SPL","T1105;T1620",critical
+"NTA gophish message viewed over HTTP",9100102,"192.168.1.87","192.168.1.152",51137,1,"12/03/2026 11:42:02.864926","12/03/2026 11:42:02.864926","Suricata@Server_SPL","T1566.001",medium
+"NTA gophish message viewed over HTTP",9100102,"192.168.1.87","192.168.1.152",51140,3,"12/03/2026 11:41:57.454900","12/03/2026 11:42:06.489977","Suricata@Server_SPL","T1566.001",medium
+"NTA large upload on non-standard port",9100104,"192.168.1.152","192.168.1.87",4444,1,"12/03/2026 11:47:33.878326","12/03/2026 11:47:33.878326","Suricata@Server_SPL","T1041;T1048",critical
+"NTA repeated SYN to 4445 (backup shell loop)",9100103,"192.168.1.152","192.168.1.87",4445,8,"12/03/2026 11:43:22.303563","12/03/2026 11:50:52.409077","Suricata@Server_SPL","T1059.001;T1095",critical

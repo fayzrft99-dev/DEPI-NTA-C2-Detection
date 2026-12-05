@@ -1,0 +1,16 @@
+﻿== 2026-12-03 13:04:51
+normalised: NTA - C2 connection to 4444-4445 (Sysmon EID 3) (search lines 18-18)
+normalised: NTA - Defender detection or tampering (search lines 37-37)
+normalised: NTA - Hidden or encoded PowerShell (search lines 56-56)
+normalised: NTA - Large outbound transfer (Suricata flow) (search lines 75-75)
+normalised: NTA - Persistence (Run key or scheduled task) (search lines 94-94)
+normalised: NTA - Pipeline test (Splunk to Shuffle) (search lines 108-108)
+normalised: NTA - Port scan (IDS sid 1000008 or port fan-out) (search lines 127-127)
+normalised: NTA - Suricata alert (search lines 146-146)
+normalised: NTA - Suspicious process from user-writable path (Sysmon EID 1) (search lines 165-165)
+normalised: NTA - Threat intel match (IOC lookup) (search lines 184-194)
+normalised: NTA - Ransom note created (Sysmon EID 11) (search lines 200-200)
+normalised: NTA - Firewall rule added by netsh (Sysmon EID 1) (search lines 218-218)
+normalised: NTA - getsystem named-pipe service (7045 or EID 1) (search lines 236-236)
+normalised: NTA - lsass access from user-writable path (Sysmon EID 10) (search lines 254-254)
+DONE

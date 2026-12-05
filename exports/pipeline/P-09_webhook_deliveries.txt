@@ -1,0 +1,24 @@
+﻿08:25:02.626  invoke webhook for  NTA TEST - B7 [attack window]
+08:25:04.803  invoke webhook for  NTA TEST - Suricata sid 9100101-104 [replayed attack]
+08:25:05.335      Shuffle webhook receiver responded HTTP status=200
+08:25:05.681      action script finished: 3046 ms, exit code=0
+08:25:07.102      Shuffle webhook receiver responded HTTP status=200
+08:25:07.982      action script finished: 3175 ms, exit code=0
+08:25:07.986  invoke webhook for  NTA TEST - Suricata sid 9100101-104 [replayed attack]
+08:25:09.617      Shuffle webhook receiver responded HTTP status=200
+08:25:10.671      action script finished: 2681 ms, exit code=0
+08:25:10.675  invoke webhook for  NTA TEST - Suricata sid 9100101-104 [replayed attack]
+08:25:11.891      Shuffle webhook receiver responded HTTP status=200
+08:25:12.693      action script finished: 2015 ms, exit code=0
+08:25:12.696  invoke webhook for  NTA TEST - Suricata sid 9100101-104 [replayed attack]
+08:25:13.838  invoke webhook for  NTA TEST - B4 [attack window]
+08:25:14.295      Shuffle webhook receiver responded HTTP status=200
+08:25:14.611      action script finished: 1909 ms, exit code=0
+08:25:15.311      Shuffle webhook receiver responded HTTP status=200
+08:25:15.969  invoke webhook for  NTA TEST - B7b [attack window]
+08:25:16.211      action script finished: 2368 ms, exit code=0
+08:25:16.868      Shuffle webhook receiver responded HTTP status=200
+08:25:17.904      action script finished: 1930 ms, exit code=0
+08:26:04.823  invoke webhook for  NTA TEST - B2 [attack window]
+08:26:06.388      Shuffle webhook receiver responded HTTP status=200
+08:26:07.073      action script finished: 2237 ms, exit code=0

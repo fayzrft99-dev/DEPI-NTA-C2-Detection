@@ -1,0 +1,1 @@
+SYNs=150 bursts=15 interval mean=32.23s sd=0.20s min=32.06 max=32.64 jitter(cv)=0.6%

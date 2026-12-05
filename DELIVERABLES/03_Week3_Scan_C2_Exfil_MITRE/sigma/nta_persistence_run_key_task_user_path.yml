@@ -1,0 +1,15 @@
+title: Logon persistence pointing to a binary in AppData
+id: 6d1f6a1e-6a4b-4c1e-9a51-0c4a1d0b1a07
+status: experimental
+description: Run-key value or schtasks /sc onlogon /rl highest that points into %APPDATA% (T1547.001, T1053.005).
+author: NTA team (DEPI)
+date: 2026/12/03
+tags: [attack.persistence, attack.t1547.001, attack.t1053.005]
+logsource: {product: windows, category: process_creation}
+detection:
+  sel_task:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains|all: ['/create', 'onlogon', '\AppData\']
+  condition: sel_task
+falsepositives: [Updaters installed per-user]
+level: high

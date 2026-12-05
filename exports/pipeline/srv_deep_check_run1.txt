@@ -1,0 +1,90 @@
+﻿== 2026-12-04 08:30:56
+-- scheduler.log (NTA TEST runs; newest last)
+12-04-2026 08:26:06  NTA TEST - B7 [clean window]                         status=success   results=0   suppressed=0 actions=
+12-04-2026 08:26:07  NTA TEST - B2 [attack window]                        status=success   results=1   suppressed=0 actions=webhook
+12-04-2026 08:26:15  NTA TEST - B4 [attack window]                        status=success   results=1   suppressed=1 actions=
+12-04-2026 08:26:39  NTA TEST - B4 [clean window]                         status=success   results=0   suppressed=0 actions=
+12-04-2026 08:27:02  NTA TEST - B7b [attack window]                       status=success   results=1   suppressed=1 actions=
+12-04-2026 08:27:02  NTA TEST - B7b [clean window]                        status=success   results=0   suppressed=0 actions=
+12-04-2026 08:27:04  NTA TEST - Suricata sid 9100101-104 [replayed attack] status=success   results=6   suppressed=6 actions=
+12-04-2026 08:27:04  NTA TEST - B7 [clean window]                         status=success   results=0   suppressed=0 actions=
+12-04-2026 08:27:04  NTA TEST - B2 [attack window]                        status=success   results=1   suppressed=1 actions=
+12-04-2026 08:27:04  NTA TEST - B2 [clean window]                         status=success   results=0   suppressed=0 actions=
+12-04-2026 08:27:07  NTA TEST - B7 [attack window]                        status=success   results=1   suppressed=1 actions=
+12-04-2026 08:27:14  NTA TEST - B4 [attack window]                        status=success   results=1   suppressed=1 actions=
+12-04-2026 08:27:36  NTA TEST - B4 [clean window]                         status=success   results=0   suppressed=0 actions=
+12-04-2026 08:28:01  NTA TEST - B2 [clean window]                         status=skipped   results=    suppressed= actions=
+12-04-2026 08:28:01  NTA TEST - Suricata sid 9100101-104 [replayed attack] status=skipped   results=    suppressed= actions=
+12-04-2026 08:28:01  NTA TEST - B2 [attack window]                        status=skipped   results=    suppressed= actions=
+12-04-2026 08:28:01  NTA TEST - B7 [clean window]                         status=skipped   results=    suppressed= actions=
+12-04-2026 08:28:01  NTA TEST - B7 [attack window]                        status=skipped   results=    suppressed= actions=
+12-04-2026 08:28:01  NTA TEST - B4 [attack window]                        status=skipped   results=    suppressed= actions=
+12-04-2026 08:28:01  NTA TEST - B4 [clean window]                         status=skipped   results=    suppressed= actions=
+12-04-2026 08:28:01  NTA TEST - B7b [clean window]                        status=success   results=0   suppressed=0 actions=
+12-04-2026 08:28:01  NTA TEST - B7b [attack window]                       status=success   results=1   suppressed=1 actions=
+12-04-2026 08:29:01  NTA TEST - B2 [attack window]                        status=success   results=1   suppressed=1 actions=
+12-04-2026 08:29:01  NTA TEST - B7 [clean window]                         status=success   results=0   suppressed=0 actions=
+12-04-2026 08:29:01  NTA TEST - B2 [clean window]                         status=success   results=0   suppressed=0 actions=
+12-04-2026 08:29:01  NTA TEST - Suricata sid 9100101-104 [replayed attack] status=success   results=6   suppressed=6 actions=
+12-04-2026 08:29:03  NTA TEST - B7 [attack window]                        status=success   results=1   suppressed=1 actions=
+12-04-2026 08:29:03  NTA TEST - B7b [attack window]                       status=success   results=1   suppressed=1 actions=
+12-04-2026 08:29:06  NTA TEST - B7b [clean window]                        status=success   results=0   suppressed=0 actions=
+12-04-2026 08:29:13  NTA TEST - B4 [attack window]                        status=success   results=1   suppressed=1 actions=
+12-04-2026 08:29:34  NTA TEST - B4 [clean window]                         status=success   results=0   suppressed=0 actions=
+12-04-2026 08:30:02  NTA TEST - B7b [clean window]                        status=success   results=0   suppressed=0 actions=
+12-04-2026 08:30:04  NTA TEST - B2 [clean window]                         status=success   results=0   suppressed=0 actions=
+12-04-2026 08:30:04  NTA TEST - B7 [clean window]                         status=success   results=0   suppressed=0 actions=
+12-04-2026 08:30:04  NTA TEST - Suricata sid 9100101-104 [replayed attack] status=success   results=6   suppressed=6 actions=
+12-04-2026 08:30:04  NTA TEST - B7b [attack window]                       status=success   results=1   suppressed=1 actions=
+12-04-2026 08:30:06  NTA TEST - B4 [clean window]                         status=skipped   results=    suppressed= actions=
+12-04-2026 08:30:06  NTA TEST - B7 [attack window]                        status=success   results=1   suppressed=1 actions=
+12-04-2026 08:30:06  NTA TEST - B2 [attack window]                        status=success   results=1   suppressed=1 actions=
+12-04-2026 08:30:13  NTA TEST - B4 [attack window]                        status=success   results=1   suppressed=1 actions=
+-- splunkd.log webhook (sendmodalert) for NTA TEST
+12-04-2026 01:05:14.297 -0800 ERROR sendmodalert [1760 AlertNotifierWorker-0] - action=webhook STDERR -  Error sending webhook request: <urlopen error [Errno 11001] getaddrinfo failed>
+12-04-2026 01:05:14.665 -0800 INFO  sendmodalert [1760 AlertNotifierWorker-0] - action=webhook - Alert action script completed in duration=12441 ms with exit code=2
+12-04-2026 01:05:14.665 -0800 WARN  sendmodalert [1760 AlertNotifierWorker-0] - action=webhook - Alert action script returned error code=2
+12-04-2026 01:10:02.154 -0800 ERROR sendmodalert [6440 AlertNotifierWorker-0] - action=webhook STDERR -  Error sending webhook request: <urlopen error [Errno 11001] getaddrinfo failed>
+12-04-2026 01:10:02.407 -0800 INFO  sendmodalert [6440 AlertNotifierWorker-0] - action=webhook - Alert action script completed in duration=932 ms with exit code=2
+12-04-2026 01:10:02.407 -0800 WARN  sendmodalert [6440 AlertNotifierWorker-0] - action=webhook - Alert action script returned error code=2
+12-04-2026 08:25:02.626 -0800 INFO  sendmodalert [8540 AlertNotifierWorker-0] - Invoking modular alert action=webhook for search="NTA TEST - B7 [attack window]" sid="scheduler__nobody_bnRhX2xhYg__RMD5a4030704ac3cd45a_at_1796401500_2" in app="nta_lab" owner="no
+12-04-2026 08:25:04.803 -0800 INFO  sendmodalert [8968 AlertNotifierWorker-1] - Invoking modular alert action=webhook for search="NTA TEST - Suricata sid 9100101-104 [replayed attack]" sid="scheduler__nobody_bnRhX2xhYg__RMD5098795335af18292_at_1796401500_5" in
+12-04-2026 08:25:05.335 -0800 INFO  sendmodalert [8540 AlertNotifierWorker-0] - action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+12-04-2026 08:25:05.681 -0800 INFO  sendmodalert [8540 AlertNotifierWorker-0] - action=webhook - Alert action script completed in duration=3046 ms with exit code=0
+12-04-2026 08:25:07.102 -0800 INFO  sendmodalert [8968 AlertNotifierWorker-1] - action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+12-04-2026 08:25:07.982 -0800 INFO  sendmodalert [8968 AlertNotifierWorker-1] - action=webhook - Alert action script completed in duration=3175 ms with exit code=0
+12-04-2026 08:25:07.986 -0800 INFO  sendmodalert [8968 AlertNotifierWorker-1] - Invoking modular alert action=webhook for search="NTA TEST - Suricata sid 9100101-104 [replayed attack]" sid="scheduler__nobody_bnRhX2xhYg__RMD5098795335af18292_at_1796401500_5" in
+12-04-2026 08:25:09.617 -0800 INFO  sendmodalert [8968 AlertNotifierWorker-1] - action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+12-04-2026 08:25:10.671 -0800 INFO  sendmodalert [8968 AlertNotifierWorker-1] - action=webhook - Alert action script completed in duration=2681 ms with exit code=0
+12-04-2026 08:25:10.675 -0800 INFO  sendmodalert [8968 AlertNotifierWorker-1] - Invoking modular alert action=webhook for search="NTA TEST - Suricata sid 9100101-104 [replayed attack]" sid="scheduler__nobody_bnRhX2xhYg__RMD5098795335af18292_at_1796401500_5" in
+12-04-2026 08:25:11.891 -0800 INFO  sendmodalert [8968 AlertNotifierWorker-1] - action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+12-04-2026 08:25:12.693 -0800 INFO  sendmodalert [8968 AlertNotifierWorker-1] - action=webhook - Alert action script completed in duration=2015 ms with exit code=0
+12-04-2026 08:25:12.696 -0800 INFO  sendmodalert [8968 AlertNotifierWorker-1] - Invoking modular alert action=webhook for search="NTA TEST - Suricata sid 9100101-104 [replayed attack]" sid="scheduler__nobody_bnRhX2xhYg__RMD5098795335af18292_at_1796401500_5" in
+12-04-2026 08:25:13.838 -0800 INFO  sendmodalert [9272 AlertNotifierWorker-5] - Invoking modular alert action=webhook for search="NTA TEST - B4 [attack window]" sid="scheduler__nobody_bnRhX2xhYg__RMD51cdf4ed31ad91286_at_1796401500_1" in app="nta_lab" owner="no
+12-04-2026 08:25:14.295 -0800 INFO  sendmodalert [8968 AlertNotifierWorker-1] - action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+12-04-2026 08:25:14.611 -0800 INFO  sendmodalert [8968 AlertNotifierWorker-1] - action=webhook - Alert action script completed in duration=1909 ms with exit code=0
+12-04-2026 08:25:15.311 -0800 INFO  sendmodalert [9272 AlertNotifierWorker-5] - action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+12-04-2026 08:25:15.969 -0800 INFO  sendmodalert [7920 AlertNotifierWorker-7] - Invoking modular alert action=webhook for search="NTA TEST - B7b [attack window]" sid="scheduler__nobody_bnRhX2xhYg__RMD5293d3179d92d0f12_at_1796401500_10" in app="nta_lab" owner="
+12-04-2026 08:25:16.211 -0800 INFO  sendmodalert [9272 AlertNotifierWorker-5] - action=webhook - Alert action script completed in duration=2368 ms with exit code=0
+12-04-2026 08:25:16.868 -0800 INFO  sendmodalert [7920 AlertNotifierWorker-7] - action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+12-04-2026 08:25:17.904 -0800 INFO  sendmodalert [7920 AlertNotifierWorker-7] - action=webhook - Alert action script completed in duration=1930 ms with exit code=0
+12-04-2026 08:26:04.823 -0800 INFO  sendmodalert [5592 AlertNotifierWorker-0] - Invoking modular alert action=webhook for search="NTA TEST - B2 [attack window]" sid="scheduler__nobody_bnRhX2xhYg__RMD56b94b92270b8ad11_at_1796401560_20" in app="nta_lab" owner="n
+12-04-2026 08:26:06.388 -0800 INFO  sendmodalert [5592 AlertNotifierWorker-0] - action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+12-04-2026 08:26:07.073 -0800 INFO  sendmodalert [5592 AlertNotifierWorker-0] - action=webhook - Alert action script completed in duration=2237 ms with exit code=0
+-- outputcsv rows
+nta_test_B2_attack.csv: 1 row(s)
+   count=2 | first_seen=12/03/2026 10:42:41.142 | last_seen=12/03/2026 10:42:53.186 | dest_ip=C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe | dest_port=n/a | mitre=T1070.004;T1036.005 | severity=high | signature=Delayed self-delete: cmd.exe /c timeout /t 2 /nobreak >nul & del "C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe" | src_ip=DESKTOP-S2FPJLL
+nta_test_B4_attack.csv: 1 row(s)
+   count=2 | first_seen=12/03/2026 10:42:53.182 | last_seen=12/03/2026 10:42:56.955 | dest_ip=C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe | dest_port=n/a | mitre=T1204.002;T1036.005 | severity=medium | signature=Exe in Temp started by user-writable parent: C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe | src_ip=DESKTOP-S2FPJLL
+nta_test_B7_attack.csv: 1 row(s)
+   count=4 | first_seen=12/03/2026 10:42:57.910 | last_seen=12/03/2026 10:43:04.137 | dest_ip=192.168.1.87 | dest_port=4445 | mitre=T1059.001;T1095 | severity=critical | signature=PowerShell TCPClient reverse shell started by C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe, C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe | src_ip=DESKTOP-S2FPJLL
+nta_test_B7b_attack.csv: 1 row(s)
+   count=436 | first_seen=12/03/2026 10:46:16.709 | last_seen=12/03/2026 10:46:17.132 | dest_ip=many processes | dest_port=n/a | mitre=T1055;T1057 | severity=high | signature=Code in unbacked memory opened 118 processes: C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe (pid 9624) | src_ip=DESKTOP-S2FPJLL
+nta_test_suricata_9100.csv: 6 row(s)
+   signature=NTA Meterpreter reflective DLL stage (MZARUH) | src_ip=192.168.1.87 | dest_ip=192.168.1.152 | dest_port=51158 | count=2 | first_seen=12/03/2026 11:43:11.140989 | last_seen=12/03/2026 11:43:11.141463 | mitre=T1105;T1620 | severity=critical
+   signature=NTA Meterpreter reflective DLL stage (MZARUH) | src_ip=192.168.1.87 | dest_ip=192.168.1.152 | dest_port=51159 | count=2 | first_seen=12/03/2026 11:43:11.633569 | last_seen=12/03/2026 11:43:11.633823 | mitre=T1105;T1620 | severity=critical
+   signature=NTA gophish message viewed over HTTP | src_ip=192.168.1.87 | dest_ip=192.168.1.152 | dest_port=51137 | count=1 | first_seen=12/03/2026 11:42:02.864926 | last_seen=12/03/2026 11:42:02.864926 | mitre=T1566.001 | severity=medium
+   signature=NTA gophish message viewed over HTTP | src_ip=192.168.1.87 | dest_ip=192.168.1.152 | dest_port=51140 | count=3 | first_seen=12/03/2026 11:41:57.454900 | last_seen=12/03/2026 11:42:06.489977 | mitre=T1566.001 | severity=medium
+   signature=NTA large upload on non-standard port | src_ip=192.168.1.152 | dest_ip=192.168.1.87 | dest_port=4444 | count=1 | first_seen=12/03/2026 11:47:33.878326 | last_seen=12/03/2026 11:47:33.878326 | mitre=T1041;T1048 | severity=critical
+   signature=NTA repeated SYN to 4445 (backup shell loop) | src_ip=192.168.1.152 | dest_ip=192.168.1.87 | dest_port=4445 | count=8 | first_seen=12/03/2026 11:43:22.303563 | last_seen=12/03/2026 11:50:52.409077 | mitre=T1059.001;T1095 | severity=critical
+DONE

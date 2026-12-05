@@ -1,0 +1,45 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261203202553
+Username: DESKTOP-S2FPJLL\Soso
+RunAs User: DESKTOP-S2FPJLL\Soso
+Configuration Name: 
+Machine: DESKTOP-S2FPJLL (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ep bypass -f Z:\ir_contain.ps1 -Phase contain
+Process ID: 464
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+==============================================================================
+ IR PC1_V  |  PHASE 2 - CONTAINMENT (block attacker, stop malware)  |  2026-12-03 20:25:54 (victim clock)
+==============================================================================
+20:25:58  Firewall: blocked ALL Inbound traffic with 192.168.1.87 (rule IR-Block-Attacker-Inbound)
+20:25:59  Firewall: blocked ALL Outbound traffic with 192.168.1.87 (rule IR-Block-Attacker-Outbound)
+20:26:01  Firewall: blocked outbound TCP 4444/4445 to any host (rule IR-Block-C2-Ports-Out)
+20:26:11  Not killed: msedge[6056] on :8025 (not malware; cut by firewall)
+20:26:11  Killed powershell[9860]: STILL RUNNING
+20:26:11  Killed powershell[11272]: STILL RUNNING
+
+20:26:14  State after containment:
+20:26:18  Connections to 192.168.1.87: 1 total, 1 ESTABLISHED  :8025 pid 6056
+20:26:18  Malicious processes: 0
+20:26:18  HKCU Run WindowsRarUpdate: C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe
+20:26:18  Task \WindowsRarUpdate: absent
+20:26:18  Service rylubd: absent
+20:26:18  Malicious firewall rules (3 names): 82
+20:26:18  IR block rules for 192.168.1.87: 3
+20:26:18  Payload WinRarUpdate.exe on disk: False
+20:26:18  Defender RTP=True IOAV=True Behavior=True Tamper=True
+20:26:18  .locked files: 6
+
+20:26:18  PHASE contain DONE - evidence in Z:\results\IR_containment\contain
+**********************
+Windows PowerShell transcript end
+End time: 20261203202618
+**********************

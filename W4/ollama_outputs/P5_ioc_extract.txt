@@ -1,0 +1,17 @@
+### PROMPT
+Extract every indicator of compromise from this text. Answer in JSON: {"ips":[], "ports":[], "files":[], "hashes":[], "registry":[], "tasks":[], "services":[], "urls":[]}. Only copy values that appear in the text.
+
+Text:
+Payload WinRarUpdate.exe 4,255,744 bytes SHA256 8166b83c45ad29f3cf92a48298ed74b447f638981a86d8b1f869b855571f84e6 dropped in C:\Users\Soso\AppData\Roaming\Microsoft\Windows\. Delivered as WinRAR_Update_v7.01.exe from http://192.168.1.87:8025/api/v1/messages/<id>/mime/part/1/download. C2 192.168.1.87 on TCP 4444 (Meterpreter) and 4445 (PowerShell reverse shell). Persistence HKCU\Software\Microsoft\Windows\CurrentVersion\Run\WindowsRarUpdate and scheduled task \WindowsRarUpdate. Service rylubd created for getsystem. Ransom note README_Black_Eagle.txt, encrypted files *.locked. Firewall rules named 'Windows Telemetry', 'Windows Update Service', 'WinRAR Application'.
+
+### RESPONSE (16.3 s, 241 tokens)
+{
+  "ips": ["192.168.1.87"],
+  "ports": [4444, 4445],
+  "files": ["C:\\Users\\Soso\\AppData\\Roaming\\Microsoft\\Windows\\.\\WinRarUpdate.exe", "C:\\Users\\Soso\\AppData\\Roaming\\Microsoft\\Windows\\.\\WinRAR_Update_v7.01.exe", "README_Black_Eagle.txt", "*.locked"],
+  "hashes": ["SHA256 8166b83c45ad29f3cf92a48298ed74b447f638981a86d8b1f869b855571f84e6"],
+  "registry": ["HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\WindowsRarUpdate", "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\WindowsRarUpdate"],
+  "tasks": ["\\WindowsRarUpdate"],
+  "services": ["rylubd", "getsystem"],
+  "urls": ["http://192.168.1.87:8025/api/v1/messages/<id>/mime/part/1/download"]
+}

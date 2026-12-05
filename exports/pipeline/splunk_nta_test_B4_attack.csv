@@ -1,0 +1,2 @@
+host,count,"first_seen","last_seen","dest_ip","dest_port",mitre,severity,signature,"src_ip"
+"DESKTOP-S2FPJLL",2,"12/03/2026 10:42:53.182","12/03/2026 10:42:56.955","C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe","n/a","T1204.002;T1036.005",medium,"Exe in Temp started by user-writable parent: C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe","DESKTOP-S2FPJLL"

@@ -1,0 +1,16 @@
+title: Defender Tamper Protection blocked a change that disables protection
+id: 6d1f6a1e-6a4b-4c1e-9a51-0c4a1d0b1a04
+status: experimental
+description: Defender EID 5013 (Tamper Protection blocked a change). Re-enable events ('1 -> 0') are excluded (false positive seen 12:49:40).
+author: NTA team (DEPI)
+date: 2026/12/03
+tags: [attack.defense_evasion, attack.t1562.001]
+logsource: {product: windows, service: windefend}
+detection:
+  selection:
+    EventID: 5013
+  filter_reenable:
+    Message|contains: '-> 0'
+  condition: selection and not filter_reenable
+falsepositives: [Admins testing Defender settings]
+level: high

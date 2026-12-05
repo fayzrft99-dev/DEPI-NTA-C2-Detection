@@ -1,0 +1,221 @@
+
+Warns (27318)
+=============
+   Frequency      Group           Protocol  Summary
+       11312   Sequence                TCP  Previous segment(s) not captured (common at capture start)
+       15376   Sequence                TCP  This frame is a (suspected) out-of-order segment
+         118   Sequence                TCP  TCP Zero Window segment
+          41   Protocol               HTTP  Illegal characters found in header name
+          19 Decryption               QUIC  Failed to create decryption context: Secrets are not available
+         197   Sequence                TCP  ACKed segment that wasn't captured (common at capture start)
+         160   Sequence                TCP  Connection reset (RST)
+          92   Sequence                TCP  D-SACK Sequence
+           2   Protocol                TLS  Ignored Unknown Record
+           1   Sequence                TCP  TCP window specified by the receiver is now completely full
+
+Notes (298784)
+=============
+   Frequency      Group           Protocol  Summary
+      191877   Protocol                TCP  This packet's length exceeds MSS (common with TSO or incomplete conversations)
+        9014   Sequence                TCP  Duplicate ACK (#1)
+        8325   Sequence                TCP  Duplicate ACK (#2)
+        6736   Sequence                TCP  Duplicate ACK (#3)
+        5824   Sequence                TCP  Duplicate ACK (#4)
+        4236   Sequence                TCP  Duplicate ACK (#5)
+        3707   Sequence                TCP  Duplicate ACK (#6)
+        2400   Sequence                TCP  Duplicate ACK (#7)
+        2071   Sequence                TCP  Duplicate ACK (#8)
+       13664   Sequence                TCP  This frame is a (suspected) fast retransmission
+       24967   Sequence                TCP  This frame is a (suspected) retransmission
+       14658   Sequence                TCP  Ambiguous ACK following Karn's definition
+        1280   Sequence                TCP  Duplicate ACK (#9)
+        1111   Sequence                TCP  Duplicate ACK (#10)
+         753   Sequence                TCP  Duplicate ACK (#11)
+         666   Sequence                TCP  Duplicate ACK (#12)
+         467   Sequence                TCP  Duplicate ACK (#13)
+         410   Sequence                TCP  Duplicate ACK (#14)
+          66   Protocol          Ethertype  Didn't find padding of zeros, and an undecoded trailer exists. There may be padding of non-zeros.
+        3416   Sequence                TCP  Partial Acknowledgement of a segment
+         303   Sequence                TCP  TCP keep-alive segment
+         310   Sequence                TCP  Duplicate ACK (#15)
+         293   Sequence                TCP  Duplicate ACK (#16)
+         237   Sequence                TCP  Duplicate ACK (#17)
+         218   Sequence                TCP  Duplicate ACK (#18)
+         166   Sequence                TCP  Duplicate ACK (#19)
+         154   Sequence                TCP  Duplicate ACK (#20)
+         121   Sequence                TCP  Duplicate ACK (#21)
+         110   Sequence                TCP  Duplicate ACK (#22)
+          93   Sequence                TCP  Duplicate ACK (#23)
+          87   Sequence                TCP  Duplicate ACK (#24)
+          68   Sequence                TCP  Duplicate ACK (#25)
+          62   Sequence                TCP  Duplicate ACK (#26)
+          51   Sequence                TCP  Duplicate ACK (#27)
+          45   Sequence                TCP  Duplicate ACK (#28)
+          38   Sequence                TCP  Duplicate ACK (#29)
+          35   Sequence                TCP  Duplicate ACK (#30)
+          24   Sequence                TCP  Duplicate ACK (#31)
+          23   Sequence                TCP  Duplicate ACK (#32)
+          18   Sequence                TCP  Duplicate ACK (#33)
+          17   Sequence                TCP  Duplicate ACK (#34)
+           9   Sequence                TCP  Duplicate ACK (#35)
+           9   Sequence                TCP  Duplicate ACK (#36)
+           9   Sequence                TCP  Duplicate ACK (#37)
+           8   Sequence                TCP  Duplicate ACK (#38)
+           5   Sequence                TCP  Duplicate ACK (#39)
+           5   Sequence                TCP  Duplicate ACK (#40)
+           4   Sequence                TCP  Duplicate ACK (#41)
+           4   Sequence                TCP  Duplicate ACK (#42)
+           4   Sequence                TCP  Duplicate ACK (#43)
+           4   Sequence                TCP  Duplicate ACK (#44)
+           4   Sequence                TCP  Duplicate ACK (#45)
+           4   Sequence                TCP  Duplicate ACK (#46)
+           4   Sequence                TCP  Duplicate ACK (#47)
+           4   Sequence                TCP  Duplicate ACK (#48)
+           4   Sequence                TCP  Duplicate ACK (#49)
+           3   Sequence                TCP  Duplicate ACK (#50)
+           3   Sequence                TCP  Duplicate ACK (#51)
+           3   Sequence                TCP  Duplicate ACK (#52)
+           2   Sequence                TCP  Duplicate ACK (#53)
+           2   Sequence                TCP  Duplicate ACK (#54)
+           2   Sequence                TCP  Duplicate ACK (#55)
+           2   Sequence                TCP  Duplicate ACK (#56)
+           2   Sequence                TCP  Duplicate ACK (#57)
+           2   Sequence                TCP  Duplicate ACK (#58)
+           2   Sequence                TCP  Duplicate ACK (#59)
+           2   Sequence                TCP  Duplicate ACK (#60)
+           2   Sequence                TCP  Duplicate ACK (#61)
+           2   Sequence                TCP  Duplicate ACK (#62)
+           2   Sequence                TCP  Duplicate ACK (#63)
+           2   Sequence                TCP  Duplicate ACK (#64)
+           2   Sequence                TCP  Duplicate ACK (#65)
+           2   Sequence                TCP  Duplicate ACK (#66)
+           2   Sequence                TCP  Duplicate ACK (#67)
+           2   Sequence                TCP  Duplicate ACK (#68)
+           2   Sequence                TCP  Duplicate ACK (#69)
+           2   Sequence                TCP  Duplicate ACK (#70)
+           1   Sequence                TCP  Duplicate ACK (#71)
+           1   Sequence                TCP  Duplicate ACK (#72)
+           1   Sequence                TCP  Duplicate ACK (#73)
+           1   Sequence                TCP  Duplicate ACK (#74)
+           1   Sequence                TCP  Duplicate ACK (#75)
+           1   Sequence                TCP  Duplicate ACK (#76)
+           1   Sequence                TCP  Duplicate ACK (#77)
+           1   Sequence                TCP  Duplicate ACK (#78)
+           1   Sequence                TCP  Duplicate ACK (#79)
+           1   Sequence                TCP  Duplicate ACK (#80)
+           1   Sequence                TCP  Duplicate ACK (#81)
+           1   Sequence                TCP  Duplicate ACK (#82)
+           1   Sequence                TCP  Duplicate ACK (#83)
+           1   Sequence                TCP  Duplicate ACK (#84)
+           1   Sequence                TCP  Duplicate ACK (#85)
+           1   Sequence                TCP  Duplicate ACK (#86)
+           1   Sequence                TCP  Duplicate ACK (#87)
+           1   Sequence                TCP  Duplicate ACK (#88)
+           1   Sequence                TCP  Duplicate ACK (#89)
+           1   Sequence                TCP  Duplicate ACK (#90)
+           1   Sequence                TCP  Duplicate ACK (#91)
+           1   Sequence                TCP  Duplicate ACK (#92)
+           1   Sequence                TCP  Duplicate ACK (#93)
+           1   Sequence                TCP  Duplicate ACK (#94)
+           1   Sequence                TCP  Duplicate ACK (#95)
+           1   Sequence                TCP  Duplicate ACK (#96)
+           1   Sequence                TCP  Duplicate ACK (#97)
+           1   Sequence                TCP  Duplicate ACK (#98)
+           1   Sequence                TCP  Duplicate ACK (#99)
+           1   Sequence                TCP  Duplicate ACK (#100)
+           1   Sequence                TCP  Duplicate ACK (#101)
+           1   Sequence                TCP  Duplicate ACK (#102)
+           1   Sequence                TCP  Duplicate ACK (#103)
+           1   Sequence                TCP  Duplicate ACK (#104)
+           1   Sequence                TCP  Duplicate ACK (#105)
+           1   Sequence                TCP  Duplicate ACK (#106)
+           1   Sequence                TCP  Duplicate ACK (#107)
+           1   Sequence                TCP  Duplicate ACK (#108)
+           1   Sequence                TCP  Duplicate ACK (#109)
+           1   Sequence                TCP  Duplicate ACK (#110)
+           1   Sequence                TCP  Duplicate ACK (#111)
+           1   Sequence                TCP  Duplicate ACK (#112)
+           1   Sequence                TCP  Duplicate ACK (#113)
+           1   Sequence                TCP  Duplicate ACK (#114)
+           1   Sequence                TCP  Duplicate ACK (#115)
+           1   Sequence                TCP  Duplicate ACK (#116)
+           1   Sequence                TCP  Duplicate ACK (#117)
+           1   Sequence                TCP  Duplicate ACK (#118)
+           1   Sequence                TCP  Duplicate ACK (#119)
+           1   Sequence                TCP  Duplicate ACK (#120)
+           1   Sequence                TCP  Duplicate ACK (#121)
+           1   Sequence                TCP  Duplicate ACK (#122)
+           1   Sequence                TCP  Duplicate ACK (#123)
+           1   Sequence                TCP  Duplicate ACK (#124)
+           1   Sequence                TCP  Duplicate ACK (#125)
+           1   Sequence                TCP  Duplicate ACK (#126)
+           1   Sequence                TCP  Duplicate ACK (#127)
+           1   Sequence                TCP  Duplicate ACK (#128)
+           1   Sequence                TCP  Duplicate ACK (#129)
+           1   Sequence                TCP  Duplicate ACK (#130)
+           1   Sequence                TCP  Duplicate ACK (#131)
+           1   Sequence                TCP  Duplicate ACK (#132)
+           1   Sequence                TCP  Duplicate ACK (#133)
+           1   Sequence                TCP  Duplicate ACK (#134)
+           1   Sequence                TCP  Duplicate ACK (#135)
+           1   Sequence                TCP  Duplicate ACK (#136)
+           1   Sequence                TCP  Duplicate ACK (#137)
+           1   Sequence                TCP  Duplicate ACK (#138)
+           1   Sequence                TCP  Duplicate ACK (#139)
+           1   Sequence                TCP  Duplicate ACK (#140)
+           1   Sequence                TCP  Duplicate ACK (#141)
+           1   Sequence                TCP  Duplicate ACK (#142)
+           1   Sequence                TCP  Duplicate ACK (#143)
+           1   Sequence                TCP  Duplicate ACK (#144)
+           1   Sequence                TCP  Duplicate ACK (#145)
+           1   Sequence                TCP  Duplicate ACK (#146)
+           1   Sequence                TCP  Duplicate ACK (#147)
+           1   Sequence                TCP  Duplicate ACK (#148)
+           1   Sequence                TCP  Duplicate ACK (#149)
+           1   Sequence                TCP  Duplicate ACK (#150)
+           1   Sequence                TCP  Duplicate ACK (#151)
+           1   Sequence                TCP  Duplicate ACK (#152)
+           1   Sequence                TCP  Duplicate ACK (#153)
+           1   Sequence                TCP  Duplicate ACK (#154)
+           1   Sequence                TCP  Duplicate ACK (#155)
+           1   Sequence                TCP  Duplicate ACK (#156)
+           1   Sequence                TCP  Duplicate ACK (#157)
+           1   Sequence                TCP  Duplicate ACK (#158)
+           1   Sequence                TCP  Duplicate ACK (#159)
+           1   Sequence                TCP  Duplicate ACK (#160)
+           1   Sequence                TCP  Duplicate ACK (#161)
+           1   Sequence                TCP  Duplicate ACK (#162)
+           1   Sequence                TCP  Duplicate ACK (#163)
+           1   Sequence                TCP  Duplicate ACK (#164)
+           1   Sequence                TCP  Duplicate ACK (#165)
+           1   Sequence                TCP  Duplicate ACK (#166)
+           1   Sequence                TCP  Duplicate ACK (#167)
+           1   Sequence                TCP  Duplicate ACK (#168)
+           1   Sequence                TCP  Duplicate ACK (#169)
+           1   Sequence                TCP  Duplicate ACK (#170)
+          29   Sequence                TCP  This frame initiates the connection closing
+          34   Sequence                TCP  This frame undergoes the connection closing
+           3   Protocol                TCP  The acknowledgment number field is nonzero while the ACK flag is not set
+           3  Undecoded                TLS  Ciphersuite not implemented, contact Wireshark developers if you want this to be supported
+         247   Sequence                TCP  ACK to a TCP keep-alive segment
+         120   Sequence                TCP  A new tcp session is started with the same ports as an earlier session in this trace
+           1   Sequence                TCP  This frame is a (suspected) spurious retransmission
+
+Chats (474)
+=============
+   Frequency      Group           Protocol  Summary
+         153   Sequence                TCP  TCP window update
+          11 Deprecated                TLS  This legacy_version field MUST be ignored. The supported_versions extension is present and MUST be used instead.
+          63   Sequence                TCP  Connection finish (FIN)
+           1   Sequence                TCP  Connection establish request (SYN): server port 8025
+           1   Sequence                TCP  Connection establish acknowledge (SYN+ACK): server port 8025
+           7   Sequence                TCP  Connection establish request (SYN): server port 443
+           6   Sequence                TCP  Connection establish acknowledge (SYN+ACK): server port 443
+          18   Sequence                TCP  Connection establish request (SYN): server port 9997
+          18   Sequence                TCP  Connection establish acknowledge (SYN+ACK): server port 9997
+          40   Sequence                TCP  Connection establish request (SYN): server port 8089
+           2   Sequence                TCP  Connection establish request (SYN): server port 4444
+           2   Sequence                TCP  Connection establish acknowledge (SYN+ACK): server port 4444
+         150   Sequence                TCP  Connection establish request (SYN): server port 4445
+           1   Sequence                TCP  Connection establish request (SYN): server port 80
+           1   Sequence                TCP  Connection establish acknowledge (SYN+ACK): server port 80

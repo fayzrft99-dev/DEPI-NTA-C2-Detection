@@ -1,0 +1,5 @@
+start,pid,integrity,image,copy_pid,copy_start,del_cmd_start,original_exit,del_command
+10:42:36.475,8468,Medium,C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,,,,10:42:36.558,
+10:42:40.115,9132,High,C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,9624,10:42:41.141,10:42:41.142,10:42:41.304,"cmd.exe /c timeout /t 2 /nobreak >nul & del ""C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe"""
+10:42:40.244,3812,Medium,C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,,,,10:42:40.247,
+10:42:44.874,9692,High,C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,4680,10:42:53.182,10:42:53.186,10:42:53.339,"cmd.exe /c timeout /t 2 /nobreak >nul & del ""C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe"""

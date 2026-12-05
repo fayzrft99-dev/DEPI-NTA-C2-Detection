@@ -1,0 +1,27 @@
+# --- Study / discussion guides: kept locally only (..\STUDY_GUIDES), not published
+reports/study_*
+reports/html/study_*
+reports/project_guide.*
+reports/html/project_guide.html
+reports/guide_src/
+scripts/build_study.py
+scripts/build_guide.py
+
+# --- Malware evidence and captures that carry it (and are over GitHub's 100 MB limit)
+evidence_payload/
+*.MALWARE-EVIDENCE-DO-NOT-RUN
+*.pcap
+*.pcapng
+# the 110 MB Splunk export is published compressed (.csv.gz)
+exports/splunk/S-04_attack_window_all_events.csv
+
+# --- Personal data / local working files
+team.json
+grp_*
+*.bak
+*.bak_*
+~$*
+# raw malware bytes reconstructed from the capture (EXE body / Meterpreter stage hex)
+exports/tshark_deep/E05_follow_stream6_ascii.txt
+exports/tshark_deep/E12_c2_first_payloads.tsv
+reports/presentation_backup_*.html

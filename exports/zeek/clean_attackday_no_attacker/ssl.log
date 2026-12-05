@@ -1,0 +1,17 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	ssl
+#open	2026-12-04-14-13-21
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	version	cipher	curve	server_name	resumed	last_alert	next_protocol	established	ssl_history	cert_chain_fps	client_cert_chain_fps	sni_matches_cert	validation_status
+#types	time	string	addr	port	addr	port	string	string	string	string	bool	string	string	bool	string	vector[string]	vector[string]	bool	string
+1796323335.324126	CcIyRH2tkqOSPVX25h	192.168.1.152	51151	20.191.45.158	443	TLSv13	TLS_AES_256_GCM_SHA384	x25519	nav-edge.smartscreen.microsoft.com	F	-	-	T	CsiI	-	-	-	-
+1796323335.434209	CSpWqq1aF7gUN0ckSh	192.168.1.152	51152	20.191.45.158	443	TLSv13	TLS_AES_256_GCM_SHA384	x25519	dl-edge.smartscreen.microsoft.com	F	-	-	T	CsiI	-	-	-	-
+1796323336.682304	Cwlnnp3Wyoi6j51Ffe	192.168.1.152	51154	4.203.73.113	443	TLSv13	TLS_AES_256_GCM_SHA384	x25519	app-edge.smartscreen.microsoft.com	F	-	-	T	CsiI	-	-	-	-
+1796323353.798171	ClcwXz4BkDq8ehSNRi	192.168.1.152	51156	4.203.73.113	443	TLSv12	TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256	x25519	checkappexec.microsoft.com	F	-	h2	T	CsxuknGIti	214faf567cb8ddfff45277c66f1636adcfeb55f15ba234e68b0fd5dead18f953,ea7a25255d111fc3ce4cb8fabe3adf9c27bbe6db203f955066bab4c5a71f3d08,ddcd1e8a20638d4aaff7201bb1d56452acd2c759f1686bdc38f73dd15732bdc2,cb3ccbb76031e5e0138f8dd39a23f9de47ffc35e43c1144cea27d46a5ab1cb5f	(empty)	T	ok
+1796323311.077058	CekHubhXN2eGc6ZLk	192.168.1.152	51147	95.101.234.70	443	TLSv13	TLS_AES_256_GCM_SHA384	X25519MLKEM768	www.bing.com	F	-	-	F	Cs	-	-	-	-
+1796323335.329080	CUgtXW1ar9fY8ToDtk	192.168.1.152	60641	95.101.234.87	443	TLSv13	TLS_AES_256_GCM_SHA384	X25519MLKEM768	www.bing.com	T	-	-	F	Cs	-	-	-	-
+1796323365.856639	C9Isdn1TAhP7RBNpVc	192.168.1.152	58393	95.101.234.87	443	TLSv13	TLS_AES_256_GCM_SHA384	X25519MLKEM768	www.bing.com	T	-	-	F	Cs	-	-	-	-
+1796323859.364284	CgvMBMc35s2SYtu0h	192.168.1.152	51214	98.66.133.186	443	TLSv12	TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384	secp384r1	client.wns.windows.com	F	-	-	T	CsxknGIi	bfbceeb025e672096ee8838ede8d17cfbbf9ae84d552d6c213b21cc5ee84e522,ac8ea9f2874fd368a3e778b1a0b165ee898db9b9687c17edcdc76908ab58c82c,ddcd1e8a20638d4aaff7201bb1d56452acd2c759f1686bdc38f73dd15732bdc2	(empty)	T	ok
+#close	2026-12-04-14-13-41

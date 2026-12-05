@@ -1,0 +1,11 @@
+smtp	0
+ssh or rdp	0
+dns.qry.name contains "winrar"	0
+dns.qry.name.len > 40	0
+ip.dst==192.168.1.87 and (http.request.method=="POST" or http.request.method=="PUT" or websocket or icmp)	10
+dns	36
+smb or smb2 or ftp or ftp-data	1
+tls.handshake.type==1 and ip.dst==192.168.1.87	0
+tcp.analysis.lost_segment	11312
+tcp.analysis.lost_segment and tcp.port==8025	249
+tcp.analysis.lost_segment and tcp.port==4444	0

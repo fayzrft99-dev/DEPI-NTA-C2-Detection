@@ -1,0 +1,9 @@
+﻿command_decision_log: pages=12 pictures=0
+evidence_index: pages=13 pictures=0
+final_report: pages=20 pictures=13
+splunk_report: pages=9 pictures=10
+W1_baseline_protocol_map: pages=6 pictures=1
+W2_protocol_ids_iocs: pages=4 pictures=2
+W3_scan_c2_exfil_mitre: pages=5 pictures=3
+W4_ai_triage_findings: pages=4 pictures=2
+wireshark_report: pages=7 pictures=4

@@ -1,0 +1,57 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261203202442
+Username: DESKTOP-S2FPJLL\Soso
+RunAs User: DESKTOP-S2FPJLL\Soso
+Configuration Name: 
+Machine: DESKTOP-S2FPJLL (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ep bypass -f Z:\ir_contain.ps1 -Phase pre
+Process ID: 4064
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+==============================================================================
+ IR PC1_V  |  PHASE 1 - EVIDENCE BEFORE CONTAINMENT  |  2026-12-03 20:24:42 (victim clock)
+==============================================================================
+20:24:59  Connections to 192.168.1.87: 3 total, 3 ESTABLISHED  :4444 pid 4680, :4444 pid 9624, :8025 pid 6056
+20:24:59  Malicious processes: 4  WinRarUpdate.exe[9624] WinRarUpdate.exe[4680] powershell.exe[11272] powershell.exe[9860]
+20:24:59  HKCU Run WindowsRarUpdate: C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe
+20:24:59  Task \WindowsRarUpdate: Ready
+20:24:59  Service rylubd: absent
+20:24:59  Malicious firewall rules (3 names): 82
+20:24:59  IR block rules for 192.168.1.87: 0
+20:24:59  Payload WinRarUpdate.exe on disk: True
+20:24:59  Defender RTP=True IOAV=True Behavior=True Tamper=True
+20:24:59  .locked files: 6
+Get-FileHash : The file 'C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe' cannot be read: Operation 
+did not complete successfully because the file contains a virus or potentially unwanted software.
+
+At Z:\ir_contain.ps1:62 char:28
++ ... ($s.PayloadPresent) { Get-FileHash $Payload -Algorithm SHA256 | Out-F ...
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ReadError: (C:\Users\Soso\A...inRarUpdate.exe:PSObject) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : FileReadError,Get-FileHash
+Get-FileHash : The file 'C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe' cannot be read: Operation
+did not complete successfully because the file contains a virus or potentially unwanted software.
+
+At Z:\ir_contain.ps1:62 char:28
++ ... ($s.PayloadPresent) { Get-FileHash $Payload -Algorithm SHA256 | Out-F ...
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ReadError: (C:\Users\Soso\A...inRarUpdate.exe:PSObject) [Write-Error], WriteErrorExcepti
+   on
+    + FullyQualifiedErrorId : FileReadError,Get-FileHash
+
+20:25:04  Backups saved: firewall_backup.wfw, run_key_backup.reg, task xml, MpPreference
+20:25:04  Evidence folder: Z:\results\IR_containment\pre
+
+20:25:04  PHASE pre DONE - evidence in Z:\results\IR_containment\pre
+**********************
+Windows PowerShell transcript end
+End time: 20261203202504
+**********************

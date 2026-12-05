@@ -1,0 +1,34 @@
+﻿== 2026-12-04 08:34:44  (27 saved searches)
+
+name                                                               cron           earliest   webhook sched disabled
+----                                                               ----           --------   ------- ----- --------
+NTA - C2 connection to 4444-4445 (Sysmon EID 3)                    */5 * * * *    -15m       on      1     0       
+NTA - Defender detection or tampering                              1-59/5 * * * * -15m       on      1     0       
+NTA - Hidden or encoded PowerShell                                 2-59/5 * * * * -15m       on      1     0       
+NTA - Large outbound transfer (Suricata flow)                      3-59/5 * * * * -15m       on      1     0       
+NTA - Persistence (Run key or scheduled task)                      4-59/5 * * * * -15m       on      1     0       
+NTA - Pipeline test (Splunk to Shuffle)                            * * * * *      -1m        on            1       
+NTA - Port scan (IDS sid 1000008 or port fan-out)                  */5 * * * *    -15m       on      1     0       
+NTA - Suricata alert                                               1-59/5 * * * * -15m       on      1     0       
+NTA - Suspicious process from user-writable path (Sysmon EID 1)    2-59/5 * * * * -15m       on      1     0       
+NTA - Threat intel match (IOC lookup)                              3-59/5 * * * * -15m       on      1     0       
+NTA - Ransom note created (Sysmon EID 11)                          0-59/5 * * * * -15m       on      1     0       
+NTA - Firewall rule added by netsh (Sysmon EID 1)                  1-59/5 * * * * -15m       on      1     0       
+NTA - getsystem named-pipe service (7045 or EID 1)                 2-59/5 * * * * -15m       on      1     0       
+NTA - lsass access from user-writable path (Sysmon EID 10)         3-59/5 * * * * -15m       on      1     0       
+NTA - Self-delete after copy (timeout then del, Sysmon EID 1)      3-59/5 * * * * -15m       on      1     0       
+NTA TEST - B2 [attack window]                                      * * * * *      1796322600 on      0     1       
+NTA TEST - B2 [clean window]                                       * * * * *      1796299200 off     0     1       
+NTA - Exe in Temp started by user-writable parent (Sysmon EID 1)   4-59/5 * * * * -15m       on      1     0       
+NTA TEST - B4 [attack window]                                      * * * * *      1796322600 on      0     1       
+NTA TEST - B4 [clean window]                                       * * * * *      1796299200 off     0     1       
+NTA - PowerShell TCPClient reverse shell (Sysmon EID 1)            0-59/5 * * * * -15m       on      1     0       
+NTA TEST - B7 [attack window]                                      * * * * *      1796322600 on      0     1       
+NTA TEST - B7 [clean window]                                       * * * * *      1796299200 off     0     1       
+NTA - Burst of process access from unbacked memory (Sysmon EID 10) 1-59/5 * * * * -15m       on      1     0       
+NTA TEST - B7b [attack window]                                     * * * * *      1796322600 on      0     1       
+NTA TEST - B7b [clean window]                                      * * * * *      1796299200 off     0     1       
+NTA TEST - Suricata sid 9100101-104 [replayed attack]              * * * * *      1796299200 on      0     1       
+
+
+

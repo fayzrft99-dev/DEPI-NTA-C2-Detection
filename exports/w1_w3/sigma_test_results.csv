@@ -1,0 +1,9 @@
+rule,title,level,pre_attack_10:30-10:42_hits,attack_10:42-11:00_hits,first_PST,last_PST,images
+nta_c2_uncommon_port_user_path.yml,Outbound connection to TCP 4444 or 4445 (Metasploit / reverse-shell defaults),critical,0,2,10:42:58,10:43:03,WinRarUpdate.exe
+nta_defender_tamper_blocked.yml,Defender Tamper Protection blocked a change that disables protection,high,0,12,10:43:07,10:43:14,
+nta_getsystem_named_pipe_service.yml,Meterpreter getsystem named-pipe impersonation,critical,0,1,10:44:29,10:44:29,cmd.exe
+nta_lsass_access_user_path.yml,LSASS opened by a process running from C:\Users,high,0,4,10:46:16,10:46:16,WinRarUpdate.exe
+nta_netsh_firewall_add_rule.yml,Firewall rule added with netsh by a non-admin-tool parent,high,0,8,10:42:41,10:42:53,netsh.exe
+nta_persistence_run_key_task_user_path.yml,Logon persistence pointing to a binary in AppData,high,0,2,10:42:41,10:42:53,schtasks.exe
+nta_powershell_tcpclient_reverse_shell.yml,PowerShell reverse shell loop (TCPClient + iex),critical,0,2,10:42:57,10:43:02,powershell.exe
+nta_ransom_note_created.yml,Ransom note README_Black_Eagle created,critical,0,2,10:42:42,10:42:53,WinRarUpdate.exe

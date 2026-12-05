@@ -1,0 +1,4 @@
+pcap,src_ip,syn_count,distinct_dst_ports,distinct_dst_hosts,max_ports_in_10s,first_PST,last_PST,verdict
+attack,192.168.1.152,219,7,9,4,2026-12-03 10:41:56.970,2026-12-03 10:50:59.293,normal
+baseline_clean,192.168.1.152,641,4,52,4,2026-11-28 03:48:34.135,2026-11-28 04:17:42.535,normal
+baseline_original,192.168.1.152,4140,8,53,5,2026-11-28 03:48:34.135,2026-11-28 04:17:43.825,normal

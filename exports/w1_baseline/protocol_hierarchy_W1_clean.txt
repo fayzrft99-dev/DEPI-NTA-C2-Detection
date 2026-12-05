@@ -1,0 +1,32 @@
+﻿
+===================================================================
+Protocol Hierarchy Statistics
+Filter: 
+
+frame                                    frames:131969 bytes:104990120
+  eth                                    frames:131969 bytes:104990120
+    ip                                   frames:131296 bytes:104954942
+      udp                                frames:2068 bytes:1032194
+        dns                              frames:444 bytes:65842
+        data                             frames:573 bytes:238643
+        quic                             frames:1046 bytes:726947
+          quic                           frames:24 bytes:11361
+            quic                         frames:1 bytes:1292
+        nbns                             frames:3 bytes:276
+        nbdgm                            frames:2 bytes:486
+          smb                            frames:2 bytes:486
+            mailslot                     frames:2 bytes:486
+              browser                    frames:2 bytes:486
+      tcp                                frames:129226 bytes:103922281
+        tls                              frames:1569 bytes:1273976
+          tls                            frames:40 bytes:58060
+        data                             frames:190 bytes:46094
+        http                             frames:21340 bytes:30192104
+          media                          frames:648 bytes:853360
+          json                           frames:1 bytes:1071
+          data                           frames:60 bytes:39134
+          ocsp                           frames:1 bytes:846
+          xml                            frames:1 bytes:1506
+      icmp                               frames:2 bytes:467
+    arp                                  frames:673 bytes:35178
+===================================================================

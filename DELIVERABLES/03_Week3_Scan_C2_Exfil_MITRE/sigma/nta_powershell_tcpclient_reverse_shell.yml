@@ -1,0 +1,15 @@
+title: PowerShell reverse shell loop (TCPClient + iex)
+id: 6d1f6a1e-6a4b-4c1e-9a51-0c4a1d0b1a06
+status: experimental
+description: PowerShell command line that opens Net.Sockets.TCPClient and executes received text with iex.
+author: NTA team (DEPI)
+date: 2026/12/03
+tags: [attack.execution, attack.t1059.001, attack.command_and_control, attack.t1571]
+logsource: {product: windows, category: process_creation}
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains|all: ['TCPClient', 'iex']
+  condition: selection
+falsepositives: [Unlikely]
+level: critical

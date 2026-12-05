@@ -1,0 +1,13 @@
+﻿[11:03:28] start; user=Soso admin=True tz=Pacific Standard Time
+[11:03:30] log Security: exported=True oldest=2026-11-16 00:47:26 newest=2026-12-03 11:03:28   maxSize: 268435456
+[11:03:31] log Defender: exported=True oldest=2026-11-06 13:36:31 newest=2026-12-03 10:58:02   maxSize: 16777216
+[11:03:31] log TaskScheduler: exported=True oldest= newest=   maxSize: 10485760
+[11:03:32] log PowerShellOp: exported=True oldest=2026-12-03 03:22:58 newest=2026-12-03 11:03:31   maxSize: 134217728
+[11:03:48] log Sysmon: exported=True oldest=2026-12-03 10:50:22 newest=2026-12-03 11:03:48   maxSize: 536870912
+[11:03:49] log WindowsPowerShell: exported=True oldest=2026-11-06 16:39:36 newest=2026-12-03 11:03:48   maxSize: 15728640
+[11:03:49] log Firewall: exported=True oldest=2026-11-24 12:04:48 newest=2026-12-03 10:43:00   maxSize: 33554432
+[11:03:49] log System: exported=True oldest=2026-11-06 13:36:29 newest=2026-12-03 11:02:23   maxSize: 20971520
+[11:04:13] events Security since 10:30: 666
+[11:04:13] events Defender since 10:30: 13
+[11:04:14] events TaskScheduler since 10:30: 0
+[11:04:41] events PowerShellOp since 10:30: 1442

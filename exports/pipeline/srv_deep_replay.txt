@@ -1,0 +1,54 @@
+﻿== 2026-12-04 08:04:55
+-- default PC1_V_attack_2026-12-03 fast.log (9100xxx lines):
+12/03/2026-10:41:57.454900  [**] [1:9100102:1] NTA gophish message viewed over HTTP [**] [Classification: Possible Social Engineering Attempted] [Priority: 2] {TCP} 192.168.1.87:8025 -> 192.168.1.152:51140
+12/03/2026-10:42:01.783401  [**] [1:9100102:1] NTA gophish message viewed over HTTP [**] [Classification: Possible Social Engineering Attempted] [Priority: 2] {TCP} 192.168.1.87:8025 -> 192.168.1.152:51140
+12/03/2026-10:42:02.864926  [**] [1:9100102:1] NTA gophish message viewed over HTTP [**] [Classification: Possible Social Engineering Attempted] [Priority: 2] {TCP} 192.168.1.87:8025 -> 192.168.1.152:51137
+12/03/2026-10:42:06.489977  [**] [1:9100102:1] NTA gophish message viewed over HTTP [**] [Classification: Possible Social Engineering Attempted] [Priority: 2] {TCP} 192.168.1.87:8025 -> 192.168.1.152:51140
+12/03/2026-10:43:11.633569  [**] [1:9100101:1] NTA Meterpreter reflective DLL stage (MZARUH) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.87:4444 -> 192.168.1.152:51159
+12/03/2026-10:43:11.633823  [**] [1:9100101:1] NTA Meterpreter reflective DLL stage (MZARUH) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.87:4444 -> 192.168.1.152:51159
+12/03/2026-10:43:11.140989  [**] [1:9100101:1] NTA Meterpreter reflective DLL stage (MZARUH) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.87:4444 -> 192.168.1.152:51158
+12/03/2026-10:43:11.141463  [**] [1:9100101:1] NTA Meterpreter reflective DLL stage (MZARUH) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.87:4444 -> 192.168.1.152:51158
+12/03/2026-10:43:22.303563  [**] [1:9100103:2] NTA repeated SYN to 4445 (backup shell loop) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51162 -> 192.168.1.87:4445
+12/03/2026-10:44:26.537239  [**] [1:9100103:2] NTA repeated SYN to 4445 (backup shell loop) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51170 -> 192.168.1.87:4445
+12/03/2026-10:45:30.772253  [**] [1:9100103:2] NTA repeated SYN to 4445 (backup shell loop) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51177 -> 192.168.1.87:4445
+12/03/2026-10:46:34.927370  [**] [1:9100103:2] NTA repeated SYN to 4445 (backup shell loop) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51183 -> 192.168.1.87:4445
+12/03/2026-10:47:33.878326  [**] [1:9100104:2] NTA large upload on non-standard port [**] [Classification: Potential Corporate Privacy Violation] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:47:38.732163  [**] [1:9100103:2] NTA repeated SYN to 4445 (backup shell loop) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51189 -> 192.168.1.87:4445
+12/03/2026-10:48:11.434116  [**] [1:9100103:2] NTA repeated SYN to 4445 (backup shell loop) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51193 -> 192.168.1.87:4445
+12/03/2026-10:50:52.992601  [**] [1:9100103:2] NTA repeated SYN to 4445 (backup shell loop) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51213 -> 192.168.1.87:4445
+-- default clean_attackday_no_attacker fast.log (9100xxx lines):
+-- default clean_W1_no_attacker fast.log (9100xxx lines):
+-- tuned PC1_V_attack_2026-12-03 fast.log (9100xxx lines):
+12/03/2026-10:41:57.454900  [**] [1:9100102:1] NTA gophish message viewed over HTTP [**] [Classification: Possible Social Engineering Attempted] [Priority: 2] {TCP} 192.168.1.87:8025 -> 192.168.1.152:51140
+12/03/2026-10:42:01.783401  [**] [1:9100102:1] NTA gophish message viewed over HTTP [**] [Classification: Possible Social Engineering Attempted] [Priority: 2] {TCP} 192.168.1.87:8025 -> 192.168.1.152:51140
+12/03/2026-10:42:02.864926  [**] [1:9100102:1] NTA gophish message viewed over HTTP [**] [Classification: Possible Social Engineering Attempted] [Priority: 2] {TCP} 192.168.1.87:8025 -> 192.168.1.152:51137
+12/03/2026-10:42:06.489977  [**] [1:9100102:1] NTA gophish message viewed over HTTP [**] [Classification: Possible Social Engineering Attempted] [Priority: 2] {TCP} 192.168.1.87:8025 -> 192.168.1.152:51140
+12/03/2026-10:43:11.633569  [**] [1:9100101:1] NTA Meterpreter reflective DLL stage (MZARUH) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.87:4444 -> 192.168.1.152:51159
+12/03/2026-10:43:11.633823  [**] [1:9100101:1] NTA Meterpreter reflective DLL stage (MZARUH) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.87:4444 -> 192.168.1.152:51159
+12/03/2026-10:43:11.140989  [**] [1:9100101:1] NTA Meterpreter reflective DLL stage (MZARUH) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.87:4444 -> 192.168.1.152:51158
+12/03/2026-10:43:11.141463  [**] [1:9100101:1] NTA Meterpreter reflective DLL stage (MZARUH) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.87:4444 -> 192.168.1.152:51158
+12/03/2026-10:43:22.303563  [**] [1:9100103:2] NTA repeated SYN to 4445 (backup shell loop) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51162 -> 192.168.1.87:4445
+12/03/2026-10:44:26.537239  [**] [1:9100103:2] NTA repeated SYN to 4445 (backup shell loop) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51170 -> 192.168.1.87:4445
+12/03/2026-10:45:30.162647  [**] [1:9100103:2] NTA repeated SYN to 4445 (backup shell loop) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51176 -> 192.168.1.87:4445
+12/03/2026-10:46:34.927370  [**] [1:9100103:2] NTA repeated SYN to 4445 (backup shell loop) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51183 -> 192.168.1.87:4445
+12/03/2026-10:47:39.339620  [**] [1:9100103:2] NTA repeated SYN to 4445 (backup shell loop) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51190 -> 192.168.1.87:4445
+12/03/2026-10:47:33.878326  [**] [1:9100104:2] NTA large upload on non-standard port [**] [Classification: Potential Corporate Privacy Violation] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:48:41.974776  [**] [1:9100103:2] NTA repeated SYN to 4445 (backup shell loop) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51197 -> 192.168.1.87:4445
+12/03/2026-10:49:48.534001  [**] [1:9100103:2] NTA repeated SYN to 4445 (backup shell loop) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51206 -> 192.168.1.87:4445
+12/03/2026-10:50:52.992601  [**] [1:9100103:2] NTA repeated SYN to 4445 (backup shell loop) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51213 -> 192.168.1.87:4445
+-- tuned clean_attackday_no_attacker fast.log (9100xxx lines):
+-- tuned clean_W1_no_attacker fast.log (9100xxx lines):
+== SUMMARY (alerts per sid)
+
+mode    pcap                        sid9100101 sid9100102 sid9100103 sid9100104
+----    ----                        ---------- ---------- ---------- ----------
+default PC1_V_attack_2026-12-03              4          4          7          1
+default clean_attackday_no_attacker          0          0          0          0
+default clean_W1_no_attacker                 0          0          0          0
+tuned   PC1_V_attack_2026-12-03              4          4          8          1
+tuned   clean_attackday_no_attacker          0          0          0          0
+tuned   clean_W1_no_attacker                 0          0          0          0
+
+
+
+DONE

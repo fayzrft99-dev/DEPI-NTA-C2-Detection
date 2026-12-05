@@ -1,0 +1,13 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	reporter
+#open	2026-12-04-14-13-42
+#fields	ts	level	message	location
+#types	time	enum	string	string
+1795866602.857428	Reporter::ERROR	Failed to register fd 75 from DNS_Mgr: Protocol not available (flags 1)	<params>, line 1
+1795866848.163073	Reporter::ERROR	Failed to register fd 79 from DNS_Mgr: Protocol not available (flags 1)	<params>, line 1
+1795866848.163073	Reporter::ERROR	Attempted to unregister an unknown file descriptor 75 from DNS_Mgr	<params>, line 1
+1795868263.792257	Reporter::ERROR	Attempted to unregister an unknown file descriptor 79 from DNS_Mgr	<params>, line 1
+#close	2026-12-04-14-13-52

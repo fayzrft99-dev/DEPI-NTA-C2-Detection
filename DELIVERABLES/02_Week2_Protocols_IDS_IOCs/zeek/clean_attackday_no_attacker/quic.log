@@ -1,0 +1,12 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	quic
+#open	2026-12-04-14-13-23
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	version	client_initial_dcid	client_scid	server_scid	server_name	client_protocol	history
+#types	time	string	addr	port	addr	port	string	string	string	string	string	string	string
+1796323311.076714	CekHubhXN2eGc6ZLk	192.168.1.152	51147	95.101.234.70	443	1	3a7ea1d091525963	(empty)	0748821e0a007234	www.bing.com	h3	IISiiishhhhIHHHHOOhhHhoooOOoOo
+1796323335.328861	CUgtXW1ar9fY8ToDtk	192.168.1.152	60641	95.101.234.87	443	1	2991ae407eace87b	(empty)	438050dc36007234	www.bing.com	h3	IISiiishHOOoooOoOoO
+1796323365.856493	C9Isdn1TAhP7RBNpVc	192.168.1.152	58393	95.101.234.87	443	1	1325d6ac516df0a6	(empty)	2892e56398007234	www.bing.com	h3	IISiiishHOOoooOOoOo
+#close	2026-12-04-14-13-41

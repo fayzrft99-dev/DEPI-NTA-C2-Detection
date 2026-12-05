@@ -1,0 +1,29 @@
+﻿== 2026-12-03 12:05:47
+Info: win32-service: Running as service: no
+i: suricata: This is Suricata version 8.0.8 RELEASE running in USER mode
+i: runmodes: thread stack size of 0 too small: setting to 512k
+W: threshold-config: Error opening file: "C:\Program Files\Suricata\\\threshold.config": No such file or directory
+W: detect: rule 1000006: SYN-only to port(s) 0:52 w/o direction specified, disabling for toclient direction
+W: suricata: setrlimit unavailable.
+i: threads: Threads created -> RX: 1 W: 2 FM: 1 FR: 1   Engine started.
+i: suricata: Signal Received.  Stopping engine.
+i: pcap: read 1 file, 369333 packets, 609750164 bytes
+-- PC1_V_attack_2026-12-03 fast.log:
+12/03/2026-10:43:11.141091  [**] [1:1000001:2] LOCAL Internal connection to TCP/4444 (Metasploit default handler) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:43:52.882996  [**] [1:1000006:1] LOCAL Repeated SYNs to an uncommon internal port (beacon or retry loop) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.152:51166 -> 192.168.1.87:4445
+12/03/2026-10:43:54.444315  [**] [1:1000002:2] LOCAL Repeated refused connections to TCP/4445 (RST,ACK from internal host) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.87:4445 -> 192.168.1.152:51166
+12/03/2026-10:46:51.557456  [**] [1:1000005:2] LOCAL Large outbound transfer (client sent > 500 KB in one session, SIEM excluded) [**] [Classification: Potential Corporate Privacy Violation] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:47:39.339620  [**] [1:1000006:1] LOCAL Repeated SYNs to an uncommon internal port (beacon or retry loop) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.152:51190 -> 192.168.1.87:4445
+12/03/2026-10:48:11.950097  [**] [1:1000001:2] LOCAL Internal connection to TCP/4444 (Metasploit default handler) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:49:48.534498  [**] [1:1000002:2] LOCAL Repeated refused connections to TCP/4445 (RST,ACK from internal host) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.87:4445 -> 192.168.1.152:51206
+Info: win32-service: Running as service: no
+i: suricata: This is Suricata version 8.0.8 RELEASE running in USER mode
+i: runmodes: thread stack size of 0 too small: setting to 512k
+W: threshold-config: Error opening file: "C:\Program Files\Suricata\\\threshold.config": No such file or directory
+W: detect: rule 1000006: SYN-only to port(s) 0:52 w/o direction specified, disabling for toclient direction
+W: suricata: setrlimit unavailable.
+i: threads: Threads created -> RX: 1 W: 2 FM: 1 FR: 1   Engine started.
+i: suricata: Signal Received.  Stopping engine.
+i: pcap: read 1 file, 314356 packets, 274387147 bytes
+-- clean_attackday_no_attacker fast.log:
+DONE

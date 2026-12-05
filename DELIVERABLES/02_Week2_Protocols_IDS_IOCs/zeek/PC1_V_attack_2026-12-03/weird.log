@@ -1,0 +1,17 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	weird
+#open	2026-12-04-14-12-54
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	name	addl	notice	peer	source
+#types	time	string	addr	port	addr	port	string	string	bool	string	string
+1796323306.711963	C5Z8NZ36XjThQWZGE5	192.168.1.152	51061	213.158.179.232	80	TCP_ack_underflow_or_misorder	-	F	zeek	TCP
+1796323306.726649	C5Z8NZ36XjThQWZGE5	192.168.1.152	51061	213.158.179.232	80	TCP_seq_underflow_or_misorder	-	F	zeek	TCP
+1796323308.568204	ClpU4k1cW5mAw6oVtf	192.168.1.152	51105	213.158.179.195	80	TCP_ack_underflow_or_misorder	-	F	zeek	TCP
+1796323308.586439	ClpU4k1cW5mAw6oVtf	192.168.1.152	51105	213.158.179.195	80	TCP_seq_underflow_or_misorder	-	F	zeek	TCP
+1796323329.915838	CkYYnA2DsOSnbFls32	192.168.1.152	51150	74.151.238.97	443	TCP_ack_underflow_or_misorder	-	F	zeek	TCP
+1796323330.666773	CkYYnA2DsOSnbFls32	192.168.1.152	51150	74.151.238.97	443	TCP_seq_underflow_or_misorder	-	F	zeek	TCP
+1796323330.857783	CkYYnA2DsOSnbFls32	192.168.1.152	51150	74.151.238.97	443	data_before_established	-	F	zeek	TCP
+1796323749.563930	CLrXs839LH6eKHH3K2	192.168.1.152	51199	213.158.179.232	80	above_hole_data_without_any_acks	16384	F	zeek	TCP
+#close	2026-12-04-14-13-19

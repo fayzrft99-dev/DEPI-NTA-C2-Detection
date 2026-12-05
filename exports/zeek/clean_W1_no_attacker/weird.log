@@ -1,0 +1,24 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	weird
+#open	2026-12-04-14-13-42
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	name	addl	notice	peer	source
+#types	time	string	addr	port	addr	port	string	string	bool	string	string
+1795866514.085881	CExdS64L9JmGawlh8g	192.168.1.152	56292	172.64.146.215	443	QUIC_spurious_short_header_packet_threshold_crossed	1	F	zeek	-
+1795866514.453354	CCNwHd2t2NypNPHG68	192.168.1.152	50526	213.158.179.179	443	above_hole_data_without_any_acks	16384	F	zeek	TCP
+1795866514.591134	CxgX5iceoBlDvMESe	192.168.1.152	65082	142.251.150.119	443	QUIC_spurious_short_header_packet_threshold_crossed	1	F	zeek	-
+1795866514.654618	CwzBJD46tKFxb7WWLk	192.168.1.152	50540	213.158.179.226	443	window_recision	-	F	zeek	-
+1795866514.656572	C6r2xsHOfliASAZXg	192.168.1.152	50539	213.158.179.226	443	window_recision	-	F	zeek	-
+1795866515.631536	CrtEvq3wiBV6ipy9Ia	192.168.1.152	50543	23.7.245.157	443	window_recision	-	F	zeek	-
+1795866516.207267	Cp3Sln1DY0pwtwLdA9	192.168.1.152	50545	213.158.179.187	443	window_recision	-	F	zeek	-
+1795866516.660460	C43DMs4W7WlbZWHc1	192.168.1.152	54822	95.101.234.80	443	QUIC_spurious_short_header_packet_threshold_crossed	1	F	zeek	-
+1795866520.223624	CQ0E8J2YX6WJVIUn	192.168.1.152	50556	23.205.47.173	443	window_recision	-	F	zeek	-
+1795866520.227899	CiX7q32jxoISeHt4y6	192.168.1.152	50555	23.205.47.173	443	window_recision	-	F	zeek	-
+1795866532.508335	C6mKYseMkDbXLIoU8	192.168.1.152	50585	23.222.236.42	443	window_recision	-	F	zeek	-
+1795866848.556647	C1A6Xu1SuYITY3NTRd	192.168.1.152	50758	199.232.82.172	80	above_hole_data_without_any_acks	16384	F	zeek	TCP
+1795866894.586755	CJeIZz3OTkhP20Mac8	192.168.1.152	50784	199.232.82.172	80	above_hole_data_without_any_acks	16384	F	zeek	TCP
+1795866894.620348	Cw0XeK2IBYWsvAU3ll	192.168.1.152	50785	199.232.82.172	80	above_hole_data_without_any_acks	16384	F	zeek	TCP
+1795866990.073942	CK7isQ18pqaQkJ1Dpd	192.168.1.152	50834	199.232.82.172	80	above_hole_data_without_any_acks	16384	F	zeek	TCP
+#close	2026-12-04-14-13-52

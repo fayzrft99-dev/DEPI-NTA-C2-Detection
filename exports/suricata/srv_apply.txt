@@ -1,0 +1,18 @@
+﻿== 2026-12-03 12:40:01
+backup -> C:\NTA\backup_20261203_124001
+rule added sid 1000009
+rule added sid 1000010
+rule added sid 1000011
+yaml 1738: depth: 1 MiB                # reassemble 1 MiB into a stream -> depth: 16 MiB
+yaml 1143: response-body-limit: 100 KiB -> response-body-limit: 16 MiB
+-- suricata -T:
+W: threshold-config: Error opening file: "C:\Program Files\Suricata\\\threshold.config": No such file or directory
+i: suricata: Configuration provided was successfully loaded. Exiting.
+Suricata service: Running
+Defender alert has 5013: True
+template keys: action.webhook, action.webhook.param.url, alert.digest_mode, alert.severity, alert.suppress, alert.suppress.fields, alert.suppress.period, alert.track, counttype, dispatch.earliest_time, dispatch.latest_time, enableSched, quantity, relation
+stanza added: NTA - Ransom note created (Sysmon EID 11)
+stanza added: NTA - Firewall rule added by netsh (Sysmon EID 1)
+stanza added: NTA - getsystem named-pipe service (7045 or EID 1)
+stanza added: NTA - lsass access from user-writable path (Sysmon EID 10)
+DONE

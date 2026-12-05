@@ -1,0 +1,28 @@
+### PROMPT
+Alert record (JSON):
+{
+ "alert": "NTA - C2 connection to 4444-4445 (Sysmon EID 3)",
+ "time": "2026-12-03 10:45:08",
+ "host": "DESKTOP-S2FPJLL",
+ "image": "C:\\Users\\Soso\\AppData\\Roaming\\Microsoft\\Windows\\WinRarUpdate.exe",
+ "src_ip": "192.168.1.152",
+ "dest_ip": "192.168.1.87",
+ "dest_port": "4444",
+ "signed": "false",
+ "parent": "WinRAR_Update_v7.01.exe (downloaded from MailHog attachment at 10:42:14)"
+}
+
+Answer in JSON with keys: verdict (true_positive|false_positive|needs_more_data), severity (low|medium|high|critical), mitre (list of technique IDs), reason (one sentence), next_actions (list of 3).
+
+### RESPONSE (15.0 s, 112 tokens)
+{
+  "verdict": "true_positive",
+  "severity": "high",
+  "mitre": ["T1003", "T1210"],
+  "reason": "C2 connection detected from 192.168.1.152 to 192.168.1.87 on port 4444",
+  "next_actions": [
+    "Verify the legitimacy of the WinRARUpdate.exe file",
+    "Check the MailHog attachment for any suspicious activity",
+    "Monitor the system for further C2 connections"
+  ]
+}

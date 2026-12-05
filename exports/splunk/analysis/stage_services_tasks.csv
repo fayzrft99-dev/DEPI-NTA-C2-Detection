@@ -1,0 +1,85 @@
+t,src,EventCode,Service_Name,Service_File_Name,PipeName,Image,Message
+10:42:43.961,Security,4698,,,,,"A scheduled task was created.
+
+Subject:
+	Security ID:		S-1-5-21-3721035922-331111096-2808040260-1001
+	Account Name:		Soso
+	Account Domain:		DESKTOP-S2FPJLL
+	Logon ID:		0x2DB4D
+
+Task Information:
+	Task Name: 		\WindowsRarUpdate
+	Task Content: 		<?xml version=""1.0"" encoding=""UTF-16""?>
+<Task version=""1.2"" xmlns=""http://schemas.microsoft.com/windows/2004/02/mit/task"">
+  <RegistrationInfo>
+    <Date>2026-12-03T10:42:43</Date>
+    <Author>DESKTOP-S2FPJLL\Soso</Author>
+    <URI>\WindowsRarUpdate</URI>
+  </RegistrationInfo>
+  <Triggers>
+    <LogonTrigger>
+      <StartBoundary>2026-12-03T10:42:00</StartBoundary>
+      <Enabled>true</Enabled>
+    </LogonTrigger>
+  </Triggers>
+  <Principals>
+    <Principal id=""Author"">
+      <RunLevel>HighestAvailable</RunLevel>
+      <UserId>DESKTOP-S2FPJLL\Soso</UserId>
+      <LogonType>InteractiveToken</LogonType>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>true</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>true</StopIfGoingOnBatteries>
+    <AllowHardTerminate>true</AllowHardTerminate>
+    <StartWhenAvailable>false</StartWhenAvailable>
+    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>
+    <IdleSettings>
+      <Duration>PT10M</Duration>
+      <WaitTimeout>PT1H</WaitTimeout>
+      <StopOnIdleEnd>true</StopOnIdleEnd>
+      <RestartOnIdle>false</RestartOnIdle>
+    </IdleSettings>
+    <AllowStartOnDemand>true</AllowStartOnDemand>
+    <Enabled>true</Enabled>
+    <Hidden>false</Hidden>
+    <RunOnlyIfIdle>false</RunOnlyIfIdle>
+    <WakeToRun>false</WakeToRun>
+    <ExecutionTimeLimit>PT72H</ExecutionTimeLimit>
+    <Priority>7</Priority>
+  </Settings>
+  <Actions Context=""Author"">
+    <Exec>
+      <Command>C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe</Command>
+    </Exec>
+  </Actions>
+</Task>
+
+Other Information:
+	ProcessCreationTime: 		7036874417770722
+	ClientProcessId: 			9912
+	ParentProcessId: 			9624
+	FQDN: 		0"
+10:44:29.028,System,7045,rylubd,cmd.exe /c echo rylubd > \\.\pipe\rylubd,,,"A service was installed in the system.
+
+Service Name:  rylubd
+Service File Name:  cmd.exe /c echo rylubd > \\.\pipe\rylubd
+Service Type:  user mode service
+Service Start Type:  demand start
+Service Account:  LocalSystem"
+10:44:29.033,Security,4697,rylubd,cmd.exe /c echo rylubd > \\.\pipe\rylubd,,,"A service was installed in the system.
+
+Subject:
+	Security ID:		S-1-5-21-3721035922-331111096-2808040260-1001
+	Account Name:		Soso
+	Account Domain:		DESKTOP-S2FPJLL
+	Logon ID:		0x2DB4D
+
+Service Information:
+	Service Name: 		rylubd
+	Service File Name:	cmd.exe /c echo rylubd > \\.\pipe\rylubd
+	Service Type: 		0x10
+	Service Start Type:	3
+	Service Account: 		LocalSystem"

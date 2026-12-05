@@ -1,0 +1,3 @@
+﻿"Path","Length","Created","Modified","SHA256","Signer","SigStatus"
+"C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe","4255744","2026-12-03 10:42:40","2026-12-03 10:42:21","8166B83C45AD29F3CF92A48298ED74B447F638981A86D8B1F869B855571F84E6",,"NotSigned"
+"C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe","3948120","2026-12-03 10:42:51","2026-12-03 10:42:51","C5B5DEF1C8882B702B6B25CBD94461C737BC151366D2D9EBA5006C04886BFC9A","CN=win.rar GmbH, O=win.rar GmbH, L=Berlin, S=Berlin, C=DE, SERIALNUMBER=HRB 109885, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.1=Charlottenburg, OID.1.3.6.1.4.1.311.60.2.1.2=Berlin, OID.1.3.6.1.4.1.311.60.2.1.3=DE","Valid"

@@ -1,0 +1,29 @@
+purpose,display_filter,used_in,baseline_frames,baseline_bytes,attack_frames,attack_bytes
+Connection attempts (SYN only),tcp.flags.syn==1 && tcp.flags.ack==0,W1 baseline / W3 scan,641,42306,219,14454
+TCP resets,tcp.flags.reset==1,W3 scan / refused ports,96,5310,160,9558
+Meterpreter default port,tcp.port==4444,W3 C2,0,0,12888,275569166
+Reverse-shell port 4445 (any),tcp.port==4445,W3 C2 retry loop,0,0,300,18900
+SYN to 4445,tcp.flags.syn==1 && tcp.flags.ack==0 && tcp.dstport==4445,W3 beaconing,0,0,150,9900
+RST from 4445 (refused),tcp.srcport==4445 && tcp.flags.reset==1,W3 beaconing,0,0,150,9000
+Victim upload to attacker (payload),ip.src==192.168.1.152 && ip.dst==192.168.1.87 && tcp.len>0,W3 exfiltration,0,0,6769,274227128
+Any traffic with attacker,ip.addr==192.168.1.87,W2 IOC pivot,0,0,54977,335363017
+HTTP requests,http.request,W1/W2 protocol,1166,483167,179,85185
+HTTP download URI,"http.request.uri contains ""/download""",W2 delivery,0,0,1,597
+HTTP EXE content type,"http.content_type contains ""msdos-program""",W2 delivery,0,0,0,0
+Attachment header,"frame contains ""Content-Disposition: attachment""",W2 delivery,65,67271,8,12112
+Base64 PE header in payload,"frame contains ""TVqQAAMAAAAEAAAA""",W2 delivery (MailHog JSON),0,0,11,16654
+MailHog web/API,tcp.port==8025,W2 delivery,0,0,41789,59774951
+GoPhish landing (rid=),"http.request.uri contains ""rid=""",W2 phishing,0,0,0,0
+GoPhish/HTTP-alt 8080,tcp.port==8080,W2 phishing,0,0,0,0
+DNS queries,dns.flags.response==0,W1 baseline,222,17911,18,1519
+DNS NXDOMAIN,dns.flags.rcode==3,W1/W3 anomalies,31,5119,6,976
+TLS ClientHello,tls.handshake.type==1,W1 baseline,98,109986,8,10052
+QUIC,quic,W1 baseline,1046,726947,153,37434
+Splunk forwarding 9997,tcp.port==9997,W1 expected traffic,424,27984,112117,107265793
+UF deployment client 8089,tcp.port==8089,W1 expected / misconfig,116,7656,40,2640
+ARP,arp,W1 L2 baseline,673,35178,92,5052
+ICMP,icmp,W1 baseline,2,467,0,0
+Capture loss (lost segment),tcp.analysis.lost_segment,Evidence quality,6641,9873312,11312,16977440
+Retransmissions,tcp.analysis.retransmission,Evidence quality,7336,10353733,24967,37635584
+Zero window,tcp.analysis.zero_window,Evidence quality,0,0,118,6384
+Large segments victim->attacker,ip.src==192.168.1.152 && ip.dst==192.168.1.87 && tcp.len>1000,W3 exfiltration,0,0,6535,274178198

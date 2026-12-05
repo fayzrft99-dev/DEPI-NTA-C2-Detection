@@ -1,0 +1,50 @@
+﻿== 2026-12-03 12:13:06
+W: threshold-config: Error opening file: "C:\Program Files\Suricata\\\threshold.config": No such file or directory
+-- default PC1_V_attack_2026-12-03 alerts:
+12/03/2026-10:43:11.141091  [**] [1:1000001:2] LOCAL Internal connection to TCP/4444 (Metasploit default handler) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:43:52.849426  [**] [1:1000006:1] LOCAL Repeated SYNs to an uncommon internal port (beacon or retry loop) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.152:51165 -> 192.168.1.87:4445
+12/03/2026-10:43:53.882959  [**] [1:1000002:2] LOCAL Repeated refused connections to TCP/4445 (RST,ACK from internal host) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.87:4445 -> 192.168.1.152:51165
+12/03/2026-10:46:51.557456  [**] [1:1000005:2] LOCAL Large outbound transfer (client sent > 500 KB in one session, SIEM excluded) [**] [Classification: Potential Corporate Privacy Violation] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:47:01.133034  [**] [1:1000011:1] LOCAL Long-lived session to TCP/4444 with large client upload (>10 MB) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:47:38.732163  [**] [1:1000006:1] LOCAL Repeated SYNs to an uncommon internal port (beacon or retry loop) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.152:51189 -> 192.168.1.87:4445
+12/03/2026-10:48:11.950097  [**] [1:1000001:2] LOCAL Internal connection to TCP/4444 (Metasploit default handler) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:50:20.345916  [**] [1:1000002:2] LOCAL Repeated refused connections to TCP/4445 (RST,ACK from internal host) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.87:4445 -> 192.168.1.152:51209
+12/03/2026-10:43:11.141091  [**] [1:1000001:2] LOCAL Internal connection to TCP/4444 (Metasploit default handler) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:43:53.397675  [**] [1:1000006:1] LOCAL Repeated SYNs to an uncommon internal port (beacon or retry loop) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.152:51166 -> 192.168.1.87:4445
+12/03/2026-10:43:54.444315  [**] [1:1000002:2] LOCAL Repeated refused connections to TCP/4445 (RST,ACK from internal host) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.87:4445 -> 192.168.1.152:51166
+12/03/2026-10:46:51.557456  [**] [1:1000005:2] LOCAL Large outbound transfer (client sent > 500 KB in one session, SIEM excluded) [**] [Classification: Potential Corporate Privacy Violation] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:47:01.133034  [**] [1:1000011:1] LOCAL Long-lived session to TCP/4444 with large client upload (>10 MB) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:48:10.028499  [**] [1:1000006:1] LOCAL Repeated SYNs to an uncommon internal port (beacon or retry loop) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.152:51194 -> 192.168.1.87:4445
+12/03/2026-10:48:11.950097  [**] [1:1000001:2] LOCAL Internal connection to TCP/4444 (Metasploit default handler) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:48:43.831137  [**] [1:1000002:2] LOCAL Repeated refused connections to TCP/4445 (RST,ACK from internal host) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.87:4445 -> 192.168.1.152:51196
+W: threshold-config: Error opening file: "C:\Program Files\Suricata\\\threshold.config": No such file or directory
+-- default clean_attackday_no_attacker alerts:
+W: threshold-config: Error opening file: "C:\Program Files\Suricata\\\threshold.config": No such file or directory
+-- default clean_W1_no_attacker alerts:
+W: threshold-config: Error opening file: "C:\Program Files\Suricata\\\threshold.config": No such file or directory
+-- tuned PC1_V_attack_2026-12-03 alerts:
+12/03/2026-10:41:57.456597  [**] [1:1000010:1] LOCAL Base64-encoded PE in HTTP response body (mail/web API attachment) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.87:8025 -> 192.168.1.152:51140
+12/03/2026-10:42:02.866054  [**] [1:1000010:1] LOCAL Base64-encoded PE in HTTP response body (mail/web API attachment) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.87:8025 -> 192.168.1.152:51137
+12/03/2026-10:43:11.633672  [**] [1:1000001:2] LOCAL Internal connection to TCP/4444 (Metasploit default handler) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51159 -> 192.168.1.87:4444
+12/03/2026-10:43:52.882996  [**] [1:1000006:1] LOCAL Repeated SYNs to an uncommon internal port (beacon or retry loop) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.152:51166 -> 192.168.1.87:4445
+12/03/2026-10:43:54.444315  [**] [1:1000002:2] LOCAL Repeated refused connections to TCP/4445 (RST,ACK from internal host) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.87:4445 -> 192.168.1.152:51166
+12/03/2026-10:46:51.557456  [**] [1:1000005:2] LOCAL Large outbound transfer (client sent > 500 KB in one session, SIEM excluded) [**] [Classification: Potential Corporate Privacy Violation] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:47:01.133034  [**] [1:1000011:1] LOCAL Long-lived session to TCP/4444 with large client upload (>10 MB) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:47:39.339620  [**] [1:1000006:1] LOCAL Repeated SYNs to an uncommon internal port (beacon or retry loop) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.152:51190 -> 192.168.1.87:4445
+12/03/2026-10:48:46.781991  [**] [1:1000001:2] LOCAL Internal connection to TCP/4444 (Metasploit default handler) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51159 -> 192.168.1.87:4444
+12/03/2026-10:50:20.856483  [**] [1:1000002:2] LOCAL Repeated refused connections to TCP/4445 (RST,ACK from internal host) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.87:4445 -> 192.168.1.152:51210
+12/03/2026-10:41:57.456597  [**] [1:1000010:1] LOCAL Base64-encoded PE in HTTP response body (mail/web API attachment) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.87:8025 -> 192.168.1.152:51140
+12/03/2026-10:42:02.866054  [**] [1:1000010:1] LOCAL Base64-encoded PE in HTTP response body (mail/web API attachment) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.87:8025 -> 192.168.1.152:51137
+12/03/2026-10:43:11.141091  [**] [1:1000001:2] LOCAL Internal connection to TCP/4444 (Metasploit default handler) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:43:53.397675  [**] [1:1000006:1] LOCAL Repeated SYNs to an uncommon internal port (beacon or retry loop) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.152:51166 -> 192.168.1.87:4445
+12/03/2026-10:43:54.444315  [**] [1:1000002:2] LOCAL Repeated refused connections to TCP/4445 (RST,ACK from internal host) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.87:4445 -> 192.168.1.152:51166
+12/03/2026-10:46:51.557456  [**] [1:1000005:2] LOCAL Large outbound transfer (client sent > 500 KB in one session, SIEM excluded) [**] [Classification: Potential Corporate Privacy Violation] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:47:01.133034  [**] [1:1000011:1] LOCAL Long-lived session to TCP/4444 with large client upload (>10 MB) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:47:39.339620  [**] [1:1000006:1] LOCAL Repeated SYNs to an uncommon internal port (beacon or retry loop) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.152:51190 -> 192.168.1.87:4445
+12/03/2026-10:48:11.950097  [**] [1:1000001:2] LOCAL Internal connection to TCP/4444 (Metasploit default handler) [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.1.152:51158 -> 192.168.1.87:4444
+12/03/2026-10:49:48.002896  [**] [1:1000002:2] LOCAL Repeated refused connections to TCP/4445 (RST,ACK from internal host) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.1.87:4445 -> 192.168.1.152:51205
+W: threshold-config: Error opening file: "C:\Program Files\Suricata\\\threshold.config": No such file or directory
+-- tuned clean_attackday_no_attacker alerts:
+W: threshold-config: Error opening file: "C:\Program Files\Suricata\\\threshold.config": No such file or directory
+-- tuned clean_W1_no_attacker alerts:
+DONE

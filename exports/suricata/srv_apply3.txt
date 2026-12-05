@@ -1,0 +1,2 @@
+﻿lsass fix found: True; netsh fix found: True
+DONE

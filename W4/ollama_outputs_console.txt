@@ -1,0 +1,114 @@
+== P1_alert_triage 15.0s
+{
+  "verdict": "true_positive",
+  "severity": "high",
+  "mitre": ["T1003", "T1210"],
+  "reason": "C2 connection detected from 192.168.1.152 to 192.168.1.87 on port 4444",
+  "next_actions": [
+    "Verify the legitimacy of the WinRARUpdate.exe file",
+    "Check the MailHog attachment for any suspicious activity",
+    "Monitor the system for further C2 connections"
+  ]
+}
+
+== P2_beacon_analysis 11.1s
+Verdict: Not beaconing.
+
+Interval: 32.23 s (mean), 0.20 s (std dev), 32.06 s (min), 32.64 s (max)
+
+Jitter: 0.6% (standard deviation of interval between burst starts)
+
+Why it is not human activity: The bursts of 10 SYN packets each lasting 2.6-3.1 s, with a consistent interval between burst starts, suggest a coordinated and automated attack. The lack of payload bytes and the specific TCP port used (4445) also indicate a potential botnet or malware activity.
+
+Detection threshold: A reasonable threshold for detection could be a burst of 5 SYN packets within a 1-second window, with an interval of less than 30 seconds between bursts. This would require the analyst to investigate further to confirm the nature of the activity.
+
+== P3_command_explain 28.7s
+**Step-by-Step Explanation:**
+
+1. The command creates a new instance of PowerShell with the `WindowStyle Hidden` parameter, which hides the PowerShell window from the user.
+2. The command enters an infinite loop (`while ($true)`) that runs continuously.
+3. Inside the loop, it attempts to establish a TCP connection to `192.168.1.87` on port 4445 using the `TCPClient` class.
+4. If the connection is successful, it gets the underlying stream (`$s`) from the `TCPClient`.
+5. It creates a byte array (`$b`) with a length of 65535, which is the maximum possible value for a byte array in PowerShell.
+6. The command then enters another loop that reads data from the stream (`$s`) into the byte array (`$b`) until no more data is available (`$i -ne 0`).
+7. Once data is read, it converts the byte array to a string (`$d`) using the ASCII encoding.
+8. The command then executes the string as a PowerShell command (`iex $d 2>&1|Out-String`) and captures the output.
+9. The output is then encoded back into a byte array (`$o`) using the ASCII encoding.
+10. The encoded byte array is written back to the stream (`$s`).
+11. The connection is then closed (`$c.Close()`).
+
+**MITRE ATT&CK Techniques:**
+
+This command maps to the following MITRE ATT&CK techniques:
+
+* T1210: Establishing a persistent TCP connection to a command and control (C2) server
+* T1211: Establishing a persistent TCP connection to a C2 server using a client-side application
+* T1212: Establishing a persistent TCP connection to a C2 server using a client-side application with elevated privileges
+
+**Malicious Intent:**
+
+Based on the evidence, this command appears to be malicious. The use of PowerShell with the `WindowStyle Hidden` parameter suggests that the user is attempting to hide their activities. The establishment of a persistent TCP connection to a C2 server, as well as the execution of arbitrary PowerShell commands, are indicative of a command and control (C2) operation. The fact that the command is using a client-side application to establish the connection and execute commands further suggests that it is a C2 operation.
+
+== P4_killchain_summary 22.3s
+Here are the attack stages with the corresponding times and evidence lines:
+
+**Delivery**
+10:42:14 - Victim downloads WinRAR_Update_v7.01.exe from MailHog
+
+**Execution**
+10:42:40 - WinRAR_Update_v7.01.exe runs elevated (PID 9132)
+10:42:40 - Hidden PowerShell Set-MpPreference -DisableRealtimeMonitoring $true
+10:42:41 - Copy to %APPDATA%\Microsoft\Windows\WinRarUpdate.exe and original deleted
+10:42:41 - 6 files renamed *.locked, README_Black_Eagle.txt created
+10:42:41 - Netsh advfirewall firewall add rule x4 (4444 in/out, 4445 out, program allow)
+
+**Defense Evasion**
+10:43:04 - TCP 192.168.1.152 -> 192.168.1.87:4444 established
+10:43:07-10:43:14 - Defender 5013 x12 Tamper Protection blocked changes
+10:43:19 - PowerShell reverse shell retries to :4445 every ~32 s
+
+**Persistence**
+10:43:43 - Scheduled task WindowsRarUpdate /sc onlogon /rl HIGHEST; HKCU Run WindowsRarUpdate
+10:46:16 - WinRarUpdate.exe opens lsass.exe (Sysmon 10)
+
+**Impact**
+10:44:29 - Service rylubd: cmd.exe /c echo rylubd > \\.\pipe\rylubd (SYSTEM)
+
+**C2**
+10:43:14 - 273.85 MB sent victim -> attacker on 4444
+
+== P5_ioc_extract 16.3s
+{
+  "ips": ["192.168.1.87"],
+  "ports": [4444, 4445],
+  "files": ["C:\\Users\\Soso\\AppData\\Roaming\\Microsoft\\Windows\\.\\WinRarUpdate.exe", "C:\\Users\\Soso\\AppData\\Roaming\\Microsoft\\Windows\\.\\WinRAR_Update_v7.01.exe", "README_Black_Eagle.txt", "*.locked"],
+  "hashes": ["SHA256 8166b83c45ad29f3cf92a48298ed74b447f638981a86d8b1f869b855571f84e6"],
+  "registry": ["HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\WindowsRarUpdate", "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\WindowsRarUpdate"],
+  "tasks": ["\\WindowsRarUpdate"],
+  "services": ["rylubd", "getsystem"],
+  "urls": ["http://192.168.1.87:8025/api/v1/messages/<id>/mime/part/1/download"]
+}
+
+== P6_fp_review 18.9s
+Based on the evidence, the alert is not a true port scan. Here's why:
+
+* The source IP address (192.168.1.152) is sending a large number of SYNs (>= 100) in a short time frame (10 seconds), which could indicate a port scan.
+* However, the source is sending SYNs to only one destination port (192.168.1.87:4445) in each 10-second window, which is a relatively small number of ports.
+* The maximum distinct destination ports in any 10-second window is 5, which is much lower than the typical threshold for a port scan (e.g., 65,535 ports).
+* Each SYN is answered with RST/ACK, which suggests that the destination host is responding to the probe, rather than ignoring it.
+
+A better detection logic could be:
+
+* Rule sid 1000008 'Possible TCP port scan (>= 100 SYNs from one source in 10 s)': flags:S; threshold type threshold, track by_src, count 100, seconds 10.
+* However, add an additional condition to require that:
+	+ The source IP address is sending SYNs to more than 5 distinct destination ports in any 10-second window.
+	+ The destination ports are not responding with RST/ACK (i.e., the destination host is ignoring the probe).
+
+This revised logic would be more specific and accurate, as it would require the source IP address to be sending a larger number of probes to multiple ports, and the destination host to be ignoring the probes.
+
+== P7_exec_summary 9.8s
+Executive Summary:
+
+A sophisticated cyber attack occurred on our lab workstation PC1_V on December 3, 2026. The attacker delivered a fake WinRAR update via email attachment, which attempted to disable Microsoft Defender and install persistence. The attack resulted in the creation of two Meterpreter sessions, which were used to exfiltrate sensitive data. The attack was detected by Splunk alerts, but the tampering alert was initially missed. The sessions remain active, and containment is pending owner's decision. The impact is significant, and immediate action is required to mitigate further damage. Top 3 actions: (1) Contain the attack, (2) Conduct a thorough forensic analysis, and (3) Implement enhanced security measures to prevent similar attacks in the future.
+
+DONE

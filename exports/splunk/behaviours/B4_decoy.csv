@@ -1,0 +1,64 @@
+time,log,eid,pid,image,ppid,detail
+10:42:53.088,Sysmon/Operational,11,9624,WinRarUpdate.exe,,C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe
+10:42:53.182,Sysmon/Operational,1,4556,winrar-x64-701.exe,9624,"""C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe"""
+10:42:56.955,Sysmon/Operational,1,10132,winrar-x64-701.exe,4680,"""C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe"""
+10:43:02.283,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\__tmp_rar_sfx_access_check_34520937
+10:43:02.284,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\Descript.ion
+10:43:02.352,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\ReadMe.txt
+10:43:02.363,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\License.txt
+10:43:02.403,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\Rar.txt
+10:43:02.415,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\WhatsNew.txt
+10:43:02.443,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\Order.htm
+10:43:02.448,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\RarFiles.lst
+10:43:02.492,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\Rar.exe
+10:43:02.492,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\Uninstall.lst
+10:43:03.209,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\RarExtInstaller.exe
+10:43:03.209,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\Uninstall.exe
+10:43:03.210,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\UnRAR.exe
+10:43:03.210,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\WinRAR.exe
+10:43:03.211,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\7zxa.dll
+10:43:03.211,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\RarExt.dll
+10:43:03.211,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\RarExt32.dll
+10:43:03.212,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\Default.SFX
+10:43:03.212,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\Default32.SFX
+10:43:03.212,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\RarExtPackage.msix
+10:43:03.212,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\Resources.pri
+10:43:03.212,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\WinCon.SFX
+10:43:03.212,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\WinCon32.SFX
+10:43:03.212,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\Zip.SFX
+10:43:03.213,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\RarExtLogo.altform-unplated_targetsize-32.png
+10:43:03.213,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\RarExtLogo.altform-unplated_targetsize-48.png
+10:43:03.213,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\RarExtLogo.altform-unplated_targetsize-64.png
+10:43:03.213,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\WinRAR.chm
+10:43:03.213,Sysmon/Operational,11,10132,winrar-x64-701.exe,,C:\Program Files\WinRAR\Zip32.SFX
+10:43:04.452,Sysmon/Operational,1,9476,Uninstall.exe,10132,"""C:\Program Files\WinRAR\uninstall.exe"" /setup"
+10:43:05.052,Sysmon/Operational,5,10132,winrar-x64-701.exe,,
+10:47:00.607,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\__tmp_rar_sfx_access_check_34759390
+10:47:00.680,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\Descript.ion
+10:47:00.701,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\ReadMe.txt
+10:47:00.728,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\License.txt
+10:47:00.746,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\Rar.txt
+10:47:01.246,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\Order.htm
+10:47:01.246,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\Rar.exe
+10:47:01.246,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\RarFiles.lst
+10:47:01.246,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\Uninstall.lst
+10:47:01.246,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\WhatsNew.txt
+10:47:01.284,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\RarExtInstaller.exe
+10:47:01.360,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\UnRAR.exe
+10:47:01.386,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\WinRAR.exe
+10:47:01.490,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\7zxa.dll
+10:47:01.516,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\RarExt.dll
+10:47:01.542,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\RarExt32.dll
+10:47:01.571,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\RarExtPackage.msix
+10:47:01.611,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\Default.SFX
+10:47:01.611,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\Resources.pri
+10:47:01.632,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\Default32.SFX
+10:47:01.649,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\WinCon.SFX
+10:47:01.674,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\WinCon32.SFX
+10:47:01.707,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\Zip.SFX
+10:47:01.800,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\RarExtLogo.altform-unplated_targetsize-32.png
+10:47:01.800,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\Zip32.SFX
+10:47:01.801,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\RarExtLogo.altform-unplated_targetsize-48.png
+10:47:01.801,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\RarExtLogo.altform-unplated_targetsize-64.png
+10:47:01.801,Sysmon/Operational,11,4556,winrar-x64-701.exe,,C:\Program Files\WinRAR\WinRAR.chm
+10:47:18.038,Sysmon/Operational,5,4556,winrar-x64-701.exe,,

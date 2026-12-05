@@ -1,0 +1,18 @@
+﻿== 2026-12-04 08:14:38
+backup -> C:\NTA\backup_deep_splunk_20261204_081438\savedsearches.conf
+template keys: action.webhook, action.webhook.param.url, alert.digest_mode, alert.severity, alert.suppress, alert.suppress.fields, alert.suppress.period, alert.track, counttype, dispatch.earliest_time, dispatch.latest_time, enableSched, quantity, relation
+stanza added: NTA - Self-delete after copy (timeout then del, Sysmon EID 1)
+stanza added: NTA TEST - B2 [attack window]
+stanza added: NTA TEST - B2 [clean window]
+stanza added: NTA - Exe in Temp started by user-writable parent (Sysmon EID 1)
+stanza added: NTA TEST - B4 [attack window]
+stanza added: NTA TEST - B4 [clean window]
+stanza added: NTA - PowerShell TCPClient reverse shell (Sysmon EID 1)
+stanza added: NTA TEST - B7 [attack window]
+stanza added: NTA TEST - B7 [clean window]
+stanza added: NTA - Burst of process access from unbacked memory (Sysmon EID 10)
+stanza added: NTA TEST - B7b [attack window]
+stanza added: NTA TEST - B7b [clean window]
+stanza added: NTA TEST - Suricata sid 9100101-104 [replayed attack]
+stanzas in file: 27
+restarting Splunkd ...

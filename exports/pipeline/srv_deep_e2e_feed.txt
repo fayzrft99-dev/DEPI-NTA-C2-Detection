@@ -1,0 +1,8 @@
+﻿== 2026-12-04 08:13:56
+live-config replay: 27 alerts in total
+  sid 9100101 : 4
+  sid 9100102 : 4
+  sid 9100103 : 8
+  sid 9100104 : 1
+wrote 17 alert lines -> C:\NTA\suricata-offline\deep_rules_20261204\eve.json (Splunk monitor input, index=network)
+DONE

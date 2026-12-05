@@ -1,0 +1,2 @@
+host,count,"first_seen","last_seen","dest_ip","dest_port",mitre,severity,signature,"src_ip"
+"DESKTOP-S2FPJLL",4,"12/03/2026 10:42:57.910","12/03/2026 10:43:04.137","192.168.1.87",4445,"T1059.001;T1095",critical,"PowerShell TCPClient reverse shell started by C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe, C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe","DESKTOP-S2FPJLL"

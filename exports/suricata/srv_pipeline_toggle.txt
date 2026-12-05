@@ -1,0 +1,3 @@
+﻿13:14:03 pipeline test disabled=0 (line found: True)
+13:17:25 pipeline test disabled=0 enableSched=1
+13:26:41 pipeline test disabled=1 enableSched=removed

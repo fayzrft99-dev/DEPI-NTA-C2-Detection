@@ -1,0 +1,27 @@
+================================================================================
+IPv4 Endpoints
+Filter:<No Filter>
+                       | Packets | |  Bytes  | | Tx Packets | | Tx Bytes | | Rx Packets | | Rx Bytes |
+192.168.1.152              369236   609 MB         170104      385 MB          199132      224 MB      
+192.168.1.187              112117   107 MB          46276      2779 kB          65841      104 MB      
+213.158.179.195            105707   87 MB           55696      83 MB            50011      3381 kB     
+213.158.179.232             95857   79 MB           51038      76 MB            44819      3005 kB     
+192.168.1.87                54977   335 MB          45846      61 MB             9131      274 MB      
+prod-agic-bs-6.brazilsouth.cloudapp.azure.com          113   49 kB              54      34 kB               59      15 kB       
+prod-agic-ne-1.northeurope.cloudapp.azure.com          102   42 kB              53      29 kB               49      13 kB       
+a95-101-234-87.deploy.static.akamaitechnologies.com           93   20 kB              50      12 kB               43      8291 bytes  
+a95-101-234-70.deploy.static.akamaitechnologies.com           60   16 kB              32      10 kB               28      5974 bytes  
+onedscolprdeus73.eastus.cloudapp.azure.com           49   46 kB              29      6681 bytes          20      39 kB       
+192.168.56.101                 40   2640 bytes          0      0 bytes             40      2640 bytes  
+wns.notify.trafficmanager.net           33   11 kB              18      7990 bytes          15      3860 bytes  
+dns-cache.tedata.net           32   4879 bytes         16      3532 bytes          16      1347 bytes  
+www.tm.v4.a.prd.aadg.trafficmanager.net           30   18 kB              14      12 kB               16      6295 bytes  
+e86303.dscx.akamaiedge.net           10   577 bytes           2      145 bytes            8      432 bytes   
+150.171.109.161                 5   307 bytes           2      145 bytes            3      162 bytes   
+dns-cache.tedata.net            4   516 bytes           2      344 bytes            2      172 bytes   
+a23-11-40-157.deploy.static.akamaitechnologies.com            3   168 bytes           1      60 bytes             2      108 bytes   
+52.108.8.254                    1   60 bytes            1      60 bytes             0      0 bytes     
+204.79.197.222                  1   60 bytes            1      60 bytes             0      0 bytes     
+4.150.240.254                   1   60 bytes            1      60 bytes             0      0 bytes     
+192.168.1.255                   1   243 bytes           0      0 bytes              1      243 bytes   
+================================================================================

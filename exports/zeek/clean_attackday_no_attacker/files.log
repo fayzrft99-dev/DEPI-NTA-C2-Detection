@@ -1,0 +1,10 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	files
+#open	2026-12-04-14-13-22
+#fields	ts	fuid	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	source	depth	analyzers	mime_type	filename	duration	local_orig	is_orig	seen_bytes	total_bytes	missing_bytes	overflow_bytes	timedout	parent_fuid	md5	sha1	sha256	extracted	extracted_cutoff	extracted_size
+#types	time	string	string	addr	port	addr	port	string	count	set[string]	string	string	interval	bool	bool	count	count	count	count	bool	string	string	string	string	string	bool	count
+1796323355.190332	Fl8ad433SWVckVBVP6	ClcwXz4BkDq8ehSNRi	192.168.1.152	51156	4.203.73.113	443	SSL	0	MD5,SHA1,SHA256,OCSP_REPLY	application/ocsp-response	-	0.000000	F	F	2341	-	0	0	F	-	09a4837afec2dd6d129bb3c854527e9d	224a0a7254fea8b37bcc6d866f7c20604120515f	211ee3146b19be365810b8a933580b0066399171854441de34c2beb162845f3c	-	-	-
+#close	2026-12-04-14-13-41

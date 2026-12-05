@@ -1,0 +1,40 @@
+﻿08:26:06  NTA TEST - B7 [clean window]                         status=success   results=0   suppressed=0 actions=
+08:26:07  NTA TEST - B2 [attack window]                        status=success   results=1   suppressed=0 actions=webhook
+08:26:15  NTA TEST - B4 [attack window]                        status=success   results=1   suppressed=1 actions=
+08:26:39  NTA TEST - B4 [clean window]                         status=success   results=0   suppressed=0 actions=
+08:27:02  NTA TEST - B7b [attack window]                       status=success   results=1   suppressed=1 actions=
+08:27:02  NTA TEST - B7b [clean window]                        status=success   results=0   suppressed=0 actions=
+08:27:04  NTA TEST - Suricata sid 9100101-104 [replayed attack] status=success   results=6   suppressed=6 actions=
+08:27:04  NTA TEST - B7 [clean window]                         status=success   results=0   suppressed=0 actions=
+08:27:04  NTA TEST - B2 [attack window]                        status=success   results=1   suppressed=1 actions=
+08:27:04  NTA TEST - B2 [clean window]                         status=success   results=0   suppressed=0 actions=
+08:27:07  NTA TEST - B7 [attack window]                        status=success   results=1   suppressed=1 actions=
+08:27:14  NTA TEST - B4 [attack window]                        status=success   results=1   suppressed=1 actions=
+08:27:36  NTA TEST - B4 [clean window]                         status=success   results=0   suppressed=0 actions=
+08:28:01  NTA TEST - B2 [clean window]                         status=skipped   results=    suppressed= actions=
+08:28:01  NTA TEST - Suricata sid 9100101-104 [replayed attack] status=skipped   results=    suppressed= actions=
+08:28:01  NTA TEST - B2 [attack window]                        status=skipped   results=    suppressed= actions=
+08:28:01  NTA TEST - B7 [clean window]                         status=skipped   results=    suppressed= actions=
+08:28:01  NTA TEST - B7 [attack window]                        status=skipped   results=    suppressed= actions=
+08:28:01  NTA TEST - B4 [attack window]                        status=skipped   results=    suppressed= actions=
+08:28:01  NTA TEST - B4 [clean window]                         status=skipped   results=    suppressed= actions=
+08:28:01  NTA TEST - B7b [clean window]                        status=success   results=0   suppressed=0 actions=
+08:28:01  NTA TEST - B7b [attack window]                       status=success   results=1   suppressed=1 actions=
+08:29:01  NTA TEST - B2 [attack window]                        status=success   results=1   suppressed=1 actions=
+08:29:01  NTA TEST - B7 [clean window]                         status=success   results=0   suppressed=0 actions=
+08:29:01  NTA TEST - B2 [clean window]                         status=success   results=0   suppressed=0 actions=
+08:29:01  NTA TEST - Suricata sid 9100101-104 [replayed attack] status=success   results=6   suppressed=6 actions=
+08:29:03  NTA TEST - B7 [attack window]                        status=success   results=1   suppressed=1 actions=
+08:29:03  NTA TEST - B7b [attack window]                       status=success   results=1   suppressed=1 actions=
+08:29:06  NTA TEST - B7b [clean window]                        status=success   results=0   suppressed=0 actions=
+08:29:13  NTA TEST - B4 [attack window]                        status=success   results=1   suppressed=1 actions=
+08:29:34  NTA TEST - B4 [clean window]                         status=success   results=0   suppressed=0 actions=
+08:30:02  NTA TEST - B7b [clean window]                        status=success   results=0   suppressed=0 actions=
+08:30:04  NTA TEST - B2 [clean window]                         status=success   results=0   suppressed=0 actions=
+08:30:04  NTA TEST - B7 [clean window]                         status=success   results=0   suppressed=0 actions=
+08:30:04  NTA TEST - Suricata sid 9100101-104 [replayed attack] status=success   results=6   suppressed=6 actions=
+08:30:04  NTA TEST - B7b [attack window]                       status=success   results=1   suppressed=1 actions=
+08:30:06  NTA TEST - B4 [clean window]                         status=skipped   results=    suppressed= actions=
+08:30:06  NTA TEST - B7 [attack window]                        status=success   results=1   suppressed=1 actions=
+08:30:06  NTA TEST - B2 [attack window]                        status=success   results=1   suppressed=1 actions=
+08:30:13  NTA TEST - B4 [attack window]                        status=success   results=1   suppressed=1 actions=

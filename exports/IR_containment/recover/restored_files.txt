@@ -1,0 +1,6 @@
+C:\Users\Soso\Downloads\desktop.ini.locked -> C:\Users\Soso\Downloads\desktop.ini  SHA256 B029393EA7B7CF644FB1C9F984F57C1980077562EE2E15D0FFD049C4C48098D3
+C:\Users\Soso\Downloads\Nexora_Capstone_Form_Filled.pdf.locked -> C:\Users\Soso\Downloads\Nexora_Capstone_Form_Filled.pdf  SHA256 6C715A3EB7649846C76DD6C155E61DB36DC609B25131D98B90F3228EF6EB3B0A
+C:\Users\Soso\Downloads\Sysmon\Eula.txt.locked -> C:\Users\Soso\Downloads\Sysmon\Eula.txt  SHA256 8329BCBADC7F81539A4969CA13F0BE5B8EB7652B912324A1926FC9BFB6EC005A
+C:\Users\Soso\Downloads\Sysmon\Sysmon.exe.locked -> C:\Users\Soso\Downloads\Sysmon\Sysmon.exe  SHA256 2AFACAC21966B3179E3996E72512BB5C9C25B8EF779560DCE1ECE3BC1879B57B
+C:\Users\Soso\Downloads\Sysmon\Sysmon64.exe.locked -> C:\Users\Soso\Downloads\Sysmon\Sysmon64.exe  SHA256 83D31F2478DC6716CFDBF69E5C384BF043072B5F0D8D7B2EEA365F709FDA4352
+C:\Users\Soso\Downloads\Sysmon\Sysmon64a.exe.locked -> C:\Users\Soso\Downloads\Sysmon\Sysmon64a.exe  SHA256 11CA52749F916281D5060A8F510A840FDAB1342E026301B7A964C377BB5CDC25

@@ -1,0 +1,33 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261203202731
+Username: DESKTOP-S2FPJLL\Soso
+RunAs User: DESKTOP-S2FPJLL\Soso
+Configuration Name: 
+Machine: DESKTOP-S2FPJLL (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ep bypass -f Z:\ir_contain.ps1 -Phase eradicate
+Process ID: 800
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+==============================================================================
+ IR PC1_V  |  PHASE 3 - ERADICATION (persistence, payload, firewall rules)  |  2026-12-03 20:27:31 (victim clock)
+==============================================================================
+20:27:33  Task \WindowsRarUpdate: not present
+20:27:33  Removed HKCU Run value WindowsRarUpdate (.reg backup in pre\)
+20:27:33  Service rylubd: not present (getsystem removes it itself)
+20:29:27  Removed 82 malicious firewall rules ('Windows Telemetry', 'Windows Update Service', 'WinRAR Application'); list in removed_fw_rules.csv, full backup firewall_backup.wfw
+20:29:27  Quarantined winrar-x64-701.exe (SHA256 C5B5DEF1C8882B70...) -> C:\IR_Quarantine
+20:29:31  Defender re-enabled: RTP=True IOAV=True Behavior=True
+
+20:29:31  PHASE eradicate DONE - evidence in Z:\results\IR_containment\eradicate
+**********************
+Windows PowerShell transcript end
+End time: 20261203202931
+**********************

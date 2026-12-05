@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>NTA & C2/Exfiltration Detection for SOC – DEPI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0b1430;--bg2:#111d44;--card:#16245a;--line:#2a3a78;--ink:#eef2ff;--ink2:#a9b4d8;--navy:#1e3a8a;--blue:#3b8cf0;--purple:#8b6cf2;--cyan:#22c3d8;--orange:#ff8a4c;--green:#22c55e;--red:#ef4444;--yellow:#f5b014}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050a1c;overflow:hidden;font-family:'Segoe UI',system-ui,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center}
+.slide{position:absolute;inset:0;padding:70px 90px 80px;background:radial-gradient(1200px 700px at 80% -10%,#26307a 0%,transparent 60%),linear-gradient(160deg,var(--bg) 0%,var(--bg2) 100%);opacity:0;visibility:hidden;transition:opacity .5s,transform .5s;transform:translateX(40px);overflow:hidden}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.prev{transform:translateX(-40px)}
+.kicker{font-size:18px;letter-spacing:5px;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:10px}
+h1{font-size:64px;line-height:1.05;font-weight:800}
+h2{font-size:46px;font-weight:800;margin-bottom:26px}
+h2 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+p,li{font-size:22px;line-height:1.45;color:var(--ink2)}
+b,strong{color:var(--ink)}
+.card{background:rgba(22,36,90,.85);border:1px solid var(--line);border-radius:18px;padding:22px 26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pill{display:inline-block;padding:5px 14px;border-radius:30px;font-size:16px;font-weight:700}
+.ok{background:rgba(34,197,94,.18);color:#6ee7a0;border:1px solid #22c55e}
+.inf{background:rgba(245,176,20,.18);color:#ffd166;border:1px solid #f5b014}
+.np{background:rgba(239,68,68,.18);color:#ff9b9b;border:1px solid #ef4444}
+.mono{font-family:Consolas,'Courier New',monospace}
+.foot{position:absolute;left:90px;right:90px;bottom:26px;display:flex;justify-content:space-between;font-size:15px;color:#6f7bab}
+.btn{cursor:pointer;border:1px solid var(--line);background:#1a2a66;color:var(--ink);font-size:18px;padding:10px 18px;border-radius:12px;transition:.2s;font-family:inherit}
+.btn:hover,.btn.on{background:var(--blue);border-color:var(--blue)}
+.big{font-size:84px;font-weight:800;line-height:1}
+.hint{font-size:15px;color:#6f7bab;margin-top:10px}
+/* chrome */
+#bar{position:fixed;left:0;top:0;height:5px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--orange));transition:width .4s;z-index:9}
+#nav{position:fixed;right:22px;bottom:16px;display:flex;gap:8px;z-index:9;align-items:center}
+#nav button{width:44px;height:44px;border-radius:50%;border:1px solid #33427f;background:#101a40cc;color:#fff;font-size:20px;cursor:pointer}
+#count{color:#8e9ac8;font-size:15px;min-width:64px;text-align:center}
+#overview{position:fixed;inset:0;background:#050a1cf2;z-index:20;display:none;padding:40px;overflow:auto}
+#overview .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+#overview .th{cursor:pointer;border:1px solid #33427f;border-radius:12px;padding:16px;background:#111d44;min-height:110px}
+#overview .th:hover{border-color:var(--cyan)}
+#overview .th small{color:var(--cyan);font-weight:700}
+#overview .th div{font-size:18px;margin-top:6px}
+/* slide-specific */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:10px}
+.member{display:flex;gap:16px;align-items:center;background:rgba(22,36,90,.85);border:1px solid var(--line);border-radius:16px;padding:18px;transition:.25s}
+.member:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.avatar{flex:none;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#fff}
+.member .n{font-size:19px;font-weight:700;color:var(--ink)}
+.member .e{font-size:14px;color:var(--ink2)}
+.stagebtns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.stagebtns .btn{font-size:17px}
+#stageBox{min-height:330px}
+#stageBox h3{font-size:30px;margin-bottom:12px}
+.ev{font-size:21px;color:var(--ink2);margin:6px 0}
+.tlwrap{position:relative;height:420px;margin-top:10px}
+.tlaxis{position:absolute;left:0;right:0;top:200px;height:6px;border-radius:3px;background:#2a3a78}
+.tlfill{position:absolute;left:0;top:200px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--orange),var(--purple));width:0}
+.tick{position:absolute;top:180px;width:16px;height:46px;transform:translateX(-50%)}
+.tick i{position:absolute;left:0;top:13px;width:18px;height:18px;border-radius:50%;border:3px solid #0b1430;transition:.3s;opacity:.25}
+.tick.lit i{opacity:1;box-shadow:0 0 18px currentColor}
+.tick span{position:absolute;left:4px;width:230px;text-align:left;border-left:2px solid currentColor;padding-left:6px;font-size:16px;color:var(--ink2);opacity:.25;transition:.3s}
+.tick.lit span{opacity:1;color:var(--ink)}
+.tick span.up{bottom:44px}.tick span.dn{top:44px}
+.tick b{display:block;font-size:17px}
+input[type=range]{width:100%;accent-color:var(--cyan);height:30px}
+#clock{font-size:54px;font-weight:800;color:var(--cyan)}
+.barrow{display:grid;grid-template-columns:300px 1fr 160px;align-items:center;gap:16px;margin:18px 0}
+.barrow .lbl{font-size:22px;color:var(--ink)}
+.track{height:40px;background:#0e1838;border-radius:8px;overflow:hidden}
+.fill{height:100%;border-radius:8px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.val{font-size:24px;font-weight:700}
+select{font-size:20px;padding:10px;border-radius:10px;background:#0e1838;color:#fff;border:1px solid var(--line);width:100%;font-family:inherit}
+.filterbox{font-size:24px;padding:14px 18px;border-radius:12px;background:#06102c;border:1px solid #2f8f4e;color:#8df0a8}
+.radar{position:relative;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#13306a 0%,#0b1430 70%);border:2px solid #2a3a78;margin:auto}
+.radar .ring{position:absolute;inset:0;border-radius:50%;border:3px solid var(--orange);opacity:0}
+.radar.ping .ring{animation:ping 1.4s ease-out}
+@keyframes ping{0%{transform:scale(.15);opacity:1}100%{transform:scale(1);opacity:0}}
+.radar .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+.flip{perspective:900px;height:260px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .bk{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:20px;border:1px solid var(--line)}
+.flip .f{background:#1a2a66;display:flex;flex-direction:column;justify-content:center}
+.flip .bk{background:#24164f;transform:rotateY(180deg);font-size:19px;color:var(--ink2)}
+.flip .f .q{font-size:46px;font-weight:800;color:var(--orange)}
+.flip .f .t{font-size:21px;color:var(--ink)}
+.mitre{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.mitre .col h4{font-size:12.5px;text-align:center;color:var(--cyan);min-height:40px;text-transform:uppercase;letter-spacing:1px}
+.tech{font-size:12.5px;padding:7px;border-radius:8px;margin-bottom:8px;cursor:default;border:1px solid transparent;transition:.2s;line-height:1.25}
+.tech.c{background:rgba(34,197,94,.22);border-color:#22c55e55}
+.tech.i{background:rgba(245,176,20,.2);border-color:#f5b01455}
+.tech.n{background:rgba(239,68,68,.2);border-color:#ef444455}
+.tech:hover{transform:scale(1.05);border-color:#fff}
+#mtip{min-height:60px;margin-top:14px;font-size:19px;color:var(--ink)}
+.claim{display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:14px;background:#16245a;border:1px solid var(--line);margin-bottom:10px;cursor:pointer;font-size:19px;transition:.2s}
+.claim:hover{border-color:var(--cyan)}
+.claim .v{margin-left:auto;flex:none;opacity:0;transition:.3s}
+.claim.shown .v{opacity:1}
+.tabs{display:flex;gap:10px;margin-bottom:14px}
+pre.code{font-family:Consolas,monospace;font-size:15.5px;line-height:1.45;background:#06102c;border:1px solid var(--line);border-radius:14px;padding:18px;color:#c9d6ff;white-space:pre-wrap;height:470px;overflow:auto}
+.pipe{display:flex;align-items:center;gap:0;margin:60px 0 70px}
+.pnode{flex:none;width:280px;text-align:center;padding:30px 20px;font-size:20px;border-radius:16px;background:#16245a;border:2px solid var(--c)}
+.pnode b{display:block;font-size:24px;color:var(--c)}
+.plink{flex:1;height:6px;background:#2a3a78;position:relative;overflow:hidden;border-radius:3px}
+.plink .dot{position:absolute;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--cyan);animation:run 2.2s linear infinite}
+.plink .dot.bad{background:var(--red);animation:runbad 2.2s linear infinite}
+@keyframes run{0%{left:-5%}100%{left:105%}}
+@keyframes runbad{0%{left:-5%;opacity:1}55%{left:50%;opacity:1}60%{opacity:0}100%{opacity:0}}
+.gap{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:10px;margin-bottom:12px}
+.gap .a{background:rgba(239,68,68,.12);border:1px solid #ef444466;border-radius:12px;padding:12px 16px;font-size:18px}
+.gap .b{background:rgba(34,197,94,.12);border:1px solid #22c55e66;border-radius:12px;padding:12px 16px;font-size:18px}
+.gap .arr{text-align:center;font-size:28px;color:var(--cyan)}
+.kpi{text-align:left}
+.kpi .big{background:linear-gradient(90deg,var(--c),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.archsvg text{font-family:'Segoe UI',Arial;fill:#eef2ff}
+.flow{stroke-dasharray:10 10;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.b64{font-family:Consolas,monospace;font-size:30px;letter-spacing:2px}
+</style></head><body>
+<div id="bar"></div>
+<div id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide" data-title="Title">
+ <div style="display:flex;justify-content:space-between;align-items:center">
+  <div class="kicker" style="color:#c7b8ff">DEPI · Digital Egypt Pioneers Initiative</div>
+  <div class="pill" style="border:1px solid var(--cyan);color:var(--cyan)">Track: Cybersecurity – Incident Response</div></div>
+ <div style="margin-top:90px">
+  <div class="kicker">Project 1</div>
+  <h1>Network Traffic Analysis &amp;<br><span style="background:linear-gradient(90deg,var(--cyan),var(--purple),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent">C2 / Exfiltration Detection</span> for SOC</h1>
+  <p style="margin-top:26px;font-size:26px">One fake “WinRAR update”, followed from the first packet to the last alert – across Wireshark, Suricata, Splunk, Shuffle and a local AI.</p>
+ </div>
+ <div style="position:absolute;left:90px;bottom:90px;display:flex;gap:40px;align-items:flex-end">
+  <div><div class="kicker" style="font-size:14px">Supervisor</div><div style="font-size:30px;font-weight:800">Eng. Amr Adel</div></div>
+  <div><div class="kicker" style="font-size:14px">Team</div><div style="font-size:18px;color:var(--ink2);max-width:1000px">Ibrahim Ahmed Ibrahim Abd al qader · Mahmoud Elkhateeb Gomaa Ismail · Mohamed Gamal Ismail Abd Elfattah · Youssef Ayed Youssef Ashyry · Mohamed Karem Ali Salama · Fayez Refaat Fayez Hamed</div></div>
+ </div>
+ <div class="foot"><span>Press → or Space to start · O for overview</span><span>3 December 2026 · all times PST</span></div>
+</section>
+
+<!-- 2 TEAM -->
+<section class="slide" data-title="Team">
+ <div class="kicker">The people</div><h2>Our <em>team</em></h2>
+ <div class="card" style="display:flex;align-items:center;gap:24px;margin-bottom:26px;border-color:var(--purple)">
+  <div class="avatar" style="width:84px;height:84px;font-size:30px;background:linear-gradient(135deg,var(--purple),var(--blue))">AA</div>
+  <div><div class="kicker" style="font-size:14px;margin:0">Supervisor / Instructor</div><div style="font-size:34px;font-weight:800">Eng. Amr Adel</div></div></div>
+ <div class="team" id="team"></div>
+ <div class="foot"><span>DEPI · Project 1</span><span>Hover a card</span></div>
+</section>
+
+<!-- 3 MISSION -->
+<section class="slide" data-title="The mission">
+ <div class="kicker">The question</div><h2>Can a SOC <em>see</em> a real attack – and prove it?</h2>
+ <div class="grid3" style="margin-top:20px">
+  <div class="card"><div class="big" style="color:var(--orange)">1</div><p style="margin-top:10px"><b>malware sample</b><br>WinRAR_Update_v7.01.exe<br>4,255,744 bytes</p></div>
+  <div class="card"><div class="big" style="color:var(--cyan)">5</div><p style="margin-top:10px"><b>tools to cross-check</b><br>Wireshark · Suricata · Splunk · Shuffle · Ollama</p></div>
+  <div class="card"><div class="big" style="color:var(--green)">3</div><p style="margin-top:10px"><b>verdicts only</b><br><span class="pill ok">Confirmed</span> <span class="pill inf">Inferred</span> <span class="pill np">Not proven</span></p></div>
+ </div>
+ <p style="margin-top:34px">Rules we kept: work only inside the isolated lab · sample stays defanged · victim inspected read-only · server changes only after approval · runs never merged · secrets never printed.</p>
+ <div class="foot"><span>Mission</span><span>W1 → W4 + cross-tool investigation</span></div>
+</section>
+
+<!-- 4 ARCHITECTURE -->
+<section class="slide" data-title="Lab architecture">
+ <div class="kicker">The lab</div><h2>Lab <em>architecture</em></h2>
+ <svg class="archsvg" viewBox="0 0 1420 600" width="1420" height="600">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#9fb0e8"/></marker></defs>
+  <g><rect x="20" y="70" width="330" height="170" rx="18" fill="#2a1630" stroke="#ff8a4c" stroke-width="3"/><text x="185" y="120" text-anchor="middle" font-size="30" font-weight="800" fill="#ff8a4c">Kali attacker</text><text x="185" y="158" text-anchor="middle" font-size="21">192.168.1.87</text><text x="185" y="192" text-anchor="middle" font-size="18" fill="#a9b4d8">MailHog :8025 · Meterpreter :4444</text><text x="185" y="218" text-anchor="middle" font-size="18" fill="#a9b4d8">listener :4445 (closed)</text></g>
+  <g><rect x="545" y="70" width="330" height="170" rx="18" fill="#101f4f" stroke="#3b8cf0" stroke-width="3"/><text x="710" y="120" text-anchor="middle" font-size="30" font-weight="800" fill="#3b8cf0">PC1_V victim</text><text x="710" y="158" text-anchor="middle" font-size="21">192.168.1.152</text><text x="710" y="192" text-anchor="middle" font-size="18" fill="#a9b4d8">Sysmon · Defender · Splunk UF</text><text x="710" y="218" text-anchor="middle" font-size="18" fill="#a9b4d8">dumpcap capture</text></g>
+  <g><rect x="1070" y="70" width="330" height="170" rx="18" fill="#0f2f24" stroke="#22c55e" stroke-width="3"/><text x="1235" y="120" text-anchor="middle" font-size="30" font-weight="800" fill="#22c55e">Server_SPL</text><text x="1235" y="158" text-anchor="middle" font-size="21">192.168.1.187</text><text x="1235" y="192" text-anchor="middle" font-size="18" fill="#a9b4d8">Splunk 10.2 · Suricata 8</text><text x="1235" y="218" text-anchor="middle" font-size="18" fill="#a9b4d8">18 nta_lab alerts</text></g>
+  <g><rect x="1070" y="380" width="330" height="150" rx="18" fill="#22184f" stroke="#8b6cf2" stroke-width="3"/><text x="1235" y="430" text-anchor="middle" font-size="30" font-weight="800" fill="#8b6cf2">Shuffle SOAR</text><text x="1235" y="468" text-anchor="middle" font-size="19" fill="#a9b4d8">cloud · incident record</text></g>
+  <g><rect x="545" y="380" width="330" height="150" rx="18" fill="#0c2a3a" stroke="#22c3d8" stroke-width="3"/><text x="710" y="430" text-anchor="middle" font-size="30" font-weight="800" fill="#22c3d8">Analyst host</text><text x="710" y="468" text-anchor="middle" font-size="19" fill="#a9b4d8">Wireshark · tshark · Python</text><text x="710" y="498" text-anchor="middle" font-size="19" fill="#a9b4d8">Ollama on 127.0.0.1</text></g>
+  <path class="flow" d="M350 125 H545" stroke="#ff8a4c" stroke-width="4" fill="none" marker-end="url(#ar)"/><text x="447" y="112" text-anchor="middle" font-size="17" fill="#ff8a4c">lure + EXE</text>
+  <path class="flow" d="M545 185 H350" stroke="#ef4444" stroke-width="4" fill="none" marker-end="url(#ar)"/><text x="447" y="210" text-anchor="middle" font-size="17" fill="#ef4444">C2 + 273.85 MB out</text>
+  <path class="flow" d="M875 155 H1070" stroke="#22c55e" stroke-width="4" fill="none" marker-end="url(#ar)"/><text x="972" y="142" text-anchor="middle" font-size="17" fill="#22c55e">logs :9997</text>
+  <path class="flow" d="M1235 240 V380" stroke="#8b6cf2" stroke-width="4" fill="none" marker-end="url(#ar)"/><text x="1250" y="318" font-size="17" fill="#8b6cf2">webhook</text>
+  <path class="flow" d="M710 240 V380" stroke="#22c3d8" stroke-width="4" fill="none" marker-end="url(#ar)"/><text x="725" y="318" font-size="17" fill="#22c3d8">PCAP</text>
+  <g><rect x="20" y="380" width="430" height="150" rx="18" fill="#2b1a10" stroke="#f5b014" stroke-width="2" stroke-dasharray="8 6"/><text x="235" y="425" text-anchor="middle" font-size="23" font-weight="800" fill="#f5b014">Blind spot</text><text x="235" y="462" text-anchor="middle" font-size="18" fill="#eef2ff">Live Suricata sniffs only .187's own traffic:</text><text x="235" y="490" text-anchor="middle" font-size="18" fill="#eef2ff">it never saw victim ↔ attacker</text></g>
+ </svg>
+ <div class="foot"><span>VirtualBox lab · isolated</span><span>Arrows are animated data flows</span></div>
+</section>
+
+<!-- 5 SEVEN STAGES -->
+<section class="slide" data-title="7 attack stages">
+ <div class="kicker">What the malware did</div><h2>Seven stages, each <em>proven</em></h2>
+ <div class="stagebtns" id="stageBtns"></div>
+ <div class="card" id="stageBox"></div>
+ <div class="foot"><span>Click a stage · sources: Sysmon, Security 4688/4698, Defender, PCAP</span><span>2 chains from 2 elevated runs – never merged</span></div>
+</section>
+
+<!-- 5b DEEP DIVE -->
+<section class="slide" data-title="Deep dive">
+ <div class="kicker">Deep investigation · Wireshark + Splunk</div><h2>What the <em>deep dive</em> added</h2>
+ <div class="grid2">
+  <div class="card"><h3 style="font-size:24px;color:var(--cyan);margin-bottom:8px">On the wire</h3><ul style="padding-left:22px">
+   <li>Mail sent by <b>gophish</b> (X-Mailer header); a second mailbox was also targeted <span class="pill ok">Confirmed</span></li>
+   <li>Meterpreter DLL stage <b>MZARUH</b> in clear at 10:43:11 <span class="pill ok">Confirmed</span></li>
+   <li>4445 loop: 30 attempts × 5 SYN, 15 bursts every 32.2 s <span class="pill ok">Confirmed</span></li></ul></div>
+  <div class="card"><h3 style="font-size:24px;color:var(--purple);margin-bottom:8px">On the host</h3><ul style="padding-left:22px">
+   <li>All 7 designed behaviours checked; Defender disable tried 4 times, blocked <span class="pill ok">Confirmed</span></li>
+   <li>Decoy = genuine signed WinRAR hidden in the dropper's .data <span class="pill ok">Confirmed</span></li>
+   <li>lsass opened like 117 other processes in 1 s (a process listing) – credential dump <span class="pill np">Not proven</span></li></ul></div></div>
+ <div class="grid3" style="margin-top:22px">
+  <div class="card kpi" style="--c:var(--cyan)"><div class="big">2</div><p>mailboxes targeted by the same gophish campaign</p></div>
+  <div class="card kpi" style="--c:var(--orange)"><div class="big">150</div><p>refused SYNs to :4445 – the backup shell never connected</p></div>
+  <div class="card kpi" style="--c:var(--purple)"><div class="big">118</div><p>processes opened by the payload in one second at 10:46:16</p></div></div>
+ <div class="foot"><span>Corrections are stated, not hidden</span><span>Deep reports · DELIVERABLES 02 and 03</span></div>
+</section>
+
+<!-- 6 TIMELINE -->
+<section class="slide" data-title="Live timeline">
+ <div class="kicker">Replay the attack</div><h2>Drag the <em>clock</em>: attack vs detection</h2>
+ <div style="display:flex;align-items:center;gap:30px"><div id="clock">10:41:46</div><div style="flex:1"><input type="range" id="tl" min="0" max="600" value="0"><div class="hint">Orange = attacker action · Blue = Splunk alert · Purple = Shuffle run · press P to play</div></div><button class="btn" id="play">▶ Play</button></div>
+ <div class="tlwrap" id="tlw"><div class="tlaxis"></div><div class="tlfill" id="tlf"></div></div>
+ <div class="foot"><span>PCAP times and Sysmon differ by ≈5 s – each tool keeps its own clock</span><span>58 s to first alert</span></div>
+</section>
+
+<!-- 7 BASELINE VS ATTACK -->
+<section class="slide" data-title="W1 baseline vs attack">
+ <div class="kicker">Week 1 · baseline</div><h2>Normal day vs <em>attack day</em></h2>
+ <div style="display:flex;gap:12px;margin-bottom:16px"><button class="btn on" data-ds="base">Baseline (28 Nov, clean)</button><button class="btn" data-ds="att">Attack (3 Dec)</button></div>
+ <div id="bars"></div>
+ <p class="hint">Frames counted by tshark. The original W1 file was not clean (old 4444/4445 traffic), so the attacker's IP was filtered out to make a true baseline.</p>
+ <div class="foot"><span>131,969 baseline packets · 369,333 attack packets</span><span>Source: W1_filter_cheatsheet_tested.csv</span></div>
+</section>
+
+<!-- 8 FILTER LAB -->
+<section class="slide" data-title="Filter cheat sheet">
+ <div class="kicker">Week 1 · tested filters</div><h2>Pick a <em>Wireshark filter</em></h2>
+ <select id="fsel"></select>
+ <div class="filterbox mono" id="ftext" style="margin:20px 0"></div>
+ <div class="grid2"><div class="card"><div class="kicker" style="font-size:14px">Baseline frames</div><div class="big" id="fb" style="color:var(--cyan)">0</div></div><div class="card"><div class="kicker" style="font-size:14px">Attack frames</div><div class="big" id="fa" style="color:var(--orange)">0</div></div></div>
+ <p id="fuse" style="margin-top:16px"></p>
+ <div class="foot"><span>28 filters tested on both captures</span><span>Annotated PCAP: filter frame.comment</span></div>
+</section>
+
+<!-- 9 DELIVERY -->
+<section class="slide" data-title="Delivery">
+ <div class="kicker">Week 2 · protocol analysis</div><h2>How the file <em>arrived</em></h2>
+ <div class="grid2">
+  <div class="card">
+   <p><b>10:41:48</b> MailHog API JSON already carries the attachment as base64 (frame 3949)</p>
+   <div class="b64" id="b64" style="color:var(--orange);margin:18px 0">TVqQAAMAAAAEAAAA</div>
+   <button class="btn" id="dec">Decode it</button>
+   <p id="decout" style="margin-top:14px"></p>
+  </div>
+  <div class="card">
+   <p><b>10:42:14</b> GET /api/v1/messages/…/mime/part/1/download (frame 50967)</p>
+   <pre class="code" style="height:auto;margin-top:12px;font-size:16px">HTTP/1.1 200 OK
+Content-Disposition: attachment;
+   filename="WinRAR_Update_v7.01.exe"
+Content-Type: application/x-msdos-program
+4,255,744 bytes · body starts "MZ"</pre>
+   <p style="margin-top:10px"><b>22 s later</b> the victim runs it. <span class="pill ok">Confirmed</span></p>
+  </div></div>
+ <div class="foot"><span>No GoPhish in this run (no rid=, no :8080)</span><span>Capture loss: only 1,992,345 of 4,255,744 B captured</span></div>
+</section>
+
+<!-- 10 BEACON -->
+<section class="slide" data-title="Beaconing">
+ <div class="kicker">Week 3 · C2</div><h2>A heartbeat every <em>32.2 s</em></h2>
+ <div class="grid2" style="align-items:center">
+  <div><div class="radar" id="radar"><div class="ring"></div><div class="core"><div class="big" id="bcount" style="font-size:72px">0</div><div style="color:var(--ink2)">bursts of 10 SYN → :4445</div></div></div><p class="hint" style="text-align:center">Real rhythm sped up 8×</p></div>
+  <div class="card">
+   <p>PowerShell loop: <span class="mono" style="color:#c9d6ff">TCPClient('192.168.1.87',4445) … iex … Start-Sleep 30</span></p>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+    <div><div class="kicker" style="font-size:13px">Bursts</div><div style="font-size:40px;font-weight:800">15 × 10</div></div>
+    <div><div class="kicker" style="font-size:13px">Mean interval</div><div style="font-size:40px;font-weight:800">32.23 s</div></div>
+    <div><div class="kicker" style="font-size:13px">Std deviation</div><div style="font-size:40px;font-weight:800">0.20 s</div></div>
+    <div><div class="kicker" style="font-size:13px">Jitter (cv)</div><div style="font-size:40px;font-weight:800;color:var(--green)">0.6 %</div></div></div>
+   <p style="margin-top:16px">Every SYN got RST: the shell <b>never connected</b>. Humans do not click every 32.2 s – this is a machine. <span class="pill ok">Confirmed</span></p></div></div>
+ <div class="foot"><span>150 SYN · 150 RST · 10:43:19 → 10:50:50</span><span>Detection: cv &lt; 0.1 over ≥ 6 gaps</span></div>
+</section>
+
+<!-- 11 EXFIL -->
+<section class="slide" data-title="Exfiltration">
+ <div class="kicker">Week 3 · exfiltration</div><h2>What left the victim</h2>
+ <div class="grid2" style="align-items:center">
+  <div class="card" style="text-align:center"><div class="kicker">victim → attacker on :4444</div><div class="big" id="exf" style="font-size:110px;color:var(--orange)">0.00</div><div style="font-size:30px;font-weight:700">MB</div>
+   <p style="margin-top:12px">vs <b>0.99 MB</b> received → <b>276×</b> more out than in</p></div>
+  <div>
+   <div class="barrow"><div class="lbl">:4444 victim → attacker</div><div class="track"><div class="fill" data-w="100" style="background:var(--orange)"></div></div><div class="val">273.85 MB</div></div>
+   <div class="barrow"><div class="lbl">Windows Update → victim</div><div class="track"><div class="fill" data-w="56.5" style="background:#6b7799"></div></div><div class="val">154.75 MB</div></div>
+   <div class="barrow"><div class="lbl">victim → Splunk :9997</div><div class="track"><div class="fill" data-w="36.9" style="background:#6b7799"></div></div><div class="val">100.93 MB</div></div>
+   <div class="barrow"><div class="lbl">MailHog → victim</div><div class="track"><div class="fill" data-w="21" style="background:var(--orange)"></div></div><div class="val">57.50 MB</div></div>
+   <div class="barrow"><div class="lbl">:4444 attacker → victim</div><div class="track"><div class="fill" data-w="0.6" style="background:var(--orange)"></div></div><div class="val">0.99 MB</div></div>
+   <p style="margin-top:12px">Volume <span class="pill ok">Confirmed</span> · content encrypted <span class="pill np">Not proven</span></p></div></div>
+ <div class="foot"><span>2 Meterpreter sessions, still open at 11:31</span><span>1 MB = 1,000,000 bytes</span></div>
+</section>
+
+<!-- 12 SURICATA -->
+<section class="slide" data-title="Why IDS missed delivery">
+ <div class="kicker">Week 2 · IDS review</div><h2>Why Suricata <em>missed</em> the delivery</h2>
+ <div class="grid2" style="grid-template-columns:repeat(4,1fr);gap:16px">
+  <div class="flip"><div class="in"><div class="f"><div class="q">1</div><div class="t">No SYN in the capture</div></div><div class="bk">Stream 6 opened before 10:41:46 and midstream was off → app-layer skipped. <b>Fix: midstream on.</b></div></div></div>
+  <div class="flip"><div class="in"><div class="f"><div class="q">2</div><div class="t">9.7 MB before the EXE</div></div><div class="bk">Keep-alive connection; reassembly depth was 1 MiB. <b>Fix: depth 16 MiB.</b></div></div></div>
+  <div class="flip"><div class="in"><div class="f"><div class="q">3</div><div class="t">URI rule wanted “.exe”</div></div><div class="bk">MailHog URI ends in /download – name only in a header. <b>Fix: SID 1000009 + 1000010.</b></div></div></div>
+  <div class="flip"><div class="in"><div class="f"><div class="q">4</div><div class="t">Capture gaps</div></div><div class="bk">Lost segments: response never parsed. <b>Fix: capture on a sensor, not on the busy victim.</b></div></div></div>
+ </div>
+ <div class="card" style="margin-top:24px">
+  <p><b>Bigger problem:</b> the live sensor is placed on the server and saw <b>0</b> victim ↔ attacker packets. Offline replay with the new rules: <b>delivery seen at 10:41:57</b> (SID 1000010), <b>exfil at 10:47:01</b> (SID 1000011), <b>0 alerts</b> on 2 clean captures.</p></div>
+ <div class="foot"><span>Click each card</span><span>Rules applied live 12:54:35 (user approved)</span></div>
+</section>
+
+<!-- 13 SPLUNK RACE -->
+<section class="slide" data-title="Splunk alert race">
+ <div class="kicker">SIEM</div><h2>The <em>race</em>: malware start → alert</h2>
+ <div id="race"></div>
+ <p class="hint">Seconds after the first malicious process (10:42:36). 5-minute cron schedules explain the steps.</p>
+ <div class="foot"><span>6 of 9 alerts fired · 3 missed → fixed or explained</span><span>Click “Run race” again to replay</span></div>
+</section>
+
+<!-- 14 SHUFFLE -->
+<section class="slide" data-title="SOAR pipeline">
+ <div class="kicker">SOAR</div><h2>Splunk → <em>Shuffle</em> pipeline</h2>
+ <div class="pipe">
+  <div class="pnode" style="--c:var(--green)"><b>Splunk alert</b>25 webhook POSTs</div>
+  <div class="plink"><div class="dot"></div><div class="dot" style="animation-delay:.7s"></div><div class="dot bad" style="animation-delay:1.4s"></div></div>
+  <div class="pnode" style="--c:var(--purple)"><b>Webhook</b>shuffler.io (cloud)</div>
+  <div class="plink"><div class="dot" style="animation-delay:.3s"></div><div class="dot" style="animation-delay:1.1s"></div></div>
+  <div class="pnode" style="--c:var(--cyan)"><b>Incident record</b>Shuffle Tools</div></div>
+ <div class="grid3">
+  <div class="card"><div class="big" style="color:var(--green)">18</div><p>runs FINISHED · 0 aborted · 17 match Splunk's HTTP 200 one-to-one</p></div>
+  <div class="card"><div class="big" style="color:var(--red)">6</div><p>POSTs lost to WinError 10060 timeouts – Splunk's webhook has <b>no retry</b></p></div>
+  <div class="card"><div class="big" style="color:var(--cyan)">3→0</div><p>field errors fixed: every alert now sends host, IPs, port, MITRE, severity (end-to-end test 13:17–13:29)</p></div></div>
+ <div class="foot"><span>Red dot = a dropped webhook</span><span>TheHive not deployed in this lab</span></div>
+</section>
+
+<!-- 15 MITRE -->
+<section class="slide" data-title="MITRE ATT&CK">
+ <div class="kicker">Week 3 · mapping</div><h2>MITRE ATT&amp;CK <em>coverage</em></h2>
+ <div class="mitre" id="mitre"></div>
+ <div id="mtip">Hover a technique to see the evidence.</div>
+ <div class="foot"><span><span class="pill ok">green = Confirmed</span> <span class="pill inf">yellow = Inferred</span> <span class="pill np">red = Not proven</span></span><span>22 techniques across 10 tactics</span></div>
+</section>
+
+<!-- 16 AI -->
+<section class="slide" data-title="AI triage">
+ <div class="kicker">Week 4 · Ollama llama3.2:3b on 127.0.0.1</div><h2>Would you <em>trust</em> the AI?</h2>
+ <p style="margin-bottom:14px">Click each claim the model made to see the analyst's verdict.</p>
+ <div id="claims"></div>
+ <div class="card" style="margin-top:10px;display:flex;gap:30px;align-items:center"><div><span class="big" style="font-size:54px;color:var(--green)">6</span> correct</div><div><span class="big" style="font-size:54px;color:var(--yellow)">5</span> partly</div><div><span class="big" style="font-size:54px;color:var(--red)">10</span> wrong</div><p style="flex:1">→ AI output is a <b>draft</b>. Every MITRE ID, time and number in our reports comes from evidence.</p></div>
+ <div class="foot"><span>7 prompts · temperature 0 · seed 42</span><span>21 claims checked by hand</span></div>
+</section>
+
+<!-- 17 DETECTION PACK -->
+<section class="slide" data-title="Detection pack">
+ <div class="kicker">Detection engineering</div><h2>New detections – <em>tested</em> on attack and clean data</h2>
+ <div class="tabs"><button class="btn on" data-tab="spl">Splunk SPL</button><button class="btn" data-tab="sur">Suricata</button><button class="btn" data-tab="sig">Sigma</button></div>
+ <pre class="code" id="code"></pre>
+ <div class="foot"><span>SPL: 38 + 4 alert rows in attack, 0 in 6.5 clean hours · Sigma: 33 hits, 0 pre-attack</span><span>Suricata: 7 rules, 0 on 2 clean PCAPs</span></div>
+</section>
+
+<!-- 17b PIPELINE -->
+<section class="slide" data-title="Detection pipeline">
+ <div class="kicker">Detection engineering · 4 Dec</div><h2>New detections <em>wired</em> to Shuffle</h2>
+ <div class="pipe">
+  <div class="pnode" style="--c:var(--orange)"><b>Suricata</b>+4 rules live</div>
+  <div class="plink"><div class="dot"></div><div class="dot" style="animation-delay:.7s"></div></div>
+  <div class="pnode" style="--c:var(--green)"><b>Splunk</b>+4 alerts</div>
+  <div class="plink"><div class="dot" style="animation-delay:.3s"></div><div class="dot" style="animation-delay:1.1s"></div></div>
+  <div class="pnode" style="--c:var(--cyan)"><b>Shuffle</b>incident record</div></div>
+ <div class="grid3">
+  <div class="card"><div class="big" style="color:var(--orange)">5,552→1</div><p>IDS rule 9100104 tuned before going live; all 4 rules: 0 alerts on 2 clean captures</p></div>
+  <div class="card"><div class="big" style="color:var(--green)">4 / 0</div><p>B2, B4, B7, B7b alerts: 1 row each on the attack, 0 on the clean window</p></div>
+  <div class="card"><div class="big" style="color:var(--cyan)">8 × 200</div><p>test alerts delivered, 8 Shuffle runs FINISHED with full fields</p></div></div>
+ <div class="foot"><span>Tested on recorded data – the malware was not run again</span><span>Pipeline report · DELIVERABLES 14 · P-01…P-19</span></div>
+</section>
+
+<!-- 18 GAPS -->
+<section class="slide" data-title="Gaps → fixes">
+ <div class="kicker">Lessons</div><h2>Gaps we found → what we <em>did</em></h2>
+ <div class="gap"><div class="a">Live IDS blind to workstation traffic</div><div class="arr">→</div><div class="b">Recommend SPAN / mirror port; rules tuned for midstream</div></div>
+ <div class="gap"><div class="a">Defender tamper events (5013) not alerted</div><div class="arr">→</div><div class="b">Added to alert, re-enable FP excluded – verified</div></div>
+ <div class="gap"><div class="a">Scan rule 1000008 fires on a retry storm</div><div class="arr">→</div><div class="b">Count distinct ports (dc(dest_port)) instead of SYNs</div></div>
+ <div class="gap"><div class="a">Sysmon log overwritten in ~20 min</div><div class="arr">→</div><div class="b">Splunk kept everything; Sysmon config tuning proposed</div></div>
+ <div class="gap"><div class="a">Webhook drops (no retry), clocks drift 2 m 48 s</div><div class="arr">→</div><div class="b">Retry / local SOAR, fix time sync</div></div>
+ <div class="gap"><div class="a">B2, B4, B7 had no alert</div><div class="arr">→</div><div class="b">4 alerts added 4 Dec: attack 1 row each, clean 0, sent to Shuffle</div></div>
+ <div class="gap"><div class="a">How Defender RTP ended up off</div><div class="arr">→</div><div class="b"><span class="pill np">Not proven</span> – stated, not guessed</div></div>
+ <div class="foot"><span>Every gap carries a verdict in the final report</span><span>Still open: 2 unexplained results=1 alerts</span></div>
+</section>
+
+<!-- 19 RESPONSE -->
+<section class="slide" data-title="Response plan">
+ <div class="kicker">Incident response</div><h2>The response <em>plan</em></h2>
+ <div class="grid2">
+  <div class="card"><h3 style="font-size:26px;color:var(--orange);margin-bottom:10px">Contain → Eradicate</h3>
+   <ul style="padding-left:24px"><li>Isolate PC1_V, block 192.168.1.87</li><li>Stop PIDs 9624, 4680 (payload) and 11272, 9860 (PowerShell)</li><li>Remove Run key + task WindowsRarUpdate, service rylubd, 3 firewall rule names</li></ul></div>
+  <div class="card"><h3 style="font-size:26px;color:var(--green);margin-bottom:10px">Recover → Improve</h3>
+   <ul style="padding-left:24px"><li>XOR 0x5A restores files (verified) – but re-image: SYSTEM was gained</li><li>Reset credentials: lsass was opened</li><li>Sensor placement, Sysmon tuning, webhook retry, time sync, TheHive</li></ul></div></div>
+ <p style="margin-top:22px">At 11:31 the attack was <b>still active</b>. With the team's approval this plan was carried out at <b>20:24–20:34</b> – next slide. Still open: re-image PC1_V and move it off the bridged Wi-Fi.</p>
+ <div class="foot"><span>Remediation</span><span>Detailed in the final report §10</span></div>
+</section>
+
+<!-- 19b CONTAINMENT -->
+<section class="slide" data-title="Containment done">
+ <div class="kicker">Incident response · 3 Dec 20:24–20:34 PST</div><h2>Contained in <em>10 minutes</em></h2>
+ <div class="grid3">
+  <div class="card"><h3 style="font-size:24px;color:var(--orange);margin-bottom:8px">1 Evidence · 2 Contain</h3><p>Connections, processes, persistence backed up first. Attacker blocked in/out, C2 ports 4444/4445 blocked, 4 malicious processes stopped.</p></div>
+  <div class="card"><h3 style="font-size:24px;color:var(--yellow);margin-bottom:8px">3 Eradicate</h3><p>Run key, task and <b>82</b> malicious firewall rules removed; decoy quarantined defanged. Defender quarantined the payload at 20:25.</p></div>
+  <div class="card"><h3 style="font-size:24px;color:var(--green);margin-bottom:8px">4 Recover · 5 Verify</h3><p>6 .locked files restored with XOR 0x5A – PDF hash equals the original. All checks clean; 4444 unreachable; Splunk forwarding kept.</p></div></div>
+ <div class="grid3" style="margin-top:22px">
+  <div class="card kpi" style="--c:var(--green)"><div class="big">0</div><p>malicious processes after phase 2</p></div>
+  <div class="card kpi" style="--c:var(--cyan)"><div class="big">6/6</div><p>encrypted files recovered</p></div>
+  <div class="card kpi" style="--c:var(--orange)"><div class="big">82</div><p>firewall rules from runs since 21 Nov removed</p></div></div>
+ <div class="foot"><span><span class="pill ok">Confirmed</span> screenshot at every phase (IR-01…IR-06)</span><span>Containment report · DELIVERABLES 04</span></div>
+</section>
+
+<!-- 20 OUTCOMES -->
+<section class="slide" data-title="Outcomes & thanks">
+ <div class="kicker">Outcomes</div><h2>What we <em>delivered</em></h2>
+ <div class="grid3">
+  <div class="card kpi" style="--c:var(--green)"><div class="big">7/7</div><p>attack stages proven</p></div>
+  <div class="card kpi" style="--c:var(--cyan)"><div class="big">58 s</div><p>to the first alert</p></div>
+  <div class="card kpi" style="--c:var(--orange)"><div class="big">24</div><p>new detections (7 Suricata · 9 Splunk · 8 Sigma), all wired to Shuffle</p></div>
+ </div>
+ <p style="margin-top:22px">Attack <b>contained</b> 3 Dec 20:34. Final report · deep Splunk and Wireshark reports · containment report · detection pipeline report · W1–W4 · evidence index · decision log · infographic · this deck.</p>
+ <div style="margin-top:40px;text-align:center"><div style="font-size:60px;font-weight:800">Thank you – questions?</div>
+  <p style="margin-top:10px">Supervisor: <b>Eng. Amr Adel</b> · DEPI · Cybersecurity – Incident Response</p></div>
+ <div class="foot"><span>Ibrahim · Mahmoud · Mohamed Gamal · Youssef · Mohamed Karem · Fayez</span><span>Project 1 · NTA &amp; C2/Exfiltration Detection for SOC</span></div>
+</section>
+
+</div>
+<div id="nav"><button id="pv" title="Previous">‹</button><span id="count"></span><button id="ov" title="Overview (O)">▦</button><button id="fs" title="Full screen (F)">⛶</button><button id="nx" title="Next">›</button></div>
+<div id="overview"><div class="grid" id="ovg"></div></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const slides=$$('.slide'); let cur=0;
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+const hooks={};
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('prev',k<i)});cur=i;
+ $('#bar').style.width=((i+1)/slides.length*100)+'%';$('#count').textContent=(i+1)+' / '+slides.length;location.hash=i+1;
+ const t=slides[i].dataset.title;if(hooks[t])hooks[t]();}
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)} else if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1);
+ else if(e.key==='Home')go(0); else if(e.key==='End')go(slides.length-1);
+ else if(e.key.toLowerCase()==='o')toggleOv(); else if(e.key.toLowerCase()==='f')fsT(); else if(e.key.toLowerCase()==='p'&&slides[cur].dataset.title==='Live timeline')$('#play').click();
+ else if(e.key==='Escape')$('#overview').style.display='none';});
+$('#nx').onclick=()=>go(cur+1);$('#pv').onclick=()=>go(cur-1);$('#ov').onclick=toggleOv;$('#fs').onclick=fsT;
+function fsT(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+function toggleOv(){const o=$('#overview');o.style.display=o.style.display==='block'?'none':'block'}
+$('#ovg').innerHTML=slides.map((s,i)=>`<div class="th" data-i="${i}"><small>${i+1}</small><div>${s.dataset.title}</div></div>`).join('');
+$$('#ovg .th').forEach(t=>t.onclick=()=>{go(+t.dataset.i);toggleOv()});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+
+// team
+const team=[["Ibrahim Ahmed Ibrahim Abd al qader","DEPI team member"],["Mahmoud Elkhateeb Gomaa Ismail","DEPI team member"],["Mohamed Gamal Ismail Abd Elfattah","DEPI team member"],["Youssef Ayed Youssef Ashyry","DEPI team member"],["Mohamed Karem Ali Salama","DEPI team member"],["Fayez Refaat Fayez Hamed","DEPI team member"]];
+const cols=['#3b8cf0','#8b6cf2','#22c3d8','#ff8a4c','#22c55e','#1e3a8a'];
+$('#team').innerHTML=team.map((m,i)=>{const ini=m[0].split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0].toUpperCase()).join('');return `<div class="member"><div class="avatar" style="background:${cols[i]}">${ini}</div><div><div class="n">${m[0]}</div><div class="e">${m[1]}</div></div></div>`}).join('');
+
+// stages
+const ST=[["Defender evasion","10:42:40","Hidden PowerShell <span class=mono>Set-MpPreference -DisableRealtimeMonitoring $true</span> (+ IOAV, script scanning).","Tamper Protection blocked all 12 changes (Defender 5013, 10:43:07–10:43:14).","ok","Sysmon 1 · 4688 · Defender 5013"],
+["Self-migration","10:42:41","Copies itself to <span class=mono>%APPDATA%\\Microsoft\\Windows\\WinRarUpdate.exe</span> (PID 9624).","Deletes the original: <span class=mono>cmd /c timeout /t 2 &amp; del …WinRAR_Update_v7.01.exe</span>.","ok","Sysmon 1 · 4688"],
+["XOR 0x5A encryption","10:42:41","6 files renamed <span class=mono>*.locked</span> + ransom note README_Black_Eagle.txt.","XOR 0x5A on a copy of the locked PDF gives the original hash – proven by test.","ok","Sysmon 11 · hash test"],
+["Decoy installer","10:42:52","Starts the real, signed <span class=mono>winrar-x64-701.exe</span> so the user sees a normal install.","Valid signature win.rar GmbH – the decoy itself is benign.","ok","Sysmon 1"],
+["Firewall rules","10:42:41","4 × <span class=mono>netsh advfirewall firewall add rule</span> per chain: 4444 in/out, 4445 out, program allow.","Names hide as “Windows Update Service”, “Windows Telemetry”, “WinRAR Application”.","ok","Sysmon 1 · Firewall 2097"],
+["Persistence","10:42:43","HKCU Run <span class=mono>WindowsRarUpdate</span> + task <span class=mono>\\WindowsRarUpdate /sc onlogon /rl HIGHEST</span>.","Security 4698 confirms task creation.","ok","Sysmon 13 · 4698"],
+["C2 + getsystem","10:43:04","2 Meterpreter sessions to 192.168.1.87:4444; PowerShell shell retries :4445 every 32.2 s.","10:44:29 service <span class=mono>rylubd</span> echoes into <span class=mono>\\\\.\\pipe\\rylubd</span> → SYSTEM (getsystem).","ok","PCAP · Sysmon 3 · 7045"]];
+$('#stageBtns').innerHTML=ST.map((s,i)=>`<button class="btn" data-s="${i}">${i+1}. ${s[0]}</button>`).join('');
+function showStage(i){$$('#stageBtns .btn').forEach((b,k)=>b.classList.toggle('on',k===i));const s=ST[i];
+ $('#stageBox').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h3>${i+1}. ${s[0]}</h3><span class="pill ok">Confirmed</span></div><div class="kicker" style="font-size:16px">${s[1]} PST · ${s[5]}</div><p class="ev">▸ ${s[2]}</p><p class="ev">▸ ${s[3]}</p>`}
+$$('#stageBtns .btn').forEach(b=>b.onclick=()=>showStage(+b.dataset.s));showStage(0);
+
+// timeline
+const T0=10*3600+41*60+46;const E=[["10:42:14","EXE downloaded","o"],["10:42:36","First run","o"],["10:42:41","Encrypt · netsh · task","o"],["10:42:52","Decoy installer","o"],["10:43:04","C2 :4444","o"],["10:43:19","4445 beacon","o"],["10:43:34","Threat intel alert","b"],["10:44:29","getsystem","o"],["10:44:30","Shuffle run #1","p"],["10:44:58","Persistence alert","b"],["10:45:08","C2 alert","b"],["10:46:16","lsass opened","o"],["10:47:18","Suspicious process","b"],["10:49:25","Hidden PowerShell","b"],["10:50:50","Last beacon","o"]];
+const sec=t=>{const[h,m,s]=t.split(':').map(Number);return h*3600+m*60+s-T0};
+const colr={o:'#ff8a4c',b:'#3b8cf0',p:'#8b6cf2'};
+let nu=0,nd=0;$('#tlw').insertAdjacentHTML('beforeend',E.map(e=>{const up=e[2]==='o';const r=up?(nu++%6):(nd++%4);const off=30+r*34;return `<div class="tick" data-s="${sec(e[0])}" style="left:${sec(e[0])/600*100}%;color:${colr[e[2]]}"><i style="background:${colr[e[2]]}"></i><span class="${up?'up':'dn'}" style="${up?'bottom:'+off+'px':'top:'+off+'px'};font-size:15px;line-height:1.1"><b style="color:${colr[e[2]]};display:inline;font-size:15px">${e[0].slice(3)}</b> ${e[1]}</span></div>`}).join(''));
+function setT(v){const t=T0+ +v;$('#clock').textContent=[Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(x=>String(x).padStart(2,'0')).join(':');$('#tlf').style.width=(v/600*100)+'%';$$('#tlw .tick').forEach(k=>k.classList.toggle('lit',+k.dataset.s<=v))}
+$('#tl').oninput=e=>setT(e.target.value);let pt=null;
+$('#play').onclick=()=>{if(pt){clearInterval(pt);pt=null;$('#play').textContent='▶ Play';return}let v=+$('#tl').value;if(v>=600)v=0;$('#play').textContent='❚❚ Pause';pt=setInterval(()=>{v+=4;$('#tl').value=v;setT(v);if(v>=600){clearInterval(pt);pt=null;$('#play').textContent='▶ Play'}},40)};setT(0);
+
+// baseline bars
+const BD=[["SYN (connection attempts)",641,219],["HTTP requests",1166,179],["DNS queries",222,18],["QUIC packets",1046,153],["TCP 4444 (Meterpreter)",0,12888],["TCP 4445 (beacon)",0,300],["MailHog :8025",0,41789],["Upload to attacker",0,6769]];
+function bars(k){const mx=Math.max(...BD.map(r=>Math.max(r[1],r[2])));$('#bars').innerHTML=BD.map(r=>{const v=k==='base'?r[1]:r[2];const bad=r[0].match(/4444|4445|8025|attacker/);return `<div class="barrow"><div class="lbl">${r[0]}</div><div class="track"><div class="fill" style="background:${bad&&k==='att'?'var(--orange)':'var(--cyan)'}"></div></div><div class="val">${v.toLocaleString()}</div></div>`}).join('');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#bars .fill').forEach((f,i)=>{const v=k==='base'?BD[i][1]:BD[i][2];f.style.width=Math.max(v?1.2:0,Math.sqrt(v/mx)*100)+'%'})))}
+$$('[data-ds]').forEach(b=>b.onclick=()=>{$$('[data-ds]').forEach(x=>x.classList.toggle('on',x===b));bars(b.dataset.ds)});hooks['W1 baseline vs attack']=()=>bars($('[data-ds].on').dataset.ds);
+// filters
+const F=[["Meterpreter port","tcp.port==4444",0,12888,"W3 C2"],["Beacon SYNs","tcp.flags.syn==1 && tcp.flags.ack==0 && tcp.dstport==4445",0,150,"W3 beaconing"],["Refused by attacker","tcp.srcport==4445 && tcp.flags.reset==1",0,150,"W3 beaconing"],["Upload to attacker","ip.src==192.168.1.152 && ip.dst==192.168.1.87 && tcp.len>0",0,6769,"W3 exfiltration"],["IOC pivot","ip.addr==192.168.1.87",0,54977,"W2 IOC pivot"],["Download request",'http.request.uri contains "/download"',0,1,"W2 delivery"],["Base64 PE header",'frame contains "TVqQAAMAAAAEAAAA"',0,11,"W2 delivery"],["Attachment header",'frame contains "Content-Disposition: attachment"',65,8,"W2 delivery"],["GoPhish rid=",'http.request.uri contains "rid="',0,0,"W2 phishing"],["Connection attempts","tcp.flags.syn==1 && tcp.flags.ack==0",641,219,"W1 baseline"],["DNS NXDOMAIN","dns.flags.rcode==3",31,6,"W1 anomalies"],["TLS ClientHello","tls.handshake.type==1",98,8,"W1 baseline"],["Splunk forwarding","tcp.port==9997",424,112117,"W1 expected traffic"],["Capture loss","tcp.analysis.lost_segment",6641,11312,"Evidence quality"],["Zero window","tcp.analysis.zero_window",0,118,"Evidence quality"]];
+$('#fsel').innerHTML=F.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join('');
+function cnt(el,to){const st=performance.now();(function f(t){const p=Math.min(1,(t-st)/700);el.textContent=Math.round(to*p).toLocaleString();if(p<1)requestAnimationFrame(f)})(st)}
+function showF(i){const f=F[i];$('#ftext').textContent=f[1];cnt($('#fb'),f[2]);cnt($('#fa'),f[3]);$('#fuse').innerHTML=`Used in: <b>${f[4]}</b>`}
+$('#fsel').onchange=e=>showF(e.target.value);showF(0);
+// decode
+$('#dec').onclick=()=>{const b=atob('TVqQAAMAAAAEAAAA');const hex=[...b].map(c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join(' ');$('#decout').innerHTML=`<span class="mono" style="font-size:24px;color:#8df0a8">${hex}</span><br>First bytes <b>4D 5A</b> = “<b>MZ</b>” → a Windows executable, visible 26 s before the download. New SID <b>1000010</b> looks for exactly this.`};
+// beacon radar
+let bt=null;hooks['Beaconing']=()=>{let n=0;$('#bcount').textContent=0;clearInterval(bt);const r=$('#radar');const tick=()=>{n++;$('#bcount').textContent=n;r.classList.remove('ping');void r.offsetWidth;r.classList.add('ping');if(n>=15)clearInterval(bt)};tick();bt=setInterval(tick,32230/8)};
+// exfil
+hooks['Exfiltration']=()=>{const el=$('#exf');const st=performance.now();(function f(t){const p=Math.min(1,(t-st)/1800);el.textContent=(273.85*(1-Math.pow(1-p,3))).toFixed(2);if(p<1)requestAnimationFrame(f)})(st);
+ $$('[data-title="Exfiltration"] .fill').forEach(x=>{x.style.width=0;setTimeout(()=>x.style.width=x.dataset.w+'%',50)})};
+// flips
+$$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+// race
+const R=[["Threat intel match",58,"var(--blue)"],["Shuffle run #1",114,"var(--purple)"],["Persistence",142,"var(--blue)"],["C2 4444-4445",152,"var(--blue)"],["Suspicious process",282,"var(--blue)"],["Hidden PowerShell",409,"var(--blue)"],["Defender tamper (missed → fixed)",null,"var(--red)"],["Suricata / Large outbound (sensor blind)",null,"var(--red)"]];
+function race(){$('#race').innerHTML=R.map(r=>`<div class="barrow"><div class="lbl">${r[0]}</div><div class="track"><div class="fill" style="background:${r[2]}"></div></div><div class="val">${r[1]==null?'missed':r[1]+' s'}</div></div>`).join('')+'<button class="btn" id="rr" style="margin-top:8px">↻ Run race</button>';
+ $('#rr').onclick=race;requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#race .fill').forEach((f,i)=>{f.style.transition=`width ${R[i][1]?R[i][1]/180:1}s linear`;f.style.width=R[i][1]==null?'100%':(R[i][1]/420*100)+'%';if(R[i][1]==null)f.style.opacity=.35})))}
+hooks['Splunk alert race']=race;
+// mitre
+const M={"Initial Access":[["T1566.001 Spearphishing Attachment","c","MailHog email attachment downloaded 10:42:14 (PCAP fr 50967)"]],"Execution":[["T1204.002 Malicious File","c","msedge launched WinRAR_Update_v7.01.exe 4 times"],["T1059.001 PowerShell","c","Defender disable + reverse-shell loop"],["T1059.003 cmd","c","timeout/del and echo-to-pipe"]],"Persistence":[["T1547.001 Run Key","c","HKCU Run WindowsRarUpdate"],["T1053.005 Scheduled Task","c","\\WindowsRarUpdate onlogon HIGHEST"]],"Privilege Escalation":[["T1134.001 Token Impersonation","c","getsystem named pipe \\\\.\\pipe\\rylubd"],["T1543.003 Windows Service","c","service rylubd (7045)"]],"Defense Evasion":[["T1562.001 Disable Tools","c","12 Set-MpPreference attempts blocked"],["T1562.004 Disable Firewall","c","8 netsh add rule"],["T1036.005 Masquerading","c","WinRAR / Windows Telemetry names"],["T1070.004 File Deletion","c","original download deleted"],["T1564.003 Hidden Window","c","-WindowStyle Hidden"],["T1620 Reflective Code Loading","c","MZARUH DLL stage in clear on :4444 at 10:43:11"],["T1055 Process Injection (self)","i","VirtualAlloc + CreateThread; 436 accesses from unbacked memory"]],"Discovery":[["T1057 Process Discovery","i","118 processes opened in 1 s at 10:46:16"]],"Credential Access":[["T1003.001 LSASS Memory","n","lsass opened ×4 with the same mask as 117 other processes – dump Not proven"]],"Command & Control":[["T1571 Non-Standard Port","c","4444 / 4445"],["T1573 Encrypted Channel","i","Meterpreter payload unreadable"],["T1105 Ingress Tool Transfer","i","0.99 MB stage attacker → victim"]],"Exfiltration":[["T1041 Over C2 Channel","i","273.85 MB out – content unknown"]],"Impact":[["T1486 Data Encrypted","c","6 × .locked, XOR 0x5A verified"]]};
+$('#mitre').innerHTML=Object.entries(M).map(([k,v])=>`<div class="col"><h4>${k}</h4>${v.map(t=>`<div class="tech ${t[1]}" data-e="${t[2].replace(/"/g,'&quot;')}">${t[0]}</div>`).join('')}</div>`).join('');
+$$('.tech').forEach(t=>t.onmouseenter=()=>$('#mtip').innerHTML=`<b>${t.textContent}</b> — ${t.dataset.e}`);
+// AI claims
+const C=[["P2 beacon: “Verdict: Not beaconing”","np","Wrong – cv 0.6 % over 15 bursts is a textbook beacon; the model even contradicts itself"],["P1 triage: “true positive”","ok","Correct – unsigned AppData binary talking to :4444"],["P1 triage: “MITRE T1003, T1210”","np","Wrong – correct is T1571 / T1573"],["P4 kill chain: “task created 10:43:43”","np","Wrong – evidence says 10:42:43 (the model changed a time)"],["P5 IOCs: IP, hash, Run key, task, URL","ok","Correct – all copied from the evidence"],["P7 summary: “sensitive data exfiltrated”","np","Overclaim – content of the 273.85 MB is Not proven"]];
+$('#claims').innerHTML=C.map(c=>`<div class="claim"><span>🤖 ${c[0]}</span><span class="v pill ${c[1]}">${c[2]}</span></div>`).join('');
+$$('.claim').forEach(c=>c.onclick=()=>c.classList.toggle('shown'));
+// code tabs
+const CODE={spl:`/* 5 new nta_lab detections – attack 10:30–11:00: 38 hits · clean 04:00–10:30: 0 */
+index=depi (EventCode IN (1,11) source="*Sysmon*") OR (EventCode=10 "lsass.exe")
+  OR (EventCode=5013 sourcetype="*Defender*" NOT "-> 0") OR EventCode=7045
+| eval r=lower(_raw)
+| eval det=case(
+   EventCode=11 AND match(r,"targetfilename: [^\\r\\n]*(readme|decrypt|restore)[^\\r\\n]*\\.txt"),"D1 ransom note",
+   EventCode=1  AND match(r,"advfirewall\\s+firewall\\s+add\\s+rule"),"D2 netsh rule",
+   EventCode=7045 AND like(r,"%echo%pipe%"),"D3 getsystem",
+   EventCode=5013,"D4 Defender tamper block",
+   EventCode=10 AND like(r,"%sourceimage: c:_users_%"),"D5 lsass from user path")
+| where isnotnull(det) | stats count min(_time) max(_time) by det
+
+/* beacon: regular gaps to one dest:port */
+... | streamstats current=f last(_time) as prev by src_ip dest_ip dest_port
+| eval gap=_time-prev | where gap>5
+| stats count avg(gap) as mean stdev(gap) as sd by src_ip dest_ip dest_port
+| where count>=6 AND sd/mean<0.1
+
+/* 4 Dec – 4 more alerts (webhook to Shuffle) – attack 1 row each · clean 0 */
+B2  Sysmon 1: CommandLine matches "timeout /t N ... & del"            -> T1070.004
+B4  Sysmon 1: .exe in AppData\\Local\\Temp, parent in AppData/Downloads -> T1204.002
+B7  Sysmon 1: "Net.Sockets.TCPClient" -> dest IP:port from the text   -> T1059.001
+B7b Sysmon 10: CallTrace UNKNOWN, one process opens >=20 processes    -> T1055, T1057`,
+sur:`# local.rules – live on Server_SPL since 12:54:35 (midstream on, depth 16 MiB)
+alert http $HOME_NET any -> $HOME_NET any (msg:"LOCAL Executable attachment served over HTTP";
+  flow:established,to_client; http.header; content:"attachment"; nocase;
+  pcre:"/filename=\\"?[^\\"\\r\\n\\x3b]+\\.(exe|scr|dll|msi)\\"?/Hi"; sid:1000009; rev:1;)   # Not proven (capture gap)
+
+alert http $HOME_NET any -> $HOME_NET any (msg:"LOCAL Base64 PE header in HTTP body";
+  flow:established,to_client; file.data; content:"TVqQAAMAAAAEAAAA"; sid:1000010; rev:1;)   # 10:41:57, 10:42:02
+
+alert tcp $HOME_NET any -> $HOME_NET 4444 (msg:"LOCAL Large upload on Metasploit port";
+  flow:established,to_server; stream_size:client,>,10000000; sid:1000011; rev:1;)            # 10:47:01
+
+# clean W1 + clean attack-day PCAPs: 0 alerts for all three
+
+# 4 Dec – deep-investigation rules (rev 2), live on the sensor; attack hits / clean 0
+alert tcp any any -> $HOME_NET any (msg:"NTA Meterpreter reflective DLL stage (MZARUH)";
+  flow:established,to_client; content:"MZARUH"; depth:12; sid:9100101; rev:1;)               # 4
+alert http any any -> $HOME_NET any (msg:"NTA gophish message viewed over HTTP";
+  flow:established,to_client; content:"X-Mailer"; content:"gophish"; distance:0; within:40; sid:9100102; rev:1;)  # 4
+alert tcp $HOME_NET any -> any 4445 (msg:"NTA repeated SYN to 4445"; flow:to_server; flags:S;
+  threshold:type both, track by_src, count 10, seconds 60; sid:9100103; rev:2;)              # 8
+alert tcp $HOME_NET any -> any ![80,443,8080] (msg:"NTA large upload on non-standard port";
+  flow:established,to_server; stream_size:client,>,50000000;
+  threshold:type limit, track by_src, count 1, seconds 600; sid:9100104; rev:2;)             # 5,552 -> 1`,
+sig:`title: PowerShell reverse shell loop (TCPClient + iex)
+status: experimental
+tags: [attack.execution, attack.t1059.001, attack.t1571]
+logsource: {product: windows, category: process_creation}
+detection:
+  selection:
+    Image|endswith: '\\powershell.exe'
+    CommandLine|contains|all: ['TCPClient', 'iex']
+  condition: selection
+level: critical
+# 8 Sigma rules tested on 61,270 events: 33 hits after 10:42, 0 before
+#  ransom note 2 · netsh 8 · getsystem 1 · Defender 5013 12 · lsass 4
+#  PowerShell shell 2 · schtasks 2 · port 4444/4445 2`};
+function tab(k){$$('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));$('#code').textContent=CODE[k]}
+$$('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));tab('spl');
+
+go(Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
+</script>
+</body></html>

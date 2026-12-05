@@ -1,0 +1,27 @@
+================================================================================
+IPv4 Conversations
+Filter:<No Filter>
+                                               |       <-      | |       ->      | |     Total     |    Relative    |   Duration   |
+                                               | Frames  Bytes | | Frames  Bytes | | Frames  Bytes |      Start     |              |
+192.168.1.152        <-> 192.168.1.187          46276 2779 kB     65841 104 MB     112117 107 MB        0.968627400       553.3684
+192.168.1.152        <-> 213.158.179.195        55696 83 MB       50011 3381 kB    105707 87 MB         0.007146600       555.0735
+192.168.1.152        <-> 213.158.179.232        51038 76 MB       44819 3005 kB     95857 79 MB         0.000000000       555.0869
+192.168.1.152        <-> 192.168.1.87           45846 61 MB        9131 274 MB      54977 335 MB        0.856214200       553.2719
+192.168.1.152        <-> prod-agic-bs-6.brazilsouth.cloudapp.azure.com      54 34 kB          59 15 kB         113 49 kB        29.736007300       208.3372
+192.168.1.152        <-> prod-agic-ne-1.northeurope.cloudapp.azure.com      53 29 kB          49 13 kB         102 42 kB        28.439942900       180.7327
+192.168.1.152        <-> a95-101-234-87.deploy.static.akamaitechnologies.com      50 12 kB          43 8291 bytes      93 20 kB        28.628841200        60.7888
+192.168.1.152        <-> a95-101-234-70.deploy.static.akamaitechnologies.com      32 10 kB          28 5974 bytes      60 16 kB         4.376694300        30.2143
+192.168.1.152        <-> onedscolprdeus73.eastus.cloudapp.azure.com      29 6681 bytes      20 39 kB          49 46 kB        22.819491800         2.7764
+192.168.1.152        <-> 192.168.56.101             0 0 bytes        40 2640 bytes      40 2640 bytes    35.309466100       486.1174
+192.168.1.152        <-> wns.notify.trafficmanager.net      18 7990 bytes      15 3860 bytes      33 11 kB       552.593895000         0.5583
+192.168.1.152        <-> dns-cache.tedata.net      16 3532 bytes      16 1347 bytes      32 4879 bytes    19.187931600       533.3759
+192.168.1.152        <-> www.tm.v4.a.prd.aadg.trafficmanager.net      14 12 kB          16 6295 bytes      30 18 kB        19.205803000       110.0004
+e86303.dscx.akamaiedge.net <-> 192.168.1.152              8 432 bytes       2 145 bytes      10 577 bytes    75.195238600       286.0392
+150.171.109.161      <-> 192.168.1.152              3 162 bytes       2 145 bytes       5 307 bytes    44.746230300       311.2507
+192.168.1.152        <-> dns-cache.tedata.net       2 344 bytes       2 172 bytes       4 516 bytes    23.468720000         6.4469
+192.168.1.152        <-> a23-11-40-157.deploy.static.akamaitechnologies.com       1 60 bytes        2 108 bytes       3 168 bytes    53.902164900         0.0499
+52.108.8.254         <-> 192.168.1.152              0 0 bytes         1 60 bytes        1 60 bytes     86.707858400         0.0000
+204.79.197.222       <-> 192.168.1.152              0 0 bytes         1 60 bytes        1 60 bytes     89.226057000         0.0000
+4.150.240.254        <-> 192.168.1.152              0 0 bytes         1 60 bytes        1 60 bytes     90.999099200         0.0000
+192.168.1.152        <-> 192.168.1.255              0 0 bytes         1 243 bytes       1 243 bytes   320.650087600         0.0000
+================================================================================

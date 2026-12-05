@@ -1,0 +1,149 @@
+{
+ "tlv_headers": 32,
+ "by_stream_flag": {
+  "24 attacker->victim none": 1,
+  "24 victim->attacker none": 1,
+  "24 attacker->victim AES-256": 12,
+  "25 attacker->victim none": 1,
+  "24 victim->attacker AES-256": 12,
+  "25 victim->attacker none": 1,
+  "25 attacker->victim AES-256": 2,
+  "25 victim->attacker AES-256": 2
+ },
+ "guids": [
+  [
+   24,
+   "9c0f300e7be54bf09ff0320418af0b64"
+  ],
+  [
+   25,
+   "61d706803018443a8d9bfd5a299a082b"
+  ]
+ ],
+ "first_headers": [
+  {
+   "frame": 71917,
+   "time_pst": "10:43:11.424",
+   "stream": 24,
+   "direction": "attacker->victim",
+   "tcp_seq": 255681,
+   "xor_key": "0f328ae7",
+   "session_guid": "00000000000000000000000000000000",
+   "encrypt_flag": "none",
+   "tlv_length": 363,
+   "packet_type": "request"
+  },
+  {
+   "frame": 71918,
+   "time_pst": "10:43:11.553",
+   "stream": 24,
+   "direction": "victim->attacker",
+   "tcp_seq": 1,
+   "xor_key": "be365e57",
+   "session_guid": "00000000000000000000000000000000",
+   "encrypt_flag": "none",
+   "tlv_length": 373,
+   "packet_type": "response"
+  },
+  {
+   "frame": 71931,
+   "time_pst": "10:43:11.633",
+   "stream": 24,
+   "direction": "attacker->victim",
+   "tcp_seq": 256068,
+   "xor_key": "02c2576c",
+   "session_guid": "00000000000000000000000000000000",
+   "encrypt_flag": "AES-256",
+   "tlv_length": 104,
+   "packet_type": "request"
+  },
+  {
+   "frame": 72107,
+   "time_pst": "10:43:11.703",
+   "stream": 25,
+   "direction": "attacker->victim",
+   "tcp_seq": 255681,
+   "xor_key": "d3e003ef",
+   "session_guid": "00000000000000000000000000000000",
+   "encrypt_flag": "none",
+   "tlv_length": 363,
+   "packet_type": "request"
+  },
+  {
+   "frame": 72109,
+   "time_pst": "10:43:11.758",
+   "stream": 24,
+   "direction": "victim->attacker",
+   "tcp_seq": 398,
+   "xor_key": "2ab4ef55",
+   "session_guid": "9c0f300e7be54bf09ff0320418af0b64",
+   "encrypt_flag": "AES-256",
+   "tlv_length": 120,
+   "packet_type": "response"
+  },
+  {
+   "frame": 72111,
+   "time_pst": "10:43:11.762",
+   "stream": 24,
+   "direction": "attacker->victim",
+   "tcp_seq": 256196,
+   "xor_key": "04a0ac63",
+   "session_guid": "9c0f300e7be54bf09ff0320418af0b64",
+   "encrypt_flag": "AES-256",
+   "tlv_length": 104,
+   "packet_type": "request"
+  }
+ ],
+ "stage": [
+  {
+   "stream": 24,
+   "frame": 71723,
+   "time_pst": "10:43:11.131",
+   "length_prefix_hex": "bce60300",
+   "stage_bytes": 255676
+  },
+  {
+   "stream": 25,
+   "frame": 71920,
+   "time_pst": "10:43:11.621",
+   "length_prefix_hex": "bce60300",
+   "stage_bytes": 255676
+  }
+ ],
+ "stage_start_bytes": {
+  "24": "4d5a4152554889e5",
+  "25": "4d5a4152554889e5"
+ },
+ "bytes": {
+  "24 in": {
+   "bytes": 734435,
+   "first": "10:43:11.131",
+   "last": "10:50:44.774"
+  },
+  "24 out": {
+   "bytes": 273849121,
+   "first": "10:43:11.553",
+   "last": "10:50:44.833"
+  },
+  "25 in": {
+   "bytes": 257091,
+   "first": "10:43:11.621",
+   "last": "10:50:02.264"
+  },
+  "25 out": {
+   "bytes": 2013,
+   "first": "10:43:11.820",
+   "last": "10:50:02.376"
+  }
+ },
+ "exfil_bins_over_1MB": 18,
+ "exfil_peak": [
+  "24",
+  "10:49:20",
+  20975040
+ ],
+ "exfil_active_window": [
+  "10:46:50",
+  "10:49:40"
+ ]
+}

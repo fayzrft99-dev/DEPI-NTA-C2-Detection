@@ -1,0 +1,78 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>W4 Deliverable</title><style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 10.5pt; color: #191919; line-height: 1.38; }
+h1 { font-size: 20pt; color: #1e3a8a; margin: 0 0 6pt 0; }
+h2 { font-size: 15pt; color: #1e3a8a; border-bottom: 2px solid #257de0; padding-bottom: 3pt; margin-top: 18pt; page-break-after: avoid; }
+h3 { font-size: 12pt; color: #6a4ce2; margin-top: 12pt; page-break-after: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt 0; font-size: 9pt; }
+th { background: #1e3a8a; color: #ffffff; text-align: left; padding: 4pt 5pt; border: 1px solid #1e3a8a; }
+td { border: 1px solid #c9d1dc; padding: 3pt 5pt; vertical-align: top; }
+tr:nth-child(even) td { background: #f4f7fb; }
+code, .mono { font-family: Consolas, 'Courier New', monospace; font-size: 8.5pt; }
+pre { font-family: Consolas, 'Courier New', monospace; font-size: 8pt; background: #f4f7fb; border: 1px solid #c9d1dc; padding: 6pt; white-space: pre-wrap; word-wrap: break-word; }
+.v-c { color: #ffffff; background: #008a17; padding: 0 4pt; font-weight: bold; }
+.v-i { color: #191919; background: #f2a600; padding: 0 4pt; font-weight: bold; }
+.v-n { color: #ffffff; background: #ec4647; padding: 0 4pt; font-weight: bold; }
+.note { border-left: 4px solid #00b894; background: #effaf7; padding: 5pt 8pt; margin: 6pt 0; }
+.warn { border-left: 4px solid #f47230; background: #fff4ee; padding: 5pt 8pt; margin: 6pt 0; }
+.fig { text-align: center; margin: 8pt 0; page-break-inside: avoid; }
+.fig img { max-width: 100%; border: 1px solid #c9d1dc; }
+.cap { font-size: 8.5pt; color: #666666; text-align: center; margin-top: 2pt; }
+.cover { text-align: center; page-break-after: always; }
+.cover .prog { font-size: 12pt; color: #6a4ce2; letter-spacing: 2pt; margin-top: 30pt; }
+.cover .title { font-size: 24pt; font-weight: bold; color: #1e3a8a; margin: 18pt 0 6pt 0; }
+.cover .sub { font-size: 14pt; color: #257de0; margin-bottom: 20pt; }
+.cover table { width: 80%; margin: 10pt auto; font-size: 10pt; }
+.pb { page-break-before: always; }
+.small { font-size: 8.5pt; color: #666666; }
+</style></head><body><div class='cover'>
+<div class='prog'>DEPI &nbsp;|&nbsp; DIGITAL EGYPT PIONEERS INITIATIVE</div>
+<div class='small'>Track: Cybersecurity – Incident Response</div>
+<div class='title'>Project 1: &quot;Network Traffic Analysis &amp; C2/Exfiltration Detection for SOC&quot;</div>
+<div class='sub'>Week 4 Deliverable – AI-Assisted Triage, Findings &amp; Recommendations</div>
+<p>Ollama triage · prompt library · human-validated findings · executive summary · recommendations</p>
+<p><b>Supervisor / Instructor:</b> Eng. Amr Adel</p>
+<table><tr><th>#</th><th>Team member</th></tr><tr><td>1</td><td>Ibrahim Ahmed Ibrahim Abd al qader</td></tr><tr><td>2</td><td>Mahmoud Elkhateeb Gomaa Ismail</td></tr><tr><td>3</td><td>Mohamed Gamal Ismail Abd Elfattah</td></tr><tr><td>4</td><td>Youssef Ayed Youssef Ashyry</td></tr><tr><td>5</td><td>Mohamed Karem Ali Salama</td></tr><tr><td>6</td><td>Fayez Refaat Fayez Hamed</td></tr></table>
+<p class='small'>Lab investigation of 3 December 2026 &middot; DEPI &middot; Cybersecurity – Incident Response</p>
+</div>
+<div class='note'><b>How to read this document.</b> All times are PST (UTC-8); 1 KB = 1,000 bytes. Every finding carries a verdict:
+<span class='v-c'>Confirmed</span> seen directly in evidence &nbsp; <span class='v-i'>Inferred</span> follows from evidence, not seen directly &nbsp; <span class='v-n'>Not&nbsp;proven</span> not shown by evidence.
+Lab training material: the malware sample is kept defanged (<code>.MALWARE-EVIDENCE-DO-NOT-RUN</code>); webhook URLs and passwords are not printed.</div>
+<h2>1. AI triage with Ollama (local)</h2>
+<p>Ollama runs on the host, bound to <b>127.0.0.1:11434</b> only (netstat LISTENING 127.0.0.1), model llama3.2:3b Q4_K_M, temperature 0, seed 42. Seven prompts (prompt library W4/prompt_library.json): alert triage, beacon analysis, command explanation, kill-chain summary, IOC extraction, IDS false-positive review, executive summary. Every answer was checked by an analyst (W4/human_validation.md).</p>
+<div class='fig'><img src='../../screenshots/weeks/W4-02_console_prompt_library.png' width='600' height='185'><div class='cap'>W4-02 – W4/prompt_library.json: model, local endpoint 127.0.0.1:11434, temperature 0, seed 42, 7 prompts. The netstat check (127.0.0.1:11434 LISTENING) was recorded in W4/human_validation.md; Ollama is no longer installed on the host, so no new screenshot of it could be taken</div></div>
+<div class='fig'><img src='../assets/chart_ollama_validation.png' width='640' height='121'><div class='cap'>Figure – 21 claims checked: 6 correct, 5 partly correct, 10 wrong</div></div>
+<table><tr><th>Prompt</th><th>Useful part</th><th>Main error found by the analyst</th></tr><tr><td>P1 alert triage</td><td>true positive</td><td>MITRE T1003/T1210 wrong; correct T1571 / T1573</td></tr><tr><td>P2 beacon</td><td>copied interval/jitter</td><td>verdict &#x27;Not beaconing&#x27; contradicts its own text</td></tr><tr><td>P3 command</td><td>step-by-step explanation</td><td>invented MITRE T1210–T1212; correct T1059.001, T1571, T1564.003</td></tr><tr><td>P4 kill chain</td><td>stage list</td><td>5 events in wrong stage; task time changed 10:42:43 → 10:43:43</td></tr><tr><td>P5 IOC extraction</td><td>IPs, hash, key, task, URL</td><td>invented a path; &#x27;getsystem&#x27; listed as a service</td></tr><tr><td>P6 FP review</td><td>&#x27;not a scan&#x27; correct</td><td>wrong reasoning about RST; &#x27;65,535 ports&#x27; threshold</td></tr><tr><td>P7 exec summary</td><td>structure, not contained</td><td>&#x27;sensitive data&#x27; exfiltrated – not proven</td></tr></table>
+<p><b>Rule adopted:</b> LLM output is a draft. MITRE IDs, times, numbers and verdicts in this report come only from evidence, never from the model.</p>
+
+<h2>2. Prompt library</h2>
+<table><tr><th>ID</th><th>Purpose</th><th>Output</th></tr><tr><td>P1_alert_triage</td><td>Triage one Splunk/nta_lab alert: true/false positive, severity, MITRE technique, next 3 actions</td><td>json</td></tr><tr><td>P2_beacon_analysis</td><td>Decide whether a periodic connection pattern is beaconing</td><td>text</td></tr><tr><td>P3_command_explain</td><td>Explain a command line found in Security 4688 / Sysmon 1</td><td>text</td></tr><tr><td>P4_killchain_summary</td><td>Turn a process tree / event timeline into kill-chain stages</td><td>text</td></tr><tr><td>P5_ioc_extract</td><td>Extract IOCs from free text into structured JSON</td><td>json</td></tr><tr><td>P6_fp_review</td><td>Check whether an IDS alert is a false positive</td><td>text</td></tr><tr><td>P7_exec_summary</td><td>Draft an executive summary for managers (validated by a human before use)</td><td>text</td></tr></table>
+<p>System prompt: <i>"You are a SOC Tier-1 analyst assistant. Use ONLY the evidence given. If something is not in the evidence, say 'not in evidence'. Times are PST. Be concise."</i> Full prompts and raw answers: W4/prompt_library.json, W4/ollama_outputs/.</p>
+<h2>3. Human-validated findings</h2>
+<div class='fig'><img src='../../screenshots/weeks/W4-03_console_ollama_P1_output.png' width='560' height='198'><div class='cap'>W4-03 – raw Ollama answer to P1 as saved by scripts/ollama_triage.py: MITRE T1003/T1210 is wrong (correct T1571/T1573)</div></div>
+<div class='fig'><img src='../../screenshots/weeks/W4-04_console_human_validation.png' width='640' height='280'><div class='cap'>W4-04 – W4/human_validation.md: every model claim graded against the evidence</div></div>
+<table><tr><th>Stage</th><th>Evidence</th><th>Source</th><th>Verdict</th></tr><tr><td>1 Defender evasion</td><td>Hidden PowerShell Set-MpPreference -DisableRealtimeMonitoring/IOAV/ScriptScanning $true (10:42:40, 10:42:41); 12 × Defender 5013 &#x27;Tamper Protection blocked a change&#x27; 10:43:07–10:43:14</td><td>Sysmon 1, 4688, Defender 5013 (Splunk + EVTX)</td><td><span class='v-c'>Confirmed</span></td></tr><tr><td>1b RTP actually off</td><td>Get-MpComputerStatus at 11:31: RealTimeProtectionEnabled=False although all 12 writes were blocked; how it went off is not shown in any log</td><td>Victim state</td><td><span class='v-n'>Not&nbsp;proven</span></td></tr><tr><td>2 Self-migration</td><td>Copy to C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe (PID 9624, 10:42:41), original deleted by cmd &#x27;timeout /t 2 &amp; del&#x27;</td><td>Sysmon 1, 4688</td><td><span class='v-c'>Confirmed</span></td></tr><tr><td>2b Meterpreter process migrate</td><td>No CreateRemoteThread into another process by the payload; lsass opened (Sysmon 10) only</td><td>Sysmon 8/10</td><td><span class='v-n'>Not&nbsp;proven</span></td></tr><tr><td>3 XOR 0x5A encryption + note</td><td>6 files *.locked at 10:42:41 (Downloads PDF, desktop.ini, 4 Sysmon files); README_Black_Eagle.txt 10:42:41/10:42:53; XOR 0x5A of the .locked PDF copy = original hash</td><td>Sysmon 11, file system, hash test</td><td><span class='v-c'>Confirmed</span></td></tr><tr><td>4 Decoy installer</td><td>winrar-x64-701.exe (Temp, signed win.rar GmbH) started 10:42:52 / 10:42:56 by each WinRarUpdate.exe</td><td>Sysmon 1</td><td><span class='v-c'>Confirmed</span></td></tr><tr><td>5 netsh firewall rules</td><td>4 rules per chain × 2 chains = 8 netsh: &#x27;Windows Update Service&#x27; in/out 4444, &#x27;Windows Telemetry&#x27; out 4445, &#x27;WinRAR Application&#x27; program allow; Firewall 2097</td><td>Sysmon 1, Firewall log</td><td><span class='v-c'>Confirmed</span></td></tr><tr><td>6 Persistence</td><td>HKCU Run &#x27;WindowsRarUpdate&#x27; + task \WindowsRarUpdate /sc onlogon /rl HIGHEST (4698 at 10:42:43)</td><td>Sysmon 13, 4698, schtasks cmd</td><td><span class='v-c'>Confirmed</span></td></tr><tr><td>7a C2 Meterpreter :4444</td><td>2 sessions (51158, 51159) from 10:43:04 (PCAP); 273,851,134 B victim → attacker, 991,526 B attacker → victim; still ESTABLISHED 11:31</td><td>PCAP, Sysmon 3, Get-NetTCPConnection</td><td><span class='v-c'>Confirmed</span></td></tr><tr><td>7b PowerShell reverse shell :4445</td><td>Loop TCPClient(&#x27;192.168.1.87&#x27;,4445) + iex, Start-Sleep 30: 150 SYN, 150 RST (port closed) – never connected</td><td>Sysmon 1, PCAP</td><td><span class='v-c'>Confirmed</span></td></tr><tr><td>7c getsystem</td><td>Service &#x27;rylubd&#x27; → cmd.exe /c echo rylubd &gt; \\.\pipe\rylubd as SYSTEM (10:44:29; 7045/4697)</td><td>System 7045, Security 4697, Sysmon 1</td><td><span class='v-c'>Confirmed</span></td></tr><tr><td>7d Content of 273.85 MB upload</td><td>Meterpreter traffic is encrypted; what was sent cannot be read</td><td>PCAP</td><td><span class='v-n'>Not&nbsp;proven</span></td></tr></table>
+<div class='fig'><img src='../../screenshots/S-03_splunk_sysmon1_process_tree.png' width='560' height='315'><div class='cap'>S-03 – the stages above as seen in Splunk (Sysmon EID 1 process tree)</div></div>
+
+<h2>4. Executive summary</h2>
+<p>On 3 December 2026 at 10:42 PST the lab workstation PC1_V ran a fake "WinRAR update" delivered as an email attachment from the lab mail server on the attacker host. Within five seconds it tried to switch off Microsoft Defender, opened the firewall, made itself start at every logon, encrypted 6 files and left a ransom note. It then opened two remote-control (Meterpreter) sessions to the attacker, gained SYSTEM rights, opened the credential store process (lsass) and sent <b>273.85 MB</b> to the attacker. A second backdoor (PowerShell) kept trying another port every 32 seconds.</p>
+<table><tr><th>Result</th><th>Detail</th></tr>
+<tr><td>Attack stages proven</td><td>7 of 7 lab stages <span class='v-c'>Confirmed</span> (content of the upload <span class='v-n'>Not&nbsp;proven</span>)</td></tr>
+<tr><td>Time to first alert</td><td>58 s (threat-intel alert 10:43:34); 6 of 9 alerts fired, 3 missed (now fixed or explained)</td></tr>
+<tr><td>Defender</td><td>Tamper Protection blocked 12 disable attempts; no malware detection</td></tr>
+<tr><td>Network IDS</td><td>Live sensor blind (placement); offline replay with 3 new rules detects delivery, C2 and exfiltration, 0 false positives on 2 clean sets</td></tr>
+<tr><td>SOAR</td><td>18 Shuffle runs FINISHED; 6 alerts lost to webhook timeouts (no retry)</td></tr>
+<tr><td>Status</td><td><b>Not contained</b> at 11:31 – containment is the owner's decision</td></tr></table>
+<p><b>Top actions:</b> (1) isolate PC1_V and remove the persistence; (2) give Suricata a mirror port so it sees workstation traffic; (3) add retry to the Splunk → Shuffle webhook and fix clocks.</p>
+<div class='fig'><img src='../assets/chart_attack_vs_alerts.png' width='640' height='397'><div class='cap'>Figure – attack actions vs Splunk alerts (PST)</div></div>
+
+<h2>5. Recommendations</h2><ol>
+<li><b>Contain (owner's decision):</b> isolate PC1_V from the network; stop PIDs 9624, 4680 (WinRarUpdate.exe) and 11272, 9860 (PowerShell loops); block 192.168.1.87 at the host firewall.</li>
+<li><b>Eradicate:</b> delete Run value and task <code>WindowsRarUpdate</code>, service <code>rylubd</code>, the 3 malicious firewall rule names (all copies from earlier runs too), and <code>WinRarUpdate.exe</code> (keep the defanged evidence copy).</li>
+<li><b>Recover:</b> XOR 0x5A restores the .locked files (verified on the PDF); prefer restore from clean copy or re-image, because SYSTEM was obtained.</li>
+<li><b>Credentials:</b> lsass was opened by the payload → reset the Soso password and any cached credentials (Inferred risk).</li>
+<li><b>Defender:</b> keep Tamper Protection on (it blocked 12 changes); find why RTP was off at 11:31 before trusting the host.</li>
+<li><b>Visibility:</b> SPAN/mirror for Suricata; Sysmon config with include rules; SACL on user folders; fix time sync; local SOAR or webhook retry; deploy TheHive.</li>
+</ol>
+<p>The full investigation is in the Final Cross-Tool Report.</p>
+</body></html>

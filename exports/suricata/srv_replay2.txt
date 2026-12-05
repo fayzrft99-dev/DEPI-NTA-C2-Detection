@@ -1,0 +1,38 @@
+﻿== 2026-12-03 12:03:33
+-- yaml stream/http limits
+179:       types:
+246:             types:
+1142:            request-body-limit: 100 KiB
+1143:            response-body-limit: 100 KiB
+1526:   memcap: 32 MiB
+1571:   memcap: 128 MiB
+1684: #   reassembly:
+1725: stream:
+1726:   memcap: 64 MiB
+1732:   reassembly:
+1736:     memcap: 256 MiB
+1738:     depth: 1 MiB                # reassemble 1 MiB into a stream
+1754:   memcap: 32 MiB
+1864:     memcap: 16 MiB
+-- tz: Pacific Standard Time -08:00:00
+Info: win32-service: Running as service: no
+i: suricata: This is Suricata version 8.0.8 RELEASE running in USER mode
+i: runmodes: thread stack size of 0 too small: setting to 512k
+W: threshold-config: Error opening file: "C:\Program Files\Suricata\\\threshold.config": No such file or directory
+W: detect: rule 1000006: SYN-only to port(s) 0:52 w/o direction specified, disabling for toclient direction
+W: suricata: setrlimit unavailable.
+i: threads: Threads created -> RX: 1 W: 2 FM: 1 FR: 1   Engine started.
+i: suricata: Signal Received.  Stopping engine.
+i: pcap: read 1 file, 314356 packets, 274387147 bytes
+-- clean_attackday_no_attacker fast.log:
+Info: win32-service: Running as service: no
+i: suricata: This is Suricata version 8.0.8 RELEASE running in USER mode
+i: runmodes: thread stack size of 0 too small: setting to 512k
+W: threshold-config: Error opening file: "C:\Program Files\Suricata\\\threshold.config": No such file or directory
+W: detect: rule 1000006: SYN-only to port(s) 0:52 w/o direction specified, disabling for toclient direction
+W: suricata: setrlimit unavailable.
+i: threads: Threads created -> RX: 1 W: 2 FM: 1 FR: 1   Engine started.
+i: suricata: Signal Received.  Stopping engine.
+i: pcap: read 1 file, 131969 packets, 104990120 bytes
+-- clean_W1_no_attacker fast.log:
+DONE

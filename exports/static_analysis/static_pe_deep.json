@@ -1,0 +1,64 @@
+{
+ "kernel32_imports": [
+  "CloseHandle",
+  "CopyFileA",
+  "CreateFileA",
+  "CreateThread",
+  "DeleteCriticalSection",
+  "EnterCriticalSection",
+  "FindClose",
+  "FindFirstFileA",
+  "FindNextFileA",
+  "GetCPInfo",
+  "GetEnvironmentVariableA",
+  "GetFileSize",
+  "GetLastError",
+  "GetModuleFileNameA",
+  "GetModuleHandleA",
+  "GetProcAddress",
+  "GetStartupInfoA",
+  "GetTempPathA",
+  "InitializeCriticalSection",
+  "IsDBCSLeadByte",
+  "LeaveCriticalSection",
+  "MoveFileA",
+  "MultiByteToWideChar",
+  "ReadFile",
+  "SetFilePointer",
+  "SetUnhandledExceptionFilter",
+  "Sleep",
+  "TlsGetValue",
+  "VirtualAlloc",
+  "VirtualProtect",
+  "VirtualQuery",
+  "WaitForSingleObject",
+  "WideCharToMultiByte",
+  "WinExec",
+  "WriteFile"
+ ],
+ "memory_api_imported": {
+  "VirtualAlloc": true,
+  "VirtualProtect": true,
+  "CreateThread": true,
+  "CreateFileA": true,
+  "GetProcAddress": true
+ },
+ "keyblobs": [],
+ "embedded_pe": [
+  {
+   "offset": 292096,
+   "pe32plus": true,
+   "length": 3948120,
+   "signed": true,
+   "sha256": "c5b5def1c8882b702b6b25cbd94461c737bc151366d2d9eba5006c04886bfc9a",
+   "equals_decoy": true
+  }
+ ],
+ "high_entropy_outside_embedded_pe": [
+  {
+   "start": 65536,
+   "end": 262144,
+   "bytes": 196608
+  }
+ ]
+}

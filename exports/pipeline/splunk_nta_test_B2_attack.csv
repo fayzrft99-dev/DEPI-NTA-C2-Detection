@@ -1,0 +1,2 @@
+host,cmd,count,"first_seen","last_seen","dest_ip","dest_port",mitre,severity,signature,"src_ip"
+"DESKTOP-S2FPJLL","cmd.exe /c timeout /t 2 /nobreak >nul & del ""C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe""",2,"12/03/2026 10:42:41.142","12/03/2026 10:42:53.186","C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe","n/a","T1070.004;T1036.005",high,"Delayed self-delete: cmd.exe /c timeout /t 2 /nobreak >nul & del ""C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe""","DESKTOP-S2FPJLL"

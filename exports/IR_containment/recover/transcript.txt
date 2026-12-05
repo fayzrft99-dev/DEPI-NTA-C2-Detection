@@ -1,0 +1,34 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261203203106
+Username: DESKTOP-S2FPJLL\Soso
+RunAs User: DESKTOP-S2FPJLL\Soso
+Configuration Name: 
+Machine: DESKTOP-S2FPJLL (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ep bypass -f Z:\ir_contain.ps1 -Phase recover
+Process ID: 7636
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+==============================================================================
+ IR PC1_V  |  PHASE 4 - RECOVERY (decrypt .locked files, XOR 0x5A)  |  2026-12-03 20:31:06 (victim clock)
+==============================================================================
+20:31:08  Restored ~\Downloads\desktop.ini (282 B, SHA256 B029393EA7B7...)
+20:31:09  Restored ~\Downloads\Nexora_Capstone_Form_Filled.pdf (161,046 B, SHA256 6C715A3EB764...)
+20:31:09  Restored ~\Downloads\Sysmon\Eula.txt (7,490 B, SHA256 8329BCBADC7F...)
+20:31:24  Restored ~\Downloads\Sysmon\Sysmon.exe (6,162,240 B, SHA256 2AFACAC21966...)
+20:31:32  Restored ~\Downloads\Sysmon\Sysmon64.exe (3,203,368 B, SHA256 83D31F2478DC...)
+20:31:40  Restored ~\Downloads\Sysmon\Sysmon64a.exe (3,138,824 B, SHA256 11CA52749F91...)
+20:31:40  The .locked copies and README_Black_Eagle.txt are kept as evidence.
+
+20:31:40  PHASE recover DONE - evidence in Z:\results\IR_containment\recover
+**********************
+Windows PowerShell transcript end
+End time: 20261203203140
+**********************

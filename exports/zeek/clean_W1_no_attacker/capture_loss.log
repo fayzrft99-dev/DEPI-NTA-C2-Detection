@@ -1,0 +1,12 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	capture_loss
+#open	2026-12-04-14-13-42
+#fields	ts	ts_delta	peer	gaps	acks	percent_lost
+#types	time	interval	string	count	count	double
+1795866574.425999	60.374238	zeek	0	488	0.0
+1795867474.879062	900.453063	zeek	0	23882	0.0
+1795868263.792257	788.913195	zeek	0	86	0.0
+#close	2026-12-04-14-13-52

@@ -1,0 +1,33 @@
+File name:           C:/Users/Fayez/Desktop/prg DEPI/Project/pcap/PC1_V_attack_2026-12-03.pcapng
+File type:           Wireshark/... - pcapng
+File encapsulation:  Ethernet
+File timestamp precision:  nanoseconds (9)
+Packet size limit:   file hdr: (not set)
+Number of packets:   369 k
+File size:           622 MB
+Data size:           609 MB
+Capture duration:    555.086917300 seconds
+Earliest packet time: 2026-12-03 20:41:46.700020300
+Latest packet time:   2026-12-03 20:51:01.786937600
+Data byte rate:      1098 kBps
+Data bit rate:       8787 kbps
+Average packet size: 1650.95 bytes
+Average packet rate: 665 packets/s
+SHA256:              bf3620e93527fb74dfebb13192c34e0d553837de81df8d04f4ce86dbfbf3a954
+SHA1:                083af8ddecf8e8746d40de03158187472db3fd43
+Strict time order:   False
+Capture hardware:    Intel(R) Core(TM) i7-9850H CPU @ 2.60GHz (with SSE4.2)
+Capture oper-sys:    64-bit Windows 10 (22H2), build 19045
+Capture application: Dumpcap (Wireshark) 4.6.7 (v4.6.7-0-gb439fb7b47a9)
+Number of interfaces in file: 1
+Interface #0 info:
+                     Name = \Device\NPF_{79E93F42-7DB3-4FEE-ADA9-992CCC6669A1}
+                     Description = Ethernet
+                     Encapsulation = Ethernet (1 - ether)
+                     Capture length = 262144
+                     Time precision = nanoseconds (9)
+                     Time ticks per second = 1000000000
+                     Time resolution = 0x09
+                     Operating system = 64-bit Windows 10 (22H2), build 19045
+                     Number of stat entries = 1
+                     Number of packets = 369333

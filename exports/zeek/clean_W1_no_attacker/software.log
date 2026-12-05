@@ -1,0 +1,12 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	software
+#open	2026-12-04-14-13-42
+#fields	ts	host	host_p	software_type	name	version.major	version.minor	version.minor2	version.minor3	version.addl	unparsed_version
+#types	time	addr	port	enum	string	count	count	count	count	string	string
+1795866559.231602	192.168.1.152	-	HTTP::BROWSER	Microsoft-CryptoAPI	10	0	-	-	-	Microsoft-CryptoAPI/10.0
+1795866600.994990	192.168.1.152	-	HTTP::BROWSER	Microsoft-Delivery-Optimization	10	0	-	-	-	Microsoft-Delivery-Optimization/10.0
+1795867704.573696	192.168.1.152	-	HTTP::BROWSER	Microsoft-WNS	10	0	-	-	-	Microsoft-WNS/10.0
+#close	2026-12-04-14-13-52

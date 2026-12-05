@@ -1,0 +1,163 @@
+{
+ "B1": {
+  "ps_disable": 4,
+  "tamper_blocked": 12,
+  "first": "10:42:40.404",
+  "last": "10:43:14.434",
+  "parents": [
+   "WinRAR_Update_v7.01.exe(1364)",
+   "WinRAR_Update_v7.01.exe(5740)",
+   "WinRarUpdate.exe(11696)",
+   "WinRarUpdate.exe(3508)"
+  ]
+ },
+ "B2": {
+  "instances": 4,
+  "migrated": 2,
+  "file_create": [
+   [
+    "10:42:40.405",
+    "9132",
+    "WinRAR_Update_v7.01.exe",
+    "C:\\Users\\Soso\\AppData\\Roaming\\Microsoft\\Windows\\WinRarUpdate.exe"
+   ]
+  ]
+ },
+ "B3": {
+  "readme_creates": 2,
+  "sysmon11_locked": 0
+ },
+ "B4": {
+  "events": 63
+ },
+ "B5": {
+  "netsh": 8,
+  "fw2097": 8
+ },
+ "B6": {
+  "run_key": 2,
+  "schtasks": 2,
+  "task_created": 1,
+  "getsystem": [
+   [
+    "10:44:29.028",
+    "System",
+    "7045",
+    "rylubd",
+    "cmd.exe /c echo rylubd > \\\\.\\pipe\\rylubd",
+    ""
+   ],
+   [
+    "10:44:29.033",
+    "Security",
+    "4697",
+    "rylubd",
+    "cmd.exe /c echo rylubd > \\\\.\\pipe\\rylubd",
+    ""
+   ]
+  ]
+ },
+ "B7": {
+  "c2": [
+   [
+    "10:43:03.610",
+    "Sysmon 3",
+    "WinRarUpdate.exe",
+    "4680",
+    "192.168.1.87:4444"
+   ],
+   [
+    "10:42:58.918",
+    "Sysmon 3",
+    "WinRarUpdate.exe",
+    "9624",
+    "192.168.1.87:4444"
+   ]
+  ],
+  "ps_backdoor": 2,
+  "unknown_calltrace": 436,
+  "targets": 118,
+  "bursts": {
+   "10:46 pid 9624": 436
+  },
+  "lsass": 4,
+  "sysmon8_from_malware": 0,
+  "crypt_loads": [
+   [
+    "10:42:41.203",
+    "Sysmon 7",
+    "bcrypt.dll",
+    "9624",
+    "signed=true"
+   ],
+   [
+    "10:43:04.536",
+    "Sysmon 7",
+    "rsaenh.dll",
+    "9624",
+    "signed=true"
+   ],
+   [
+    "10:43:04.535",
+    "Sysmon 7",
+    "rsaenh.dll",
+    "4680",
+    "signed=true"
+   ],
+   [
+    "10:43:03.995",
+    "Sysmon 7",
+    "bcrypt.dll",
+    "4680",
+    "signed=true"
+   ],
+   [
+    "10:43:00.143",
+    "Sysmon 7",
+    "cryptsp.dll",
+    "4680",
+    "signed=true"
+   ],
+   [
+    "10:42:55.803",
+    "Sysmon 7",
+    "cryptsp.dll",
+    "9624",
+    "signed=true"
+   ]
+  ]
+ },
+ "totals": {
+  "events": 61270,
+  "by_source": [
+   [
+    "Sysmon/Operational",
+    59971
+   ],
+   [
+    "PowerShell/Operational",
+    548
+   ],
+   [
+    "Security",
+    379
+   ],
+   [
+    "Windows PowerShell",
+    344
+   ],
+   [
+    "Windows Defender/Operational",
+    13
+   ],
+   [
+    "Windows Firewall With Advanc",
+    8
+   ],
+   [
+    "System",
+    7
+   ]
+  ]
+ }
+}

@@ -1,0 +1,227 @@
+t,EventCode,EventType,Image,TargetObject,Details
+10:42:40.402,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\S-1-5-21-3721035922-331111096-2808040260-1001\\Device\HarddiskVolume2\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,Binary Data
+10:42:41.035,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\AutoDetect,DWORD (0x00000000)
+10:42:41.035,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\UNCAsIntranet,DWORD (0x00000001)
+10:42:41.035,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\IntranetName,DWORD (0x00000001)
+10:42:41.035,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\ProxyBypass,DWORD (0x00000001)
+10:42:41.035,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\AutoDetect,DWORD (0x00000000)
+10:42:41.035,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\UNCAsIntranet,DWORD (0x00000001)
+10:42:41.035,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\IntranetName,DWORD (0x00000001)
+10:42:41.035,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\ProxyBypass,DWORD (0x00000001)
+10:42:41.035,12,"4
+CreateKey",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap,
+10:42:41.141,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\S-1-5-21-3721035922-331111096-2808040260-1001\\Device\HarddiskVolume2\Windows\System32\cmd.exe,Binary Data
+10:42:41.143,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Notifications\Data\418A073AA3BC3475,Binary Data
+10:42:41.143,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Notifications\Data\418A073AA3BC1C75,Binary Data
+10:42:41.196,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Notifications\Data\418A073AA3BC1C75,Binary Data
+10:42:41.196,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Notifications\Data\418A073AA3BC1C75,Binary Data
+10:42:41.305,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\S-1-5-21-3721035922-331111096-2808040260-1001\\Device\HarddiskVolume2\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,Binary Data
+10:42:41.317,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\WindowsRarUpdate,C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe
+10:42:43.043,13,"4
+SetValue",System,HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\S-1-5-21-3721035922-331111096-2808040260-1001\\Device\HarddiskVolume2\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,Binary Data
+10:42:45.382,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\S-1-5-21-3721035922-331111096-2808040260-1001\\Device\HarddiskVolume2\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,Binary Data
+10:42:45.898,13,"4
+SetValue",C:\Windows\system32\svchost.exe,HKLM\System\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\FirewallRules\{AB0C65AF-8B6B-4607-83C0-635B672E25C8},v2.30|Action=Allow|Active=TRUE|Dir=In|App=C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe|Name=WinRAR Application|
+10:42:46.125,12,"4
+CreateKey",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap,
+10:42:46.126,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\AutoDetect,DWORD (0x00000000)
+10:42:46.126,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\UNCAsIntranet,DWORD (0x00000001)
+10:42:46.126,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\IntranetName,DWORD (0x00000001)
+10:42:46.126,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\ProxyBypass,DWORD (0x00000001)
+10:42:46.126,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\AutoDetect,DWORD (0x00000000)
+10:42:46.126,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\UNCAsIntranet,DWORD (0x00000001)
+10:42:46.126,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\IntranetName,DWORD (0x00000001)
+10:42:46.126,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\ProxyBypass,DWORD (0x00000001)
+10:42:46.568,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\S-1-5-21-3721035922-331111096-2808040260-1001\\Device\HarddiskVolume2\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,Binary Data
+10:42:53.171,12,"4
+CreateKey",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap,
+10:42:53.172,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\AutoDetect,DWORD (0x00000000)
+10:42:53.172,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\UNCAsIntranet,DWORD (0x00000001)
+10:42:53.172,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\IntranetName,DWORD (0x00000001)
+10:42:53.172,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\ProxyBypass,DWORD (0x00000001)
+10:42:53.172,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\AutoDetect,DWORD (0x00000000)
+10:42:53.172,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\UNCAsIntranet,DWORD (0x00000001)
+10:42:53.172,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\IntranetName,DWORD (0x00000001)
+10:42:53.172,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\ProxyBypass,DWORD (0x00000001)
+10:42:53.185,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\S-1-5-21-3721035922-331111096-2808040260-1001\\Device\HarddiskVolume2\Windows\System32\cmd.exe,Binary Data
+10:42:53.189,13,"4
+SetValue",C:\Users\Soso\Downloads\WinRAR_Update_v7.01.exe,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Notifications\Data\418A073AA3BC3475,Binary Data
+10:42:53.340,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\S-1-5-21-3721035922-331111096-2808040260-1001\\Device\HarddiskVolume2\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,Binary Data
+10:42:53.354,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\WindowsRarUpdate,C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe
+10:42:54.074,13,"4
+SetValue",System,HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\S-1-5-21-3721035922-331111096-2808040260-1001\\Device\HarddiskVolume2\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,Binary Data
+10:42:56.581,12,"4
+CreateKey",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKLM\System\CurrentControlSet\Services\Tcpip\Parameters,
+10:42:56.581,12,"4
+CreateKey",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKLM\System\CurrentControlSet\Services\Tcpip\Parameters,
+10:42:56.581,12,"4
+CreateKey",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKLM\System\CurrentControlSet\Services\Tcpip\Parameters,
+10:42:56.746,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\AutoDetect,DWORD (0x00000000)
+10:42:56.746,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\UNCAsIntranet,DWORD (0x00000001)
+10:42:56.746,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\IntranetName,DWORD (0x00000001)
+10:42:56.746,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\ProxyBypass,DWORD (0x00000001)
+10:42:56.746,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\AutoDetect,DWORD (0x00000000)
+10:42:56.746,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\UNCAsIntranet,DWORD (0x00000001)
+10:42:56.746,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\IntranetName,DWORD (0x00000001)
+10:42:56.746,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\ProxyBypass,DWORD (0x00000001)
+10:42:56.746,12,"4
+CreateKey",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap,
+10:42:56.751,12,"4
+CreateKey",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap,
+10:42:56.753,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\UNCAsIntranet,DWORD (0x00000001)
+10:42:56.753,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\IntranetName,DWORD (0x00000001)
+10:42:56.753,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\ProxyBypass,DWORD (0x00000001)
+10:42:56.753,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\AutoDetect,DWORD (0x00000000)
+10:42:56.753,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\UNCAsIntranet,DWORD (0x00000001)
+10:42:56.753,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\IntranetName,DWORD (0x00000001)
+10:42:56.753,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\ProxyBypass,DWORD (0x00000001)
+10:42:56.754,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\AutoDetect,DWORD (0x00000000)
+10:42:57.906,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\S-1-5-21-3721035922-331111096-2808040260-1001\\Device\HarddiskVolume2\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,Binary Data
+10:42:58.967,13,"4
+SetValue",C:\Windows\system32\svchost.exe,HKLM\System\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\FirewallRules\{FB905E8C-1F42-4935-9882-7072807BD0A0},v2.30|Action=Allow|Active=TRUE|Dir=In|App=C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe|Name=WinRAR Application|
+10:42:59.579,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\AutoDetect,DWORD (0x00000000)
+10:42:59.579,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\UNCAsIntranet,DWORD (0x00000001)
+10:42:59.579,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\IntranetName,DWORD (0x00000001)
+10:42:59.579,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\ProxyBypass,DWORD (0x00000001)
+10:42:59.579,12,"4
+CreateKey",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap,
+10:42:59.580,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\AutoDetect,DWORD (0x00000000)
+10:42:59.580,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\UNCAsIntranet,DWORD (0x00000001)
+10:42:59.580,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\IntranetName,DWORD (0x00000001)
+10:42:59.580,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\ProxyBypass,DWORD (0x00000001)
+10:42:59.886,13,"4
+SetValue",System,HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\S-1-5-21-3721035922-331111096-2808040260-1001\\Device\HarddiskVolume2\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,Binary Data
+10:43:00.890,12,"4
+CreateKey",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKLM\System\CurrentControlSet\Services\Tcpip\Parameters,
+10:43:00.890,12,"4
+CreateKey",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKLM\System\CurrentControlSet\Services\Tcpip\Parameters,
+10:43:00.890,12,"4
+CreateKey",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKLM\System\CurrentControlSet\Services\Tcpip\Parameters,
+10:43:01.246,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\5.0\Cache\History\CachePrefix,Visited:
+10:43:01.246,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\5.0\Cache\Cookies\CachePrefix,Cookie:
+10:43:01.246,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\5.0\Cache\Content\CachePrefix,(Empty)
+10:43:02.038,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\S-1-5-21-3721035922-331111096-2808040260-1001\\Device\HarddiskVolume2\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,Binary Data
+10:43:02.283,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\WinRAR SFX\C%%Program Files%WinRAR,C:\Program Files\WinRAR
+10:43:02.283,12,"4
+CreateKey",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\WinRAR SFX,
+10:43:03.212,13,"4
+SetValue",System,HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\S-1-5-21-3721035922-331111096-2808040260-1001\\Device\HarddiskVolume2\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,Binary Data
+10:43:03.610,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\5.0\Cache\History\CachePrefix,Visited:
+10:43:03.610,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\5.0\Cache\Cookies\CachePrefix,Cookie:
+10:43:03.610,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\5.0\Cache\Content\CachePrefix,(Empty)
+10:43:04.450,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\S-1-5-21-3721035922-331111096-2808040260-1001\\Device\HarddiskVolume2\Program Files\WinRAR\Uninstall.exe,Binary Data
+10:43:04.822,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Notifications\Data\418A073AA3BC3475,Binary Data
+10:43:04.833,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Notifications\Data\418A073AA3BC1C75,Binary Data
+10:43:05.052,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\S-1-5-21-3721035922-331111096-2808040260-1001\\Device\HarddiskVolume2\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,Binary Data
+10:44:29.021,12,"4
+CreateKey",C:\Windows\system32\services.exe,HKLM\System\CurrentControlSet\Services\rylubd,
+10:44:29.024,13,"4
+SetValue",C:\Windows\system32\services.exe,HKLM\System\CurrentControlSet\Services\rylubd\Type,DWORD (0x00000010)
+10:44:29.027,13,"4
+SetValue",C:\Windows\system32\services.exe,HKLM\System\CurrentControlSet\Services\rylubd\ObjectName,LocalSystem
+10:44:29.027,13,"4
+SetValue",C:\Windows\system32\services.exe,HKLM\System\CurrentControlSet\Services\rylubd\ImagePath,cmd.exe /c echo rylubd > \\.\pipe\rylubd
+10:44:29.027,13,"4
+SetValue",C:\Windows\system32\services.exe,HKLM\System\CurrentControlSet\Services\rylubd\ErrorControl,DWORD (0x00000000)
+10:44:29.027,13,"4
+SetValue",C:\Windows\system32\services.exe,HKLM\System\CurrentControlSet\Services\rylubd\Start,DWORD (0x00000003)
+10:44:29.155,13,"4
+SetValue",C:\Windows\system32\services.exe,HKLM\System\CurrentControlSet\Services\rylubd\Start,DWORD (0x00000004)
+10:44:29.155,13,"4
+SetValue",C:\Windows\system32\services.exe,HKLM\System\CurrentControlSet\Services\rylubd\DeleteFlag,DWORD (0x00000001)
+10:44:29.162,12,"4
+DeleteKey",C:\Windows\system32\services.exe,HKLM\System\CurrentControlSet\Services\rylubd,
+10:47:00.580,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\WinRAR SFX\C%%Program Files%WinRAR,C:\Program Files\WinRAR
+10:47:00.580,12,"4
+CreateKey",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKU\S-1-5-21-3721035922-331111096-2808040260-1001\SOFTWARE\WinRAR SFX,
+10:47:17.259,12,"4
+CreateKey",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKLM\SOFTWARE\Policies\Microsoft\Windows\TenantRestrictions\Payload,
+10:47:17.259,12,"4
+CreateKey",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKLM\SOFTWARE\Policies\Microsoft\Windows\TenantRestrictions\Payload,
+10:47:17.259,12,"4
+CreateKey",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKLM\SOFTWARE\Policies\Microsoft\Windows\TenantRestrictions\Payload,
+10:47:18.038,13,"4
+SetValue",C:\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\S-1-5-21-3721035922-331111096-2808040260-1001\\Device\HarddiskVolume2\Users\Soso\AppData\Local\Temp\winrar-x64-701.exe,Binary Data
+10:47:41.261,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Notifications\Data\418A073AA3BC3475,Binary Data
+10:47:53.088,13,"4
+SetValue",C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe,HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Notifications\Data\418A073AA3BC3475,Binary Data
+10:58:02.522,13,"4
+SetValue",C:\ProgramData\Microsoft\Windows Defender\platform\4.18.26100.4-0\MsMpEng.exe,HKLM\SOFTWARE\Microsoft\Windows Defender\Diagnostics\PlatformHealthData,Binary Data
+10:58:02.604,13,"4
+SetValue",C:\ProgramData\Microsoft\Windows Defender\platform\4.18.26100.4-0\MsMpEng.exe,HKLM\SOFTWARE\Microsoft\Windows Defender\Features\UpdateControl\LastHeartbeatSystime,Binary Data

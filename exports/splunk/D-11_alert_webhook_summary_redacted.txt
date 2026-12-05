@@ -1,0 +1,120 @@
+2026-12-03 10:43:09 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=1006 bytes payload
+2026-12-03 10:43:09 INFO  Invoking modular alert action=webhook for search="NTA - Threat intel match (IOC lookup)"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:43:31 INFO  Invoking modular alert action=webhook for search="NTA - Threat intel match (IOC lookup)"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:43:31 ERROR Error in 'sendalert' command: Alert script returned error code 2.
+2026-12-03 10:43:31 WARN  action=webhook - Alert action script returned error code=2
+2026-12-03 10:43:31 INFO  action=webhook - Alert action script completed in duration=22914 ms with exit code=2
+2026-12-03 10:43:31 ERROR action=webhook STDERR -  Error sending webhook request: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection f
+2026-12-03 10:43:32 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=884 bytes payload
+2026-12-03 10:43:34 INFO  action=webhook - Alert action script completed in duration=2738 ms with exit code=0
+2026-12-03 10:43:34 FIRE  NTA - Threat intel match (IOC lookup) results=3 suppressed=1
+2026-12-03 10:43:34 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 10:44:01 INFO  Invoking modular alert action=webhook for search="NTA - Persistence (Run key or scheduled task)"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:44:02 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=858 bytes payload
+2026-12-03 10:44:04 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=725 bytes payload
+2026-12-03 10:44:04 INFO  Invoking modular alert action=webhook for search="NTA - Persistence (Run key or scheduled task)"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:44:04 INFO  action=webhook - Alert action script completed in duration=2266 ms with exit code=0
+2026-12-03 10:44:04 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 10:44:31 INFO  Invoking modular alert action=webhook for search="NTA - Persistence (Run key or scheduled task)"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:44:31 INFO  action=webhook - Alert action script completed in duration=27556 ms with exit code=0
+2026-12-03 10:44:31 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 10:44:32 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=813 bytes payload
+2026-12-03 10:44:35 INFO  Invoking modular alert action=webhook for search="NTA - Persistence (Run key or scheduled task)"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:44:35 INFO  action=webhook - Alert action script completed in duration=3657 ms with exit code=0
+2026-12-03 10:44:35 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 10:44:36 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=688 bytes payload
+2026-12-03 10:44:57 ERROR action=webhook STDERR -  Error sending webhook request: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection f
+2026-12-03 10:44:58 FIRE  NTA - Persistence (Run key or scheduled task) results=4 suppressed=0
+2026-12-03 10:44:58 ERROR Error in 'sendalert' command: Alert script returned error code 2.
+2026-12-03 10:44:58 WARN  action=webhook - Alert action script returned error code=2
+2026-12-03 10:44:58 INFO  action=webhook - Alert action script completed in duration=22605 ms with exit code=2
+2026-12-03 10:45:05 INFO  Invoking modular alert action=webhook for search="NTA - C2 connection to 4444-4445 (Sysmon EID 3)"  in app="nta_lab" owner="nobody" type="saved"
+2026-12-03 10:45:06 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=684 bytes payload
+2026-12-03 10:45:07 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 10:45:08 INFO  action=webhook - Alert action script completed in duration=3279 ms with exit code=0
+2026-12-03 10:45:08 FIRE  NTA - C2 connection to 4444-4445 (Sysmon EID 3) results=1 suppressed=0
+2026-12-03 10:47:03 INFO  Invoking modular alert action=webhook for search="NTA - Hidden or encoded PowerShell"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:47:05 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=814 bytes payload
+2026-12-03 10:47:10 INFO  Invoking modular alert action=webhook for search="NTA - Suspicious process from user-writable path (Sysmon EID 1)"  in app="nta_lab" owner="nobody" type="saved"
+2026-12-03 10:47:11 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=744 bytes payload
+2026-12-03 10:47:12 INFO  Invoking modular alert action=webhook for search="NTA - Suspicious process from user-writable path (Sysmon EID 1)"  in app="nta_lab" owner="nobody" type="saved"
+2026-12-03 10:47:12 INFO  action=webhook - Alert action script completed in duration=2458 ms with exit code=0
+2026-12-03 10:47:12 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 10:47:13 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=732 bytes payload
+2026-12-03 10:47:17 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 10:47:18 INFO  action=webhook - Alert action script completed in duration=5761 ms with exit code=0
+2026-12-03 10:47:18 FIRE  NTA - Suspicious process from user-writable path (Sysmon EID 1) results=2 suppressed=0
+2026-12-03 10:47:25 ERROR action=webhook STDERR -  Error sending webhook request: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection f
+2026-12-03 10:47:26 INFO  Invoking modular alert action=webhook for search="NTA - Hidden or encoded PowerShell"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:47:26 ERROR Error in 'sendalert' command: Alert script returned error code 2.
+2026-12-03 10:47:26 WARN  action=webhook - Alert action script returned error code=2
+2026-12-03 10:47:26 INFO  action=webhook - Alert action script completed in duration=23371 ms with exit code=2
+2026-12-03 10:47:27 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=813 bytes payload
+2026-12-03 10:47:31 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 10:47:32 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=813 bytes payload
+2026-12-03 10:47:32 INFO  Invoking modular alert action=webhook for search="NTA - Hidden or encoded PowerShell"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:47:32 INFO  action=webhook - Alert action script completed in duration=5331 ms with exit code=0
+2026-12-03 10:47:34 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 10:47:35 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=813 bytes payload
+2026-12-03 10:47:35 INFO  Invoking modular alert action=webhook for search="NTA - Hidden or encoded PowerShell"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:47:35 INFO  action=webhook - Alert action script completed in duration=2885 ms with exit code=0
+2026-12-03 10:47:57 INFO  Invoking modular alert action=webhook for search="NTA - Hidden or encoded PowerShell"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:47:57 ERROR Error in 'sendalert' command: Alert script returned error code 2.
+2026-12-03 10:47:57 WARN  action=webhook - Alert action script returned error code=2
+2026-12-03 10:47:57 INFO  action=webhook - Alert action script completed in duration=22291 ms with exit code=2
+2026-12-03 10:47:57 ERROR action=webhook STDERR -  Error sending webhook request: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection f
+2026-12-03 10:47:58 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=813 bytes payload
+2026-12-03 10:48:11 INFO  Invoking modular alert action=webhook for search="NTA - Threat intel match (IOC lookup)"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:48:13 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=815 bytes payload
+2026-12-03 10:48:14 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 10:48:15 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=834 bytes payload
+2026-12-03 10:48:15 INFO  Invoking modular alert action=webhook for search="NTA - Threat intel match (IOC lookup)"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:48:15 INFO  action=webhook - Alert action script completed in duration=3407 ms with exit code=0
+2026-12-03 10:48:17 INFO  Invoking modular alert action=webhook for search="NTA - Threat intel match (IOC lookup)"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:48:17 INFO  action=webhook - Alert action script completed in duration=2657 ms with exit code=0
+2026-12-03 10:48:17 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 10:48:18 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=830 bytes payload
+2026-12-03 10:48:19 ERROR action=webhook STDERR -  Error sending webhook request: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection f
+2026-12-03 10:48:19 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 10:48:20 FIRE  NTA - Threat intel match (IOC lookup) results=6 suppressed=3
+2026-12-03 10:48:20 INFO  Invoking modular alert action=webhook for search="NTA - Hidden or encoded PowerShell"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:48:20 ERROR Error in 'sendalert' command: Alert script returned error code 2.
+2026-12-03 10:48:20 WARN  action=webhook - Alert action script returned error code=2
+2026-12-03 10:48:20 INFO  action=webhook - Alert action script completed in duration=23074 ms with exit code=2
+2026-12-03 10:48:20 INFO  action=webhook - Alert action script completed in duration=2234 ms with exit code=0
+2026-12-03 10:48:21 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=813 bytes payload
+2026-12-03 10:48:22 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 10:48:23 INFO  Invoking modular alert action=webhook for search="NTA - Hidden or encoded PowerShell"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:48:23 INFO  action=webhook - Alert action script completed in duration=3221 ms with exit code=0
+2026-12-03 10:48:24 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=813 bytes payload
+2026-12-03 10:48:27 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 10:48:28 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=813 bytes payload
+2026-12-03 10:48:28 INFO  Invoking modular alert action=webhook for search="NTA - Hidden or encoded PowerShell"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:48:28 INFO  action=webhook - Alert action script completed in duration=4309 ms with exit code=0
+2026-12-03 10:48:29 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 10:48:30 INFO  Invoking modular alert action=webhook for search="NTA - Hidden or encoded PowerShell"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:48:30 INFO  action=webhook - Alert action script completed in duration=2228 ms with exit code=0
+2026-12-03 10:48:31 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=813 bytes payload
+2026-12-03 10:49:24 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 10:49:25 INFO  action=webhook - Alert action script completed in duration=54780 ms with exit code=0
+2026-12-03 10:49:25 FIRE  NTA - Hidden or encoded PowerShell results=9 suppressed=0
+2026-12-03 10:53:06 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=813 bytes payload
+2026-12-03 10:53:06 INFO  Invoking modular alert action=webhook for search="NTA - Threat intel match (IOC lookup)"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 10:53:08 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 10:53:09 INFO  action=webhook - Alert action script completed in duration=2763 ms with exit code=0
+2026-12-03 10:53:09 FIRE  NTA - Threat intel match (IOC lookup) results=6 suppressed=5
+2026-12-03 11:10:01 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=774 bytes payload
+2026-12-03 11:10:01 INFO  Invoking modular alert action=webhook for search="NTA - Port scan (IDS sid 1000008 or port fan-out)"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 11:10:23 ERROR Error in 'sendalert' command: Alert script returned error code 2.
+2026-12-03 11:10:23 WARN  action=webhook - Alert action script returned error code=2
+2026-12-03 11:10:23 INFO  action=webhook - Alert action script completed in duration=22252 ms with exit code=2
+2026-12-03 11:10:23 ERROR action=webhook STDERR -  Error sending webhook request: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection f
+2026-12-03 11:47:01 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=814 bytes payload
+2026-12-03 11:47:01 INFO  Invoking modular alert action=webhook for search="NTA - Hidden or encoded PowerShell"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 11:47:04 INFO  action=webhook STDERR -  Sending POST request to url=<URL-REDACTED> with size=813 bytes payload
+2026-12-03 11:47:04 INFO  Invoking modular alert action=webhook for search="NTA - Hidden or encoded PowerShell"  in app="nta_lab" owner="fayez" type="saved"
+2026-12-03 11:47:04 INFO  action=webhook - Alert action script completed in duration=2670 ms with exit code=0
+2026-12-03 11:47:04 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 11:47:06 INFO  action=webhook STDERR -  Webhook receiver responded with HTTP status=200
+2026-12-03 11:47:07 INFO  action=webhook - Alert action script completed in duration=2643 ms with exit code=0
+2026-12-03 11:47:07 FIRE  NTA - Hidden or encoded PowerShell results=2 suppressed=0

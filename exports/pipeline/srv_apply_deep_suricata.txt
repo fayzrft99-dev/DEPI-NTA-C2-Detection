@@ -1,0 +1,22 @@
+﻿== 2026-12-04 08:12:42
+backup -> C:\NTA\backup_deep_20261204_081242  (local.rules had 11 rules)
+rule added sid 9100101
+rule added sid 9100102
+rule added sid 9100103
+rule added sid 9100104
+local.rules now has 15 rules
+-- suricata -T:
+W: threshold-config: Error opening file: "C:\Program Files\Suricata\\\threshold.config": No such file or directory
+W: detect: rule 1000006: SYN-only to port(s) 0:52 w/o direction specified, disabling for toclient direction
+i: suricata: Configuration provided was successfully loaded. Exiting.
+Suricata service: Running, started 12/04/2026 08:12:53
+[2304 - Suricata-Main] 2026-12-04 08:12:46 Info: detect: 2 rule files processed. 53122 rules successfully loaded, 0 rules failed, 0 rules skipped
+[2304 - Suricata-Main] 2026-12-04 08:12:46 Info: detect: 53127 signatures processed. 1276 are IP-only rules, 4542 are inspecting packet payload, 47258 inspect application layer, 0 are decoder event only
+[4060 - Suricata-Main] 2026-12-04 08:12:56 Info: detect: 2 rule files processed. 53122 rules successfully loaded, 0 rules failed, 0 rules skipped
+[4060 - Suricata-Main] 2026-12-04 08:12:56 Info: detect: 53127 signatures processed. 1276 are IP-only rules, 4542 are inspecting packet payload, 47258 inspect application layer, 0 are decoder event only
+[4060 - Suricata-Main] 2026-12-04 08:13:04 Notice: threads: Threads created -> RX: 1 W: 2 FM: 1 FR: 1   Engine started.
+live: alert tcp any any -> $HOME_NET any (msg:"NTA Meterpreter reflective DLL stage (MZARUH)"; flow:e... sid 9100101 rev 1
+live: alert http any any -> $HOME_NET any (msg:"NTA gophish message viewed over HTTP"; flow:establish... sid 9100102 rev 1
+live: alert tcp $HOME_NET any -> any 4445 (msg:"NTA repeated SYN to 4445 (backup shell loop)"; flow:t... sid 9100103 rev 2
+live: alert tcp $HOME_NET any -> any ![80,443,8080] (msg:"NTA large upload on non-standard port"; flo... sid 9100104 rev 2
+DONE

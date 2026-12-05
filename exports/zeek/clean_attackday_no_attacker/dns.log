@@ -1,0 +1,27 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	dns
+#open	2026-12-04-14-13-21
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	trans_id	rtt	query	qclass	qclass_name	qtype	qtype_name	rcode	rcode_name	AA	TC	RD	RA	Z	answers	TTLs	rejected	opcode	opcode_name
+#types	time	string	addr	port	addr	port	enum	count	interval	string	count	string	count	string	count	string	bool	bool	bool	bool	count	vector[string]	vector[interval]	bool	count	string
+1796323325.887951	CVsjXbsdIiWZ136f3	192.168.1.152	57180	163.121.128.134	53	udp	35973	0.008372	login.live.com	1	C_INTERNET	1	A	0	NOERROR	F	F	T	T	0	login.msa.msidentity.com,www.tm.lg.prod.aadmsa.akadns.net,prdv4a.aadg.msidentity.com,www.tm.v4.a.prd.aadg.trafficmanager.net,20.190.147.3,20.190.177.148,20.190.147.7,20.190.177.149,20.190.147.1,20.190.147.12,20.190.147.5,20.190.177.83	230.000000,267.000000,183.000000,261.000000,261.000000,261.000000,261.000000,261.000000,261.000000,261.000000,261.000000,261.000000	F	0	query
+1796323329.505896	CVCmwCGr3t2jnkVz9	192.168.1.152	55222	163.121.128.134	53	udp	51331	0.008733	v10.events.data.microsoft.com	1	C_INTERNET	1	A	0	NOERROR	F	F	T	T	0	win-global-asimov-leafs-events-data.trafficmanager.net,onedscolprdeus73.eastus.cloudapp.azure.com,74.151.238.97	27.000000,59.000000,9.000000	F	0	query
+1796323330.139506	C4IuC24Xr7y80lh3Li	192.168.1.152	49382	163.121.128.134	53	udp	39637	-	97.238.151.74.in-addr.arpa	1	C_INTERNET	12	PTR	3	NXDOMAIN	F	F	T	F	0	-	-	F	0	query
+1796323330.168740	CYRBhl2GM1NDsZjVR7	192.168.1.152	49382	163.121.128.135	53	udp	39637	-	97.238.151.74.in-addr.arpa	1	C_INTERNET	12	PTR	3	NXDOMAIN	F	F	T	F	0	-	-	F	0	query
+1796323335.118027	CeJXGK21euvFksbagk	192.168.1.152	58857	163.121.128.134	53	udp	12191	0.008723	nav-edge.smartscreen.microsoft.com	1	C_INTERNET	65	HTTPS	0	NOERROR	F	F	T	T	0	prod-atm-wds-edge.trafficmanager.net,prod-agic-ne-1.northeurope.cloudapp.azure.com	2101.000000,42.000000	F	0	query
+1796323335.120328	Ci7Hv43BMPD7NbnoMg	192.168.1.152	51999	163.121.128.134	53	udp	9878	0.006873	nav-edge.smartscreen.microsoft.com	1	C_INTERNET	1	A	0	NOERROR	F	F	T	T	0	prod-atm-wds-edge.trafficmanager.net,prod-agic-ne-1.northeurope.cloudapp.azure.com,20.191.45.158	2101.000000,42.000000,4.000000	F	0	query
+1796323335.157138	CgSqca3ggqCa44OQ3	192.168.1.152	51559	163.121.128.134	53	udp	6259	0.007046	www.bing.com	1	C_INTERNET	65	HTTPS	0	NOERROR	F	F	T	T	0	www-www.bing.com.trafficmanager.net,www.bing.com.edgekey.net,e86303.dscx.akamaiedge.net	13347.000000,52.000000,13378.000000	F	0	query
+1796323335.157518	CNakR42Fq0GoszV0nk	192.168.1.152	53443	163.121.128.134	53	udp	4048	0.006668	www.bing.com	1	C_INTERNET	1	A	0	NOERROR	F	F	T	T	0	www-www.bing.com.trafficmanager.net,www.bing.com.edgekey.net,e86303.dscx.akamaiedge.net,95.101.234.87,95.101.234.80,95.101.234.79,95.101.234.73,95.101.234.75,95.101.234.85,95.101.234.86,95.101.234.76,95.101.234.74	13347.000000,52.000000,13378.000000,15.000000,15.000000,15.000000,15.000000,15.000000,15.000000,15.000000,15.000000,15.000000	F	0	query
+1796323335.247559	CsdAAmdgYw1qmamkj	192.168.1.152	55660	163.121.128.134	53	udp	61435	-	wpad.home	1	C_INTERNET	1	A	3	NXDOMAIN	F	F	T	F	0	-	-	F	0	query
+1796323335.311651	CbXWbS01yeAaFDHN2	192.168.1.152	62646	163.121.128.134	53	udp	44304	0.007637	dl-edge.smartscreen.microsoft.com	1	C_INTERNET	1	A	0	NOERROR	F	F	T	T	0	prod-atm-wds-edge.trafficmanager.net,prod-agic-ne-1.northeurope.cloudapp.azure.com,20.191.45.158	2608.000000,41.000000,3.000000	F	0	query
+1796323335.311148	CGeCAc4Kf0Ilfkwyt5	192.168.1.152	52542	163.121.128.134	53	udp	5507	0.008143	dl-edge.smartscreen.microsoft.com	1	C_INTERNET	65	HTTPS	0	NOERROR	F	F	T	T	0	prod-atm-wds-edge.trafficmanager.net,prod-agic-ne-1.northeurope.cloudapp.azure.com	2608.000000,41.000000	F	0	query
+1796323336.396426	CQHOrLX9aVgyCE6uj	192.168.1.152	61333	163.121.128.134	53	udp	51005	0.007796	app-edge.smartscreen.microsoft.com	1	C_INTERNET	65	HTTPS	0	NOERROR	F	F	T	T	0	prod-atm-wds-apprep.trafficmanager.net,prod-agic-bs-6.brazilsouth.cloudapp.azure.com	2891.000000,40.000000	F	0	query
+1796323336.404668	C9KNzU2paNHLzae9Hl	192.168.1.152	57558	163.121.128.134	53	udp	1764	0.007842	app-edge.smartscreen.microsoft.com	1	C_INTERNET	1	A	0	NOERROR	F	F	T	T	0	prod-atm-wds-apprep.trafficmanager.net,prod-agic-bs-6.brazilsouth.cloudapp.azure.com,4.203.73.113	2891.000000,40.000000,5.000000	F	0	query
+1796323336.458336	C50D842PC4GUkJELb4	192.168.1.152	53475	163.121.128.134	53	udp	5357	0.007667	87.234.101.95.in-addr.arpa	1	C_INTERNET	12	PTR	0	NOERROR	F	F	T	T	0	a95-101-234-87.deploy.static.akamaitechnologies.com	41206.000000	F	0	query
+1796323336.583818	C8eMVK1mg4gj3GAiGf	192.168.1.152	50739	163.121.128.134	53	udp	27701	-	158.45.191.20.in-addr.arpa	1	C_INTERNET	12	PTR	3	NXDOMAIN	F	F	T	F	0	-	-	F	0	query
+1796323336.606956	ClGfKbK37ywb0sYI6	192.168.1.152	50739	163.121.128.135	53	udp	27701	-	158.45.191.20.in-addr.arpa	1	C_INTERNET	12	PTR	3	NXDOMAIN	F	F	T	F	0	-	-	F	0	query
+1796323728.854817	CK0yVe2gp6SG6cxx0d	192.168.1.152	51660	163.121.128.134	53	udp	39359	-	wpad.home	1	C_INTERNET	1	A	3	NXDOMAIN	F	F	T	F	0	-	-	F	0	query
+1796323859.255600	CCam0J2l7JJOtJPnai	192.168.1.152	56199	163.121.128.134	53	udp	31532	0.008277	client.wns.windows.com	1	C_INTERNET	1	A	0	NOERROR	F	F	T	T	0	wns.notify.trafficmanager.net,98.66.133.186	1566.000000,22.000000	F	0	query
+#close	2026-12-04-14-13-41

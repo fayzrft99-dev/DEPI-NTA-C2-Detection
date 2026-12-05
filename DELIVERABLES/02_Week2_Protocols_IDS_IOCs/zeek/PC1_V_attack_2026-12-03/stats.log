@@ -1,0 +1,12 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	stats
+#open	2026-12-04-14-12-54
+#fields	ts	peer	mem	pkts_proc	bytes_recv	pkts_dropped	pkts_link	pkt_lag	pkts_filtered	events_proc	events_queued	active_tcp_conns	active_udp_conns	active_icmp_conns	tcp_conns	udp_conns	icmp_conns	timers	active_timers	files	active_files	dns_requests	active_dns_requests	reassem_tcp_size	reassem_file_size	reassem_frag_size	reassem_unknown_size
+#types	time	string	count	count	count	count	count	interval	count	count	count	count	count	count	count	count	count	count	count	count	count	count	count	count	count	count	count
+1796323306.700020	zeek	107	1	54	-	-	-	-	568	12	1	0	0	1	0	0	51	45	0	0	0	0	0	0	0	0
+1796323606.702914	zeek	109	242366	232339768	-	-	-	-	1290	1285	14	0	0	119	21	0	3249	83	5	0	0	0	25759	0	0	0
+1796323861.786937	zeek	109	126966	377410342	-	-	-	-	838	849	13	1	0	104	6	0	2745	0	3	0	0	0	0	0	0	0
+#close	2026-12-04-14-13-19

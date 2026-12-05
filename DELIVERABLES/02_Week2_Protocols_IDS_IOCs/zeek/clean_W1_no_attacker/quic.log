@@ -1,0 +1,26 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	quic
+#open	2026-12-04-14-13-42
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	version	client_initial_dcid	client_scid	server_scid	server_name	client_protocol	history
+#types	time	string	addr	port	addr	port	string	string	string	string	string	string	string
+1795866514.678799	CDlq2C43tZCkozdWve	192.168.1.152	58187	142.250.178.3	443	1	c5eaa9d3bd55a076	(empty)	e5eaa9d3bd55a076	www.google.com.eg	h3	IISiiiisIhhoHHOoOoOoO
+1795866515.603474	CqqkZ52JbheknvGWhg	192.168.1.152	52322	35.190.43.134	443	1	e841c27c1f5fa4ed	(empty)	e841c27c1f5fa4ed	tr.snapchat.com	h3	IISiiishhhoHHOoOo
+1795866514.991033	CpyXvM33Cq11DEy7rc	192.168.1.152	61266	213.158.179.226	443	1	ccb4ffd3bd6957e3	(empty)	05da7bdc41c00e35	ct.pinterest.com	h3	IISiiIiishhhhhHHHHOoooOOoO
+1795866522.114054	CL3OWjxsjXVqUOiK4	192.168.1.152	62410	23.205.47.173	443	1	5e2feba70fd017ba	(empty)	1652a9884ec04933	r.bing.com	h3	IISiiishhhhHHOOOoooOooOo
+1795866522.098122	CaRtfV3hiDESBLpFNk	192.168.1.152	61158	23.205.47.173	443	1	e43aba21cb6b3609	(empty)	4510778a53c04933	r.bing.com	h3	IISiiishhHhhHHOoooOOoOoOoOo
+1795866532.751549	C2IBWf1hcOaUFlwQ1e	192.168.1.152	65099	35.190.80.1	443	1	e7935143f7dd7729	(empty)	e7935143f7dd7729	a.nel.cloudflare.com	h3	IISiiishhhhoHHOoOo
+1795866532.989380	CeXbXfRHP81y2KYC5	192.168.1.152	56273	23.222.236.42	443	1	e2612cdcda683fe0	(empty)	214438de5ec08133	aefd.nelreports.net	h3	IISiiishhhhIHHHOOoooOo
+1795866514.433244	Ct3Wv9CL2018shQug	192.168.1.152	49638	213.158.179.179	443	1	addccef212c55a50	(empty)	0f2aec7de9c00e35	s.pinimg.com	h3	IISiiIiishhIHhhhHHHOoooOOo
+1795866531.294823	CSWAL83JQUZb6YG3y8	192.168.1.152	64028	172.64.154.167	443	1	f5db9003530a5e89	(empty)	012393f1ecfa2f98fb2025f1dbfaed98fb5246cc	vcf.bing.com	h3	IISixiisxhIhHhhhHHHOoooOOo
+1795866534.426302	CTHiaF3tljGa1gcY4f	192.168.1.152	63556	23.205.47.173	443	1	a77e08f568306c76	(empty)	27de95904fc04933	th.bing.com	h3	IISiiishIHHOoooOOOooOooOoOo
+1795866534.406890	CsDzzR3zS98EJCuiQa	192.168.1.152	57371	95.101.234.98	443	1	243463a4286c7b1b	(empty)	168a03ec61007234	www.bing.com	h3	IISiiishIHHOhoooOOo
+1795866534.431769	CkTtMeKNCXj0aTGWi	192.168.1.152	55101	23.222.236.8	443	1	37885729e88f77f9	(empty)	13fa08ed21c08133	img-s-msn-com.akamaized.net	h3	IISiiishIHHOoooOOo
+1795867163.650899	C5pUZ938YqbTqt63w1	192.168.1.152	49257	95.101.234.91	443	1	b2054fb9185f0dd6	(empty)	236ee885ba007234	www.bing.com	h3	IISiiishIHOHOoooOoOoO
+1795867364.347893	CZKECytp4PTXMPzod	192.168.1.152	53562	95.101.234.80	443	1	bc37aebafadc5b61	(empty)	43c295bf88007234	www.bing.com	h3	IISiiishIHOHOoooOOoOo
+1795867556.573721	Cema4X3etm6akeD4O9	192.168.1.152	58306	95.101.234.69	443	1	7ea446e96204f2e1	(empty)	427e0cc24d007234	www.bing.com	h3	IISiiishIHOHOoooOOoOo
+1795867579.896933	CTzZ9X11lPXhFJeRTl	192.168.1.152	64549	95.101.234.69	443	1	cb5dd083e2a48786	(empty)	46aa894624007234	www.bing.com	h3	IISiiishIHOHOoooOoOoO
+1795867639.526472	CtCmYx1C3AG2VxX086	192.168.1.152	58215	95.101.234.68	443	1	437aa6caee4c550f	(empty)	3f2c23d760007234	www.bing.com	h3	IISiiishIHOHOhoooHOoOoO
+#close	2026-12-04-14-13-52

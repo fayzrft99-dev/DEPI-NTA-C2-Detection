@@ -1,0 +1,14 @@
+﻿# New Splunk detections (tested 3 Dec 2026 in Server_SPL Splunk, index=depi)
+# Test: 04:00-10:30 PST (clean) vs 10:30-11:00 PST (attack). Screenshot: screenshots/D-13_splunk_new_detections_attack_vs_clean.png
+# Result: 38 matching events of 1,137,500 scanned; all in attack window, 0 in clean window.
+index=depi (EventCode IN (1,11) source="*Sysmon*") OR (EventCode=10 source="*Sysmon*" "lsass.exe") OR (EventCode=5013 sourcetype="*Defender*") OR EventCode=7045
+| eval r=lower(_raw)
+| eval det=case(
+   EventCode=11 AND match(r,"targetfilename: [^\r\n]*(readme|how_to|decrypt|restore)[^\r\n]*\.(txt|hta|html?)"),"D1 ransom note created",          /* T1486 */
+   EventCode=1 AND match(r,"advfirewall\s+firewall\s+add\s+rule"),"D2 netsh firewall rule added",                                                 /* T1562.004 */
+   EventCode=7045 AND like(r,"%echo%pipe%"),"D3 service echo to named pipe (getsystem)",                                                          /* T1134.001 / T1543.003 */
+   EventCode=1 AND like(r,"%commandline: %echo%pipe%"),"D3b cmd echo to pipe (getsystem)",
+   EventCode=5013,"D4 Tamper Protection blocked change",                                                                                           /* T1562.001 */
+   EventCode=10 AND like(r,"%targetimage: c:_windows_system32_lsass.exe%") AND like(r,"%sourceimage: c:_users_%"),"D5 lsass access from user path") /* T1057 / T1003 attempt */
+| where isnotnull(det)
+| stats count min(_time) as first_seen max(_time) as last_seen values(host) as host by det

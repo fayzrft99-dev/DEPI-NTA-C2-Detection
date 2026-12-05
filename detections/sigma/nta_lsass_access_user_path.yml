@@ -1,0 +1,17 @@
+title: LSASS opened by a process running from C:\Users
+id: 6d1f6a1e-6a4b-4c1e-9a51-0c4a1d0b1a05
+status: experimental
+description: Sysmon 10 access to lsass.exe from a user-writable path (credential access / Meterpreter).
+author: NTA team (DEPI)
+date: 2026/12/03
+tags: [attack.credential_access, attack.t1003.001]
+logsource: {product: windows, category: process_access}
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    SourceImage|startswith: 'C:\Users\'
+  filter_defender:
+    SourceImage|contains: '\ProgramData\Microsoft\Windows Defender\'
+  condition: selection and not filter_defender
+falsepositives: [Portable admin tools run from a profile]
+level: high

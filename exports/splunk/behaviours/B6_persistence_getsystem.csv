@@ -1,0 +1,10 @@
+time,log,eid,image_or_name,object,detail
+10:42:41.317,Sysmon/Operational,13,WinRarUpdate.exe,6-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\WindowsRarUpdate,C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe
+10:42:41.318,Sysmon/Operational,1,schtasks.exe,9624,"schtasks /create /tn ""WindowsRarUpdate"" /tr ""C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe"" /sc onlogon /rl HIGHEST /f"
+10:42:43.961,Security,4698,task,,
+10:42:53.354,Sysmon/Operational,13,WinRarUpdate.exe,6-2808040260-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\WindowsRarUpdate,C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe
+10:42:53.355,Sysmon/Operational,1,schtasks.exe,4680,"schtasks /create /tn ""WindowsRarUpdate"" /tr ""C:\Users\Soso\AppData\Roaming\Microsoft\Windows\WinRarUpdate.exe"" /sc onlogon /rl HIGHEST /f"
+10:44:29.028,System,7045,rylubd,cmd.exe /c echo rylubd > \\.\pipe\rylubd,
+10:44:29.033,Security,4697,rylubd,cmd.exe /c echo rylubd > \\.\pipe\rylubd,
+10:44:29.054,Sysmon/Operational,1,cmd.exe,"NOT_TRANSLATED
+NT AUTHORITY\SYSTEM",cmd.exe /c echo rylubd > \\.\pipe\rylubd

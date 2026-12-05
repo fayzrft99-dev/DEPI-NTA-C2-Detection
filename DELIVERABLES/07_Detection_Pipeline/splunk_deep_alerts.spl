@@ -1,0 +1,13 @@
+# Splunk alerts added 4 Dec 2026 (app nta_lab). Schedule: every 5 min, last 15 min, webhook to Shuffle. Tested: attack window 1 row each, clean window 0.
+
+# B2: NTA - Self-delete after copy (timeout then del, Sysmon EID 1)  (cron 3-59/5 * * * *)
+index=depi source="*Sysmon*" EventCode=1 "timeout" "del" | rex "CommandLine: (?<cmd>[^\r\n]{1,200})" | rex "ParentImage: (?<parent>[^\r\n]+)" | eval lc=lower(cmd) | where match(lc,"timeout\s+/t\s+\d+.*&\s*del\s") | stats count min(_time) as first_seen max(_time) as last_seen values(parent) as dest_ip by host cmd | eval signature="Delayed self-delete: ".cmd, src_ip=host, dest_port="n/a", mitre="T1070.004;T1036.005", severity="high" | convert ctime(first_seen) ctime(last_seen)
+
+# B4: NTA - Exe in Temp started by user-writable parent (Sysmon EID 1)  (cron 4-59/5 * * * *)
+index=depi source="*Sysmon*" EventCode=1 | rex "\nImage: (?<img>[^\r\n]+)" | rex "ParentImage: (?<parent>[^\r\n]+)" | eval li=lower(img), lp=lower(parent) | where like(li,"%_appdata_local_temp_%.exe") AND (like(lp,"%_appdata_%") OR like(lp,"%_downloads_%")) | stats count min(_time) as first_seen max(_time) as last_seen by host img parent | eval signature="Exe in Temp started by user-writable parent: ".img, src_ip=host, dest_ip=parent, dest_port="n/a", mitre="T1204.002;T1036.005", severity="medium" | fields - img parent | convert ctime(first_seen) ctime(last_seen)
+
+# B7: NTA - PowerShell TCPClient reverse shell (Sysmon EID 1)  (cron 0-59/5 * * * *)
+index=depi source="*Sysmon*" EventCode=1 "Net.Sockets.TCPClient" | rex "ParentImage: (?<parent>[^\r\n]+)" | rex "TCPClient\W+(?<dip>\d{1,3}(?:\.\d{1,3}){3})\W+(?<dport>\d+)" | stats count min(_time) as first_seen max(_time) as last_seen values(parent) as parent by host dip dport | eval signature="PowerShell TCPClient reverse shell started by ".mvjoin(parent,", "), src_ip=host, dest_ip=dip, dest_port=dport, mitre="T1059.001;T1095", severity="critical" | fields - parent dip dport | convert ctime(first_seen) ctime(last_seen)
+
+# B7b: NTA - Burst of process access from unbacked memory (Sysmon EID 10)  (cron 1-59/5 * * * *)
+index=depi source="*Sysmon*" EventCode=10 "UNKNOWN" | rex "SourceImage: (?<src>[^\r\n]+)" | rex "SourceProcessId: (?<spid>\d+)" | rex "TargetProcessId: (?<tpid>\d+)" | rex "CallTrace: (?<ct>[^\r\n]+)" | where like(ct,"%UNKNOWN(%") | stats dc(tpid) as targets count min(_time) as first_seen max(_time) as last_seen by host src spid | where targets>=20 | eval signature="Code in unbacked memory opened ".targets." processes: ".src." (pid ".spid.")", src_ip=host, dest_ip="many processes", dest_port="n/a", mitre="T1055;T1057", severity="high" | fields - src spid | convert ctime(first_seen) ctime(last_seen)

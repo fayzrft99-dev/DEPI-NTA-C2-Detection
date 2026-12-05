@@ -1,0 +1,4 @@
+alert tcp any any -> $HOME_NET any (msg:"NTA Meterpreter reflective DLL stage (MZARUH)"; flow:established,to_client; content:"MZARUH"; depth:12; classtype:trojan-activity; sid:9100101; rev:1;)
+alert http any any -> $HOME_NET any (msg:"NTA gophish message viewed over HTTP"; flow:established,to_client; content:"X-Mailer"; content:"gophish"; distance:0; within:40; classtype:social-engineering; sid:9100102; rev:1;)
+alert tcp $HOME_NET any -> any 4445 (msg:"NTA repeated SYN to 4445 (backup shell loop)"; flags:S; threshold:type both, track by_src, count 10, seconds 60; classtype:trojan-activity; sid:9100103; rev:1;)
+alert tcp $HOME_NET any -> any ![80,443,8080] (msg:"NTA large upload on non-standard port"; flow:established,to_server; stream_size:client,>,50000000; classtype:policy-violation; sid:9100104; rev:1;)

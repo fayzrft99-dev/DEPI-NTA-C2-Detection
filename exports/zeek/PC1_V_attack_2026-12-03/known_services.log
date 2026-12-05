@@ -1,0 +1,13 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	known_services
+#open	2026-12-04-14-12-55
+#fields	ts	host	port_num	port_proto	service
+#types	time	addr	port	enum	set[string]
+1796323317.177310	192.168.1.87	8025	tcp	HTTP
+1796323371.188504	192.168.1.87	8025	tcp	WEBSOCKET
+1796323318.920410	192.168.1.87	8025	tcp	(empty)
+1796323340.812386	192.168.1.187	9997	tcp	(empty)
+#close	2026-12-04-14-13-19
